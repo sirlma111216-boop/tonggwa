@@ -1,3 +1,5 @@
+import {PracticeUpdate} from '../exams/Practice'
+import {practiceCount} from '../exams/practiceBank'
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { loadManifest } from '../../content/loader';
@@ -24,6 +26,7 @@ export function StartPage() {
 
   return (
     <div className="page page-narrow">
+      <PracticeUpdate/>
       <div className="start-hero">
         <section className="card guide-now" aria-labelledby="guide-now-title">
           <p className="muted" style={{ margin: 0 }}>안녕하세요, {user?.displayName}.</p>
@@ -51,7 +54,7 @@ export function StartPage() {
             <>
               <p className="guide-kicker">모든 단원 완료</p>
               <h1 id="guide-now-title">{unitTotal}개 단원을 모두 마쳤어요</h1>
-              <Link className="btn btn-primary btn-lg guide-go" to="/exams">평가원 공식 예시 문항 풀기 →</Link>
+              <Link className="btn btn-primary btn-lg guide-go" to="/exams">평가문제 풀기 →</Link>
             </>
           )}
         </section>
@@ -67,7 +70,7 @@ export function StartPage() {
           <li><strong>설명 화면</strong>은 읽고 ‘다음’을 눌러요. 굵은 낱말을 누르면 뜻이 옆에 열려요.</li>
           <li><strong>문제 화면</strong>은 번호를 고르고 ‘확인’을 눌러요. 바로 채점되고 해설이 열려요. 틀려도 괜찮아요. 해설을 읽고 ‘다음’으로 가요.</li>
           <li><strong>막히면</strong> 화면 위의 ‘도움 · 노트’를 눌러 중학교 때 배운 관련 개념을 확인해요.</li>
-          <li><strong>그만하고 싶을 때</strong>는 ‘나가기’를 누르거나 창을 닫아도 돼요. 자동으로 저장되고, 다음에 로그인하면 이 화면의 버튼이 멈춘 곳으로 데려다줘요.</li>
+          <li><strong>그만하고 싶을 때</strong>는 ‘나가기’를 누르거나 창을 닫아도 돼요. 자동으로 저장되고, 같은 브라우저에서 다시 열면 이 화면의 버튼이 멈춘 곳으로 데려다줘요.</li>
         </ol>
         <p className="small muted" style={{ margin: 0 }}>
           한 단원은 <strong>선개념 → 개념 → 개념평가 → 심화개념 → 심화평가 → 수능대비 전략 → 수능대비평가</strong> 일곱 단계예요. 한 번에 다 하지 않아도 되고, 한두 단계씩 나누어 해도 돼요.
@@ -111,7 +114,7 @@ export function StartPage() {
         <h2>따로 해 볼 수 있는 것</h2>
         <ul className="guide-extra">
           <li><Link to="/march">3월 모의고사 대비</Link><span className="small muted"> · 중학 과학 기출 57문항을 5문제씩 풀고 복습해요</span></li>
-          <li><Link to="/exams">평가원 공식 예시 {manifest.stats.kiceQuestions}문항</Link><span className="small muted"> · 단원 학습을 마친 뒤 풀어 보세요</span></li>
+          <li><Link to="/exams">내신 유형 변형 {practiceCount}문항 · 평가원 공식 예시 {manifest.stats.kiceQuestions}문항</Link><span className="small muted"> · 단원 학습을 마친 뒤 풀어 보세요</span></li>
           <li><Link to="/goe">경기도교육청 예시 40문항</Link><span className="small muted"> · 여러 단원을 묶은 수능형 문항을 원문에서 풀고 여기서 채점해요</span></li>
           <li><Link to="/record">내 학습 기록</Link><span className="small muted"> · 지금까지 푼 문제와 결과를 봐요</span></li>
         </ul>

@@ -1,3 +1,4 @@
+import {ExamExample} from './ExamExample'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { findUnitInManifest, loadAnswers, loadManifest, loadUnit, orderedUnits } from '../../content/loader';
@@ -12,6 +13,7 @@ import { QuestionStep } from './QuestionStep';
 import { TermContext } from './TermContext';
 import { TermPanel } from './TermPanel';
 import { PilotLesson, PilotUnitPanel, TransferReview, pilotEvidence } from './PilotLesson';
+import { ConceptReview, PracticeUpdate } from '../exams/Practice';
 import { ConceptJourneyPlayer } from './journey/ConceptJourneyPlayer';
 import { currentAnswerRecord, firstUnansweredQuestionStep } from './answerRecord';
 
@@ -82,6 +84,8 @@ function UnitMap({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
         <span className="badge">{unit.code}</span>
       </div>
       {unit.goal && <p className="learn-goal"><strong>도달 목표</strong> · {unit.goal}</p>}
+      <ConceptReview unit={unit.id} />
+      <PracticeUpdate unit={unit.id}/>
       {unit.pilot && <PilotUnitPanel unit={unit} />}
       <div className="row" style={{ margin: '16px 0 22px' }}>
         <Link className="btn btn-primary btn-lg" to={`/learn/${unit.id}/${firstOpen.key}`}>
@@ -275,7 +279,9 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
       <div className={`lesson-body${help ? ' with-help' : ''}`}>
         <div className="lesson-card" key={anim}>
           {state && step && <CoachTip uid={state.uid} kind={step.type === 'question' ? 'check' : 'read'} />}
-          {stage.key === 'strategy' && idx === 0 && <KiceRefs unit={unit} />}
+          {idx === 0 && (stage.kind === 'check' || stage.key === 'concept') && <ConceptReview unit={unit.id} />}
+          {stage.key === 'strategy' && idx === 0 && <ExamExample unit={unit.id} />}
+          {stage.key==="strategy" && idx===0 && step && step.type!=="question" && step.lesson && <KiceRefs unit={unit}/>}
           {step && step.type !== 'question' && step.lesson && <PilotLesson key={step.lesson.id} unit={unit} step={step} />}
           {step && step.type !== 'question' && !step.lesson && (
             <article className={`step-read${step.type === 'remediation' ? ' step-remed' : ''}`}>
@@ -283,8 +289,7 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
                 <span className="badge">{step.type === 'remediation' ? '보충 설명' : `${stage.label} · ${idx + 1}/${total}`}</span>
                 {step.part && <span className="muted small">{step.part}/{step.parts}</span>}
               </div>
-              <h2 className="step-title">{step.title}</h2>
-              <Markdown md={step.md} />
+              {stage.key === 'strategy' && idx===0 ? <details><summary>다른 예시와 자세한 설명</summary><Markdown md={step.md}/><KiceRefs unit={unit}/></details> : <><h2 className="step-title">{step.title}</h2><Markdown md={step.md} /></>}
               {step.activities?.map((a, i) => (
                 <ActivityBlock key={a.id ?? `${stage.key}/${idx}/${i}`} unitId={unit.id} storeKey={a.id ?? `${stage.key}/${idx}/${i}`} activity={a} />
               ))}
@@ -382,6 +387,8 @@ function StageSummary({ unit, stage, nextStage, manifest }: { unit: Unit; stage:
     <div className="summary">
       <div className="step-kicker"><span className="badge badge-done">단계 완료</span></div>
       <h2 className="step-title">{stage.label} 단계를 마쳤어요</h2>
+      {stage.key === "concept" && <p>✎ 내 필기를 열고 방금 배운 내용을 한 줄로 설명해 보세요. 문제에서 막히면 필기 안의 개념 다시 보기를 펼쳐 보세요.</p>}
+      {stage.key === "exam_check" && <PracticeUpdate unit={unit.id}/>}
       {stage.kind === 'read' ? (
         <p className="prose">{stage.steps.length}개 화면의 마지막에 도착했어요. {unit.pilot ? '활동과 필기 기록은 단원 지도에서 확인할 수 있어요. ' : ''}{nextLabel ? `다음은 ${nextLabel}이에요.` : ''}</p>
       ) : (
@@ -443,6 +450,7 @@ function UnitDone({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
     <div className="page page-narrow">
       <p className="crumbs"><Link to="/">시작</Link> › <Link to={`/start/units/${unit.semester}`}>{unit.semester}학기</Link> › {unit.chapter.title}</p>
       <h1>{unit.title}</h1>
+      <ConceptReview unit={unit.id} />
       {unit.pilot && <PilotUnitPanel unit={unit} />}
       <div className="card stack">
         <div className={`notice ${done === keys.length ? 'notice-ok' : 'notice-warn'}`}>

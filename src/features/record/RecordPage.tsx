@@ -6,6 +6,13 @@ import { unitSummary, useProgress } from '../../services/progress/store';
 
 export function RecordPage() {
   const state = useProgress();
+  const [device,identify]=useState<string|null>(null)
+  useEffect(()=>{
+    const refresh=()=>identify(localStorage.getItem('tonggwa.device.'+state?.uid+'.label'))
+    refresh()
+    window.addEventListener('report-saved',refresh)
+    return ()=>window.removeEventListener('report-saved',refresh)
+  },[state?.uid])
   const [manifest, setManifest] = useState<Manifest | null>(null);
   useEffect(() => {
     loadManifest().then(setManifest);
@@ -22,7 +29,7 @@ export function RecordPage() {
       <p className="crumbs"><Link to="/">시작</Link> › 내 학습 기록</p>
       <h1>내 학습 기록</h1>
       <p className="muted small">
-        기록은 현재 {state.uid} 계정으로 이 기기에 저장돼요. Firebase 연결 후에는 다른 기기에서도 같은 기록을 이어 가요. 수치는 실제 제출 결과만 집계해요.
+        이 브라우저에 답안과 진도를 저장하고 교사용 화면에는 단원별 통계만 전송해요. 기기 번호 {device??'집계 전'}
       </p>
       {started.length === 0 ? (
         <div className="card">아직 시작한 단원이 없어요. <Link to="/start/semester">처음으로 학습하기</Link>에서 단원을 골라 보세요.</div>
@@ -68,7 +75,7 @@ export function RecordPage() {
         </table>
       )}
       <section className="card" style={{ marginTop: 18 }}>
-        <h3>평가원 공식 예시</h3>
+        <h3>평가문제 · 내신 변형과 평가원 공식 예시</h3>
         <p className="muted" style={{ margin: 0 }}>{examCount ? `${examCount}문항 제출 · ${examCorrect}문항 정답` : '아직 제출한 문항이 없어요.'} <Link to="/exams">문항 목록</Link></p>
       </section>
     </div>

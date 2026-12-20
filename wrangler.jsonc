@@ -3,6 +3,8 @@
   "name": "tonggwa",
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
+  "durable_objects": {"bindings":[{"name":"CLASSROOM","class_name":"Classroom"}]},
+  "migrations":[{"tag":"v1-classroom","new_sqlite_classes":["Classroom"]}],
   "observability": { "enabled": true },
   "assets": {
     "directory": "./dist",

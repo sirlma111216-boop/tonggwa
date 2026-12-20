@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Unit } from '../../content/types';
 import { progress, useProgress } from '../../services/progress/store';
 
@@ -15,8 +15,6 @@ export function HelpPanel({ unit }: { unit: Unit }) {
   const [tab, setTab] = useState<'help' | 'note'>('help');
   const state = useProgress();
   const saved = state?.units[unit.id]?.note ?? '';
-  const [note, setNote] = useState(saved);
-  useEffect(() => setNote(saved), [unit.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <aside className="side">
@@ -54,13 +52,13 @@ export function HelpPanel({ unit }: { unit: Unit }) {
           <h3>내 말로 정리</h3>
           <p className="small muted">이 단원에서 이해한 것, 헷갈린 조건, 다시 볼 설명을 적어 두세요.</p>
           <textarea
-            value={note}
+            value={saved}
             onChange={(e) => {
-              setNote(e.target.value);
+
               progress.setNote(unit.id, e.target.value);
             }}
           />
-          <div className="note-state">{note === saved ? (saved ? '저장됨 · 이 기기' : '아직 쓴 내용이 없어요') : '저장 중…'}</div>
+          <div className="note-state">{progress.saveStatus !== 'error' ? (saved ? '저장됨 · 이 기기' : '아직 쓴 내용이 없어요') : '저장 실패'}</div>
         </div>
       )}
     </aside>

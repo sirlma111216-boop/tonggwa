@@ -1,3 +1,5 @@
+import { RecentExams } from '../exams/Practice'
+import {scheduleReport} from '../../services/progress/report';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuthUser } from '../../services/auth';
@@ -36,7 +38,7 @@ function MarchAccount({ uid }: { uid: string }) {
   function save(next: Journal) {
     setJournal(next);
     if (storageError) return;
-    try { localStorage.setItem(key, JSON.stringify(next)); }
+    try { localStorage.setItem(key, JSON.stringify(next)); scheduleReport(); }
     catch { setStorageError('기기에 저장하지 못했어요. 현재 학습은 계속할 수 있지만 창을 닫으면 새 기록이 사라질 수 있어요.'); }
   }
   if (!bank) return <div className="page page-narrow"><h1>3월 모의고사 대비</h1>{error ? <><p role="alert">{error}</p><button className="btn" onClick={() => setLoadAttempt(n=>n+1)}>다시 불러오기</button></> : <p>문제은행을 불러오는 중이에요…</p>}</div>;
@@ -47,7 +49,7 @@ function MarchAccount({ uid }: { uid: string }) {
   return <div className="page march-page">
     <p className="crumbs"><Link to="/">시작</Link> › <Link to="/march">3월 모의고사 대비</Link></p>
     {storageError && <p className="notice notice-warn" role="alert">{storageError}</p>}
-    <p className="small muted">학습 기록은 이 계정 · 이 기기에 저장돼요.</p>
+    <p className="small muted">학습 기록은 이 기기에 저장돼요.</p>
     {active ? <SessionPlayer key={active.id} bank={bank} journal={journal} save={save} close={() => save({...journal, session:null})} /> : <>
       <section className="march-hero card">
         <p className="march-eyebrow">문제부터 시작하는 중학 과학 복습</p>
@@ -60,6 +62,7 @@ function MarchAccount({ uid }: { uid: string }) {
         </div>
         {!chooseSet(bank.questions,journal,'new').length && <p>현재 연습 범위의 새 문제를 모두 풀었어요. 회차별로 다시 풀거나 실력 점검에 도전해 보세요.</p>}
       </section>
+      <RecentExams/>
       <section className="card march-section">
         <h2>남겨 둔 시험으로 실력 확인하기</h2>
         <label className="march-toggle"><input type="checkbox" checked={journal.reserve} onChange={e=>save({...journal,reserve:e.target.checked})}/> 2026년 3월 25문항은 마지막 점검용으로 남겨 두기</label>

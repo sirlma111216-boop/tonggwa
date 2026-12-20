@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
-import { LoginPage } from './features/account/LoginPage';
+import { Teacher } from './features/account/Teacher';
+import { PracticePage } from './features/exams/Practice';
 import { ExamPage, ExamsPage } from './features/exams/ExamsPage';
 import { GoePage } from './features/exams/GoePage';
 import { MarchPage } from './features/march/MarchPage';
@@ -14,24 +15,17 @@ import { UnitsPage } from './features/start/UnitsPage';
 import { useAuthUser } from './services/auth';
 import { progress } from './services/progress/store';
 
-function RequireAuth() {
+function StudentWorkspace() {
   const user = useAuthUser();
-  const location = useLocation();
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let alive = true;
-    if (!user) {
-      progress.close();
-      setReady(false);
-      return;
-    }
     setReady(false);
     progress.open(user.uid).then(() => alive && setReady(true));
     return () => {
       alive = false;
     };
   }, [user]);
-  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   if (!ready) return <div className="center-msg">학습 기록을 불러오는 중이에요…</div>;
   return <Outlet />;
 }
@@ -39,8 +33,9 @@ function RequireAuth() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route element={<RequireAuth />}>
+      <Route path="/teacher" element={<Teacher />} />
+      <Route path="/login" element={<Navigate to="/" replace />} />
+      <Route element={<StudentWorkspace />}>
         <Route element={<AppShell />}>
           <Route path="/" element={<StartPage />} />
           <Route path="/start/semester" element={<SemesterPage />} />
@@ -48,6 +43,7 @@ export default function App() {
           <Route path="/learn/:unitId" element={<LearnPage />} />
           <Route path="/workbook/:unitId" element={<WorkbookPage />} />
           <Route path="/learn/:unitId/:stageKey" element={<LearnPage />} />
+          <Route path="/exams/practice/:topic/:num" element={<PracticePage />} />
           <Route path="/exams" element={<ExamsPage />} />
           <Route path="/goe" element={<GoePage />} />
           <Route path="/march" element={<MarchPage />} />

@@ -4,7 +4,10 @@
 // - /__/auth/*, /auth/naver/* : Firebase 인증 프록시 자리 (아직 미구현 → 501)
 // 그 외 경로는 Static Assets 가 처리하고, 없는 경로는 index.html 로 떨어진다(SPA).
 
+import { Classroom } from './classroom';
+export { Classroom };
 export interface Env {
+  CLASSROOM: DurableObjectNamespace<Classroom>;
   ASSETS: Fetcher;
   APP_ENV?: string;
   GEMINI_API_KEY?: string;
@@ -22,6 +25,7 @@ const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =
   });
 
 async function handleApi(request: Request, env: Env, url: URL): Promise<Response> {
+  if (url.pathname.startsWith('/api/classroom/')) return env.CLASSROOM.getByName('home').fetch(request);
   if (url.pathname === '/api/health') {
     return json({ ok: true, env: env.APP_ENV ?? 'unknown', ai: env.GEMINI_API_KEY ? 'configured' : 'not_configured' });
   }

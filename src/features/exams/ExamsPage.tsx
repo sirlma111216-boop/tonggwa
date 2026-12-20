@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { loadKice, loadKiceSolutions } from '../../content/loader';
 import type { KiceIndex, KiceSolution } from '../../content/types';
 import { progress, useProgress } from '../../services/progress/store';
+import { PracticeIndex } from './Practice';
 import { Markdown } from '../learn/Markdown';
 
 const CIRCLED = ['①', '②', '③', '④', '⑤'];
@@ -17,8 +18,9 @@ export function ExamsPage() {
   const years = [...new Set(kice.items.map((i) => i.year))];
   return (
     <div className="page page-narrow">
-      <p className="crumbs"><Link to="/">시작</Link> › 평가원 공식 예시</p>
-      <h1>평가원 공식 예시 37문항</h1>
+      <p className="crumbs"><Link to="/">시작</Link> › 평가문제</p>
+      <PracticeIndex />
+      <h2 id="official" style={{scrollMarginTop:90}}>평가원 공식 예시 37문항</h2>
       <div className="card">
         <Markdown md={kice.intro.split('\n\n').slice(0, 2).join('\n\n')} />
         <p className="small muted" style={{ margin: 0 }}>

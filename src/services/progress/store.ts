@@ -1,3 +1,4 @@
+import { scheduleReport } from './report';
 import { useEffect, useState } from 'react';
 import type { StageKey } from '../../content/types';
 import { localBackend } from './localBackend';
@@ -11,7 +12,7 @@ type Listener = (s: ProgressState | null) => void;
 class ProgressStore {
   private state: ProgressState | null = null;
   private listeners = new Set<Listener>();
-  private saveTimer: number | null = null;
+
   saveStatus: 'idle' | 'saving' | 'saved' | 'error' = 'idle';
 
   get current() {
@@ -23,6 +24,7 @@ class ProgressStore {
     const loaded = await backend.load(uid);
     this.state = loaded ?? { version: 1, uid, units: {}, exams: {}, updatedAt: new Date().toISOString() };
     this.emit();
+    scheduleReport(this.state);
     return this.state;
   }
 
@@ -51,17 +53,13 @@ class ProgressStore {
   }
 
   private scheduleSave() {
-    if (this.saveTimer) window.clearTimeout(this.saveTimer);
+    if (!this.state) return;
+    const state = this.state;
     this.saveStatus = 'saving';
-    this.saveTimer = window.setTimeout(async () => {
-      try {
-        if (this.state) await backend.save(this.state);
-        this.saveStatus = 'saved';
-      } catch {
-        this.saveStatus = 'error';
-      }
-      this.emit();
-    }, 250);
+    void backend.save(state).then(() => {
+      if (this.state === state) this.saveStatus = 'saved';
+    }, () => { this.saveStatus = 'error'; });
+    scheduleReport(state);
   }
 
   unit(unitId: string): UnitProgress | undefined {
