@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="지층별 화석 종수 막대그래프: 지층 A 80종, B 25종, C 70종" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#172b26"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fb6"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+</defs>
+<line x1="100" y1="370" x2="560" y2="370" stroke="#52635d" stroke-width="1.5"/>
+<line x1="94" y1="370" x2="100" y2="370" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="375" font-size="15" fill="#52635d" text-anchor="end">0</text>
+<line x1="100" y1="306" x2="560" y2="306" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="306" x2="100" y2="306" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="311" font-size="15" fill="#52635d" text-anchor="end">20</text>
+<line x1="100" y1="242" x2="560" y2="242" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="242" x2="100" y2="242" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="247" font-size="15" fill="#52635d" text-anchor="end">40</text>
+<line x1="100" y1="178" x2="560" y2="178" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="178" x2="100" y2="178" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="183" font-size="15" fill="#52635d" text-anchor="end">60</text>
+<line x1="100" y1="114" x2="560" y2="114" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="114" x2="100" y2="114" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="119" font-size="15" fill="#52635d" text-anchor="end">80</text>
+<line x1="100" y1="50" x2="560" y2="50" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="50" x2="100" y2="50" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="55" font-size="15" fill="#52635d" text-anchor="end">100</text>
+<line x1="100" y1="42" x2="100" y2="370" stroke="#52635d" stroke-width="1.5"/>
+<rect x="141.7" y="114" width="70" height="256" fill="#3b6fb6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="176.7" y="106" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">80</text>
+<text x="176.7" y="394" font-size="16" fill="#172b26" text-anchor="middle">지층 A</text>
+<rect x="295" y="290" width="70" height="80" fill="#3b6fb6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="330" y="282" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">25</text>
+<text x="330" y="394" font-size="16" fill="#172b26" text-anchor="middle">지층 B</text>
+<rect x="448.3" y="146" width="70" height="224" fill="#3b6fb6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="483.3" y="138" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">70</text>
+<text x="483.3" y="394" font-size="16" fill="#172b26" text-anchor="middle">지층 C</text>
+<text x="54" y="210" font-size="16" fill="#172b26" text-anchor="middle" transform="rotate(-90 54 210)">확인된 종수 (종)</text>
+<text x="330" y="422" font-size="16" fill="#52635d" text-anchor="middle">지층 (왼쪽일수록 오래됨)</text>
+</svg>

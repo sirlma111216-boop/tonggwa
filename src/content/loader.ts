@@ -1,4 +1,4 @@
-import type { AnswerSet, KiceIndex, KiceSolution, Manifest, Unit } from './types';
+import type { AnswerSet, GoeIndex, KiceIndex, KiceSolution, Manifest, Unit } from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 
@@ -27,6 +27,9 @@ export const loadUnit = (unitId: string) => getJson<Unit>(`/content/units/${enco
 export const loadAnswers = (unitId: string) => getJson<AnswerSet>(`/content/answers/${encodeURIComponent(unitId)}.json`);
 export const loadKice = () => getJson<KiceIndex>('/content/exams/kice.json');
 export const loadKiceSolutions = () => getJson<Record<string, KiceSolution>>('/content/exams/kice-solutions.json');
+export const loadGoe = () => getJson<GoeIndex>('/content/exams/goe.json');
+// 정답 번호는 학생이 답을 낸 뒤에만 요청한다.
+export const loadGoeAnswers = () => getJson<Record<string, { choiceIndex: number }>>('/content/exams/goe-answers.json');
 
 export function findUnitInManifest(m: Manifest, unitId: string) {
   for (const s of m.semesters) for (const c of s.chapters) for (const u of c.units) if (u.id === unitId) return { semester: s, chapter: c, unit: u };

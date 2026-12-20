@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530" role="img" aria-label="생산자 8,000 kJ, 1차 소비자 1,200 kJ, 2차 소비자 120 kJ와 전달 비율 15%, 10%, 생산자에서 2차 소비자까지 1.5%" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="40" font-size="19" text-anchor="middle" fill="#172b26" font-weight="700">같은 기간·같은 면적에서 각 영양단계에 새로 저장된 에너지</text>
+<rect x="110" y="370" width="440" height="70" fill="#087f68" stroke="#087f68" stroke-width="1"/>
+<text x="330" y="400" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="700">생산자</text>
+<text x="330" y="426" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700">8,000 kJ</text>
+<rect x="190" y="274" width="280" height="70" fill="#3b6fb6" stroke="#3b6fb6" stroke-width="1"/>
+<text x="330" y="304" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="700">1차 소비자</text>
+<text x="330" y="330" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700">1,200 kJ</text>
+<rect x="265" y="178" width="130" height="70" fill="#d9822b" stroke="#d9822b" stroke-width="1"/>
+<text x="330" y="208" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="700">2차 소비자</text>
+<text x="330" y="234" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700">120 kJ</text>
+<line x1="600" y1="397" x2="600" y2="327" stroke="#52635d" stroke-width="2"/>
+<path d="M600,317 L595,327 L605,327 Z" fill="#52635d"/>
+<text x="612" y="353" font-size="16" text-anchor="start" fill="#172b26">1,200 ÷ 8,000 × 100</text>
+<text x="612" y="375" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">= 15%</text>
+<line x1="600" y1="301" x2="600" y2="231" stroke="#52635d" stroke-width="2"/>
+<path d="M600,221 L595,231 L605,231 Z" fill="#52635d"/>
+<text x="612" y="257" font-size="16" text-anchor="start" fill="#172b26">120 ÷ 1,200 × 100</text>
+<text x="612" y="279" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">= 10%</text>
+<text x="400" y="476" font-size="16" text-anchor="middle" fill="#172b26">생산자 → 2차 소비자를 한꺼번에 비교하면 120 ÷ 8,000 × 100 = 1.5%</text>
+<text x="400" y="510" font-size="16" text-anchor="middle" fill="#52635d">막대 길이는 값에 비례하지 않아요(상위 단계가 보이도록 단계적으로 줄였어요).</text>
+</svg>

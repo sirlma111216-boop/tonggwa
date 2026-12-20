@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="두 조리 모형의 에너지 분배 누적 가로 막대: 모형 A 음식 600단위·주변 손실 400단위, 모형 B 음식 800단위·주변 손실 200단위" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#172b26"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fb6"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+</defs>
+<line x1="140" y1="80" x2="140" y2="330" stroke="#52635d" stroke-width="1.5"/>
+<line x1="140" y1="330" x2="140" y2="336" stroke="#52635d" stroke-width="1.5"/>
+<text x="140" y="356" font-size="15" fill="#52635d" text-anchor="middle">0</text>
+<line x1="260" y1="80" x2="260" y2="330" stroke="#dce5e0" stroke-width="1"/>
+<line x1="260" y1="330" x2="260" y2="336" stroke="#52635d" stroke-width="1.5"/>
+<text x="260" y="356" font-size="15" fill="#52635d" text-anchor="middle">200</text>
+<line x1="380" y1="80" x2="380" y2="330" stroke="#dce5e0" stroke-width="1"/>
+<line x1="380" y1="330" x2="380" y2="336" stroke="#52635d" stroke-width="1.5"/>
+<text x="380" y="356" font-size="15" fill="#52635d" text-anchor="middle">400</text>
+<line x1="500" y1="80" x2="500" y2="330" stroke="#dce5e0" stroke-width="1"/>
+<line x1="500" y1="330" x2="500" y2="336" stroke="#52635d" stroke-width="1.5"/>
+<text x="500" y="356" font-size="15" fill="#52635d" text-anchor="middle">600</text>
+<line x1="620" y1="80" x2="620" y2="330" stroke="#dce5e0" stroke-width="1"/>
+<line x1="620" y1="330" x2="620" y2="336" stroke="#52635d" stroke-width="1.5"/>
+<text x="620" y="356" font-size="15" fill="#52635d" text-anchor="middle">800</text>
+<line x1="740" y1="80" x2="740" y2="330" stroke="#dce5e0" stroke-width="1"/>
+<line x1="740" y1="330" x2="740" y2="336" stroke="#52635d" stroke-width="1.5"/>
+<text x="740" y="356" font-size="15" fill="#52635d" text-anchor="middle">1000</text>
+<line x1="140" y1="330" x2="750" y2="330" stroke="#52635d" stroke-width="1.5"/>
+<text x="440" y="388" font-size="16" fill="#172b26" text-anchor="middle">에너지 (단위)</text>
+<rect x="140" y="130" width="360" height="64" fill="#087f68" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="500" y="130" width="240" height="64" fill="#d9822b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="320" y="168" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">600</text>
+<text x="620" y="168" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">400</text>
+<text x="126" y="168" font-size="16" fill="#172b26" text-anchor="end" font-weight="700">모형 A</text>
+<rect x="140" y="240" width="480" height="64" fill="#087f68" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="620" y="240" width="120" height="64" fill="#d9822b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="380" y="278" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">800</text>
+<text x="680" y="278" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">200</text>
+<text x="126" y="278" font-size="16" fill="#172b26" text-anchor="end" font-weight="700">모형 B</text>
+<rect x="150" y="30" width="20" height="20" fill="#087f68"/>
+<text x="178" y="46" font-size="16" fill="#172b26">음식에 전달된 에너지</text>
+<rect x="400" y="30" width="20" height="20" fill="#d9822b"/>
+<text x="428" y="46" font-size="16" fill="#172b26">주변으로 손실된 에너지</text>
+</svg>

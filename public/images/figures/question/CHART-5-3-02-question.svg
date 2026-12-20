@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-label="낮 200회 중 성공 190회, 밤 40회 중 성공 20회인 장애물 회피 시험 결과를 가로 폭이 시험 횟수에 비례하는 막대로 나타낸 그림" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="32" font-size="18" text-anchor="middle" fill="#172b26" font-weight="700">로봇의 장애물 회피 시험 결과</text>
+<line x1="90" y1="380" x2="84" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="385" font-size="15" text-anchor="end" fill="#172b26">0%</text>
+<line x1="90" y1="310" x2="84" y2="310" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="315" font-size="15" text-anchor="end" fill="#172b26">25%</text>
+<line x1="90" y1="240" x2="84" y2="240" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="245" font-size="15" text-anchor="end" fill="#172b26">50%</text>
+<line x1="90" y1="170" x2="84" y2="170" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="175" font-size="15" text-anchor="end" fill="#172b26">75%</text>
+<line x1="90" y1="100" x2="84" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="105" font-size="15" text-anchor="end" fill="#172b26">100%</text>
+<line x1="90" y1="380" x2="90" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="36" y="240" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 36 240)">성공한 비율</text>
+<rect x="100" y="100" width="360" height="280" fill="#fff" stroke="#52635d" stroke-width="1.5"/>
+<rect x="100" y="114" width="360" height="266" fill="#087f68"/>
+<text x="280" y="404" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">낮</text>
+<text x="280" y="426" font-size="16" text-anchor="middle" fill="#172b26">200회</text>
+<text x="280" y="253" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">성공 190회</text>
+<rect x="476" y="100" width="72" height="280" fill="#fff" stroke="#52635d" stroke-width="1.5"/>
+<rect x="476" y="240" width="72" height="140" fill="#087f68"/>
+<text x="512" y="404" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">밤</text>
+<text x="512" y="426" font-size="16" text-anchor="middle" fill="#172b26">40회</text>
+<text x="556" y="316" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">성공 20회</text>
+<rect x="600" y="96" width="22" height="16" fill="#087f68"/>
+<text x="630" y="110" font-size="16" text-anchor="start" fill="#172b26">색칠 = 성공</text>
+<rect x="600" y="122" width="22" height="16" fill="#fff" stroke="#52635d" stroke-width="1.5"/>
+<text x="630" y="136" font-size="16" text-anchor="start" fill="#172b26">빈칸 = 실패</text>
+<text x="600" y="166" font-size="16" text-anchor="start" fill="#172b26">가로 폭 = 시험 횟수</text>
+</svg>

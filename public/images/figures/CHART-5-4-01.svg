@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 505" role="img" aria-label="측정값 20개 전체로 그린 추세선과 예측과 다른 5개를 뺀 15개로 그린 추세선을 나란히 비교한 산점도, 뺀 5개도 빈 원으로 표시" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="32" font-size="18" text-anchor="middle" fill="#172b26" font-weight="700">예측과 다른 측정값 5개를 포함할 때와 뺄 때 (학습용 가상 자료)</text>
+<text x="235" y="80" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">(가) 20개 모두 포함</text>
+<line x1="90" y1="380" x2="380" y2="380" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="380" x2="84" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="385" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="90" y1="340" x2="380" y2="340" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="340" x2="84" y2="340" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="345" font-size="15" text-anchor="end" fill="#172b26">5</text>
+<line x1="90" y1="300" x2="380" y2="300" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="300" x2="84" y2="300" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="305" font-size="15" text-anchor="end" fill="#172b26">10</text>
+<line x1="90" y1="260" x2="380" y2="260" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="260" x2="84" y2="260" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="265" font-size="15" text-anchor="end" fill="#172b26">15</text>
+<line x1="90" y1="220" x2="380" y2="220" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="220" x2="84" y2="220" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="225" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="90" y1="180" x2="380" y2="180" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="180" x2="84" y2="180" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="185" font-size="15" text-anchor="end" fill="#172b26">25</text>
+<line x1="90" y1="140" x2="380" y2="140" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="140" x2="84" y2="140" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="145" font-size="15" text-anchor="end" fill="#172b26">30</text>
+<line x1="90" y1="100" x2="380" y2="100" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="100" x2="84" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="105" font-size="15" text-anchor="end" fill="#172b26">35</text>
+<line x1="90" y1="380" x2="90" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<line x1="90" y1="380" x2="380" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="90" y1="380" x2="90" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="404" font-size="15" text-anchor="middle" fill="#172b26">0</text>
+<line x1="162.5" y1="380" x2="162.5" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="162.5" y="404" font-size="15" text-anchor="middle" fill="#172b26">4</text>
+<line x1="235" y1="380" x2="235" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="235" y="404" font-size="15" text-anchor="middle" fill="#172b26">8</text>
+<line x1="307.5" y1="380" x2="307.5" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="307.5" y="404" font-size="15" text-anchor="middle" fill="#172b26">12</text>
+<line x1="380" y1="380" x2="380" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="380" y="404" font-size="15" text-anchor="middle" fill="#172b26">16</text>
+<text x="235" y="428" font-size="16" text-anchor="middle" fill="#172b26">조건 x(임의 단위)</text>
+<text x="46" y="240" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 46 240)">측정값 y(임의 단위)</text>
+<line x1="90" y1="372.2" x2="380" y2="159.7" stroke="#8a5cb8" stroke-width="2.5"/>
+<text x="100" y="118" font-size="16" text-anchor="start" fill="#8a5cb8" font-weight="700">추세선 기울기 ≈ 1.66</text>
+<circle cx="108.1" cy="352.8" r="5" fill="#3b6fb6"/>
+<circle cx="126.3" cy="344.8" r="5" fill="#3b6fb6"/>
+<circle cx="144.4" cy="317.6" r="5" fill="#3b6fb6"/>
+<circle cx="162.5" cy="310.4" r="5" fill="#3b6fb6"/>
+<circle cx="180.6" cy="288" r="5" fill="#3b6fb6"/>
+<circle cx="198.8" cy="283.2" r="5" fill="#3b6fb6"/>
+<circle cx="216.9" cy="258.4" r="5" fill="#3b6fb6"/>
+<circle cx="235" cy="238.4" r="5" fill="#3b6fb6"/>
+<circle cx="253.1" cy="232" r="5" fill="#3b6fb6"/>
+<circle cx="271.3" cy="209.6" r="5" fill="#3b6fb6"/>
+<circle cx="289.4" cy="202.4" r="5" fill="#3b6fb6"/>
+<circle cx="307.5" cy="175.2" r="5" fill="#3b6fb6"/>
+<circle cx="325.6" cy="165.6" r="5" fill="#3b6fb6"/>
+<circle cx="343.8" cy="140.8" r="5" fill="#3b6fb6"/>
+<circle cx="361.9" cy="135.2" r="5" fill="#3b6fb6"/>
+<circle cx="162.5" cy="364" r="6" fill="#d9822b"/>
+<circle cx="216.9" cy="332" r="6" fill="#d9822b"/>
+<circle cx="271.3" cy="308" r="6" fill="#d9822b"/>
+<circle cx="307.5" cy="292" r="6" fill="#d9822b"/>
+<circle cx="343.8" cy="276" r="6" fill="#d9822b"/>
+<text x="625" y="80" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">(나) 5개를 뺀 15개로 추세선</text>
+<line x1="480" y1="380" x2="770" y2="380" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="380" x2="474" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="385" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="480" y1="340" x2="770" y2="340" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="340" x2="474" y2="340" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="345" font-size="15" text-anchor="end" fill="#172b26">5</text>
+<line x1="480" y1="300" x2="770" y2="300" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="300" x2="474" y2="300" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="305" font-size="15" text-anchor="end" fill="#172b26">10</text>
+<line x1="480" y1="260" x2="770" y2="260" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="260" x2="474" y2="260" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="265" font-size="15" text-anchor="end" fill="#172b26">15</text>
+<line x1="480" y1="220" x2="770" y2="220" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="220" x2="474" y2="220" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="225" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="480" y1="180" x2="770" y2="180" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="180" x2="474" y2="180" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="185" font-size="15" text-anchor="end" fill="#172b26">25</text>
+<line x1="480" y1="140" x2="770" y2="140" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="140" x2="474" y2="140" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="145" font-size="15" text-anchor="end" fill="#172b26">30</text>
+<line x1="480" y1="100" x2="770" y2="100" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="100" x2="474" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="105" font-size="15" text-anchor="end" fill="#172b26">35</text>
+<line x1="480" y1="380" x2="480" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<line x1="480" y1="380" x2="770" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="480" y1="380" x2="480" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="480" y="404" font-size="15" text-anchor="middle" fill="#172b26">0</text>
+<line x1="552.5" y1="380" x2="552.5" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="552.5" y="404" font-size="15" text-anchor="middle" fill="#172b26">4</text>
+<line x1="625" y1="380" x2="625" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="625" y="404" font-size="15" text-anchor="middle" fill="#172b26">8</text>
+<line x1="697.5" y1="380" x2="697.5" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="697.5" y="404" font-size="15" text-anchor="middle" fill="#172b26">12</text>
+<line x1="770" y1="380" x2="770" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="770" y="404" font-size="15" text-anchor="middle" fill="#172b26">16</text>
+<text x="625" y="428" font-size="16" text-anchor="middle" fill="#172b26">조건 x(임의 단위)</text>
+<text x="436" y="240" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 436 240)">측정값 y(임의 단위)</text>
+<line x1="480" y1="371.6" x2="770" y2="115.7" stroke="#8a5cb8" stroke-width="2.5"/>
+<text x="490" y="118" font-size="16" text-anchor="start" fill="#8a5cb8" font-weight="700">추세선 기울기 ≈ 2.00</text>
+<circle cx="498.1" cy="352.8" r="5" fill="#3b6fb6"/>
+<circle cx="516.3" cy="344.8" r="5" fill="#3b6fb6"/>
+<circle cx="534.4" cy="317.6" r="5" fill="#3b6fb6"/>
+<circle cx="552.5" cy="310.4" r="5" fill="#3b6fb6"/>
+<circle cx="570.6" cy="288" r="5" fill="#3b6fb6"/>
+<circle cx="588.8" cy="283.2" r="5" fill="#3b6fb6"/>
+<circle cx="606.9" cy="258.4" r="5" fill="#3b6fb6"/>
+<circle cx="625" cy="238.4" r="5" fill="#3b6fb6"/>
+<circle cx="643.1" cy="232" r="5" fill="#3b6fb6"/>
+<circle cx="661.3" cy="209.6" r="5" fill="#3b6fb6"/>
+<circle cx="679.4" cy="202.4" r="5" fill="#3b6fb6"/>
+<circle cx="697.5" cy="175.2" r="5" fill="#3b6fb6"/>
+<circle cx="715.6" cy="165.6" r="5" fill="#3b6fb6"/>
+<circle cx="733.8" cy="140.8" r="5" fill="#3b6fb6"/>
+<circle cx="751.9" cy="135.2" r="5" fill="#3b6fb6"/>
+<circle cx="552.5" cy="364" r="6" fill="#fff" stroke="#d9822b" stroke-width="2"/>
+<circle cx="606.9" cy="332" r="6" fill="#fff" stroke="#d9822b" stroke-width="2"/>
+<circle cx="661.3" cy="308" r="6" fill="#fff" stroke="#d9822b" stroke-width="2"/>
+<circle cx="697.5" cy="292" r="6" fill="#fff" stroke="#d9822b" stroke-width="2"/>
+<circle cx="733.8" cy="276" r="6" fill="#fff" stroke="#d9822b" stroke-width="2"/>
+<circle cx="110" cy="456" r="5" fill="#3b6fb6"/>
+<text x="122" y="461" font-size="16" text-anchor="start" fill="#172b26">예측과 비슷한 15개</text>
+<circle cx="290" cy="456" r="6" fill="#d9822b"/>
+<text x="302" y="461" font-size="16" text-anchor="start" fill="#172b26">예측과 다른 5개</text>
+<circle cx="450" cy="456" r="6" fill="#fff" stroke="#d9822b" stroke-width="2"/>
+<text x="462" y="461" font-size="16" text-anchor="start" fill="#172b26">추세선 계산에서 뺀 5개(지우지 않음)</text>
+<text x="400" y="490" font-size="16" text-anchor="middle" fill="#52635d">고장이 확인되기 전에는 5개를 뺄 근거가 없어요. 두 경우를 함께 보고해요.</text>
+</svg>

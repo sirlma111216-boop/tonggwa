@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="태양광 출력은 12시에 100으로 가장 크고 밤에는 0이며, 전력 수요는 20시에 90으로 가장 큰 가상 그래프" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="34" font-size="19" text-anchor="middle" fill="#172b26" font-weight="700">하루 동안의 태양광 발전 출력과 전력 수요 (학습용 가상 자료)</text>
+<rect x="90" y="80" width="167.5" height="300" fill="#dce5e0" fill-opacity="0.5"/>
+<rect x="620.4" y="80" width="139.6" height="300" fill="#dce5e0" fill-opacity="0.5"/>
+<line x1="90" y1="380" x2="760" y2="380" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="380" x2="84" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="385" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="90" y1="320" x2="760" y2="320" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="320" x2="84" y2="320" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="325" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="90" y1="260" x2="760" y2="260" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="260" x2="84" y2="260" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="265" font-size="15" text-anchor="end" fill="#172b26">40</text>
+<line x1="90" y1="200" x2="760" y2="200" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="200" x2="84" y2="200" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="205" font-size="15" text-anchor="end" fill="#172b26">60</text>
+<line x1="90" y1="140" x2="760" y2="140" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="140" x2="84" y2="140" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="145" font-size="15" text-anchor="end" fill="#172b26">80</text>
+<line x1="90" y1="80" x2="760" y2="80" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="80" x2="84" y2="80" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="85" font-size="15" text-anchor="end" fill="#172b26">100</text>
+<line x1="90" y1="380" x2="90" y2="80" stroke="#52635d" stroke-width="1.5"/>
+<line x1="90" y1="380" x2="760" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="90" y1="380" x2="90" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="404" font-size="15" text-anchor="middle" fill="#172b26">0</text>
+<line x1="173.8" y1="380" x2="173.8" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="173.8" y="404" font-size="15" text-anchor="middle" fill="#172b26">3</text>
+<line x1="257.5" y1="380" x2="257.5" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="257.5" y="404" font-size="15" text-anchor="middle" fill="#172b26">6</text>
+<line x1="341.3" y1="380" x2="341.3" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="341.3" y="404" font-size="15" text-anchor="middle" fill="#172b26">9</text>
+<line x1="425" y1="380" x2="425" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="425" y="404" font-size="15" text-anchor="middle" fill="#172b26">12</text>
+<line x1="508.8" y1="380" x2="508.8" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="508.8" y="404" font-size="15" text-anchor="middle" fill="#172b26">15</text>
+<line x1="592.5" y1="380" x2="592.5" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="592.5" y="404" font-size="15" text-anchor="middle" fill="#172b26">18</text>
+<line x1="676.3" y1="380" x2="676.3" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="676.3" y="404" font-size="15" text-anchor="middle" fill="#172b26">21</text>
+<line x1="760" y1="380" x2="760" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="760" y="404" font-size="15" text-anchor="middle" fill="#172b26">24</text>
+<text x="425" y="432" font-size="16" text-anchor="middle" fill="#172b26">시각(시)</text>
+<text x="34" y="230" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 34 230)">상대값(최댓값 100)</text>
+<path d="M90,260 L257.5,260 L313.3,200 L425,185 L536.7,170 L648.3,110 L760,230" fill="none" stroke="#3b6fb6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M90,380 L257.5,380 L313.3,335 L369.2,275 L425,230 L480.8,260 L536.7,320 L592.5,372.5 L620.4,380 L760,380" fill="none" stroke="#d9822b" stroke-width="2.5" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<path d="M90,380 L257.5,380 L313.3,290 L369.2,170 L425,80 L480.8,140 L536.7,260 L592.5,365 L620.4,380 L760,380" fill="none" stroke="#d9822b" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="257.5" cy="380" r="4" fill="#d9822b"/>
+<circle cx="313.3" cy="290" r="4" fill="#d9822b"/>
+<circle cx="369.2" cy="170" r="4" fill="#d9822b"/>
+<circle cx="425" cy="80" r="4" fill="#d9822b"/>
+<circle cx="480.8" cy="140" r="4" fill="#d9822b"/>
+<circle cx="536.7" cy="260" r="4" fill="#d9822b"/>
+<circle cx="592.5" cy="365" r="4" fill="#d9822b"/>
+<circle cx="620.4" cy="380" r="4" fill="#d9822b"/>
+<circle cx="90" cy="260" r="4" fill="#3b6fb6"/>
+<circle cx="257.5" cy="260" r="4" fill="#3b6fb6"/>
+<circle cx="313.3" cy="200" r="4" fill="#3b6fb6"/>
+<circle cx="425" cy="185" r="4" fill="#3b6fb6"/>
+<circle cx="536.7" cy="170" r="4" fill="#3b6fb6"/>
+<circle cx="648.3" cy="110" r="4" fill="#3b6fb6"/>
+<circle cx="760" cy="230" r="4" fill="#3b6fb6"/>
+<text x="173.8" y="356" font-size="16" text-anchor="middle" fill="#52635d">밤: 출력 0</text>
+<text x="690.2" y="356" font-size="16" text-anchor="middle" fill="#52635d">밤: 출력 0</text>
+<line x1="110" y1="98" x2="150" y2="98" stroke="#d9822b" stroke-width="3.5"/>
+<text x="158" y="104" font-size="16" text-anchor="start" fill="#172b26">태양광 출력(맑은 날)</text>
+<line x1="110" y1="124" x2="150" y2="124" stroke="#d9822b" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="158" y="130" font-size="16" text-anchor="start" fill="#172b26">태양광 출력(흐린 날, 맑은 날의 절반)</text>
+<line x1="110" y1="150" x2="150" y2="150" stroke="#3b6fb6" stroke-width="3"/>
+<text x="158" y="156" font-size="16" text-anchor="start" fill="#172b26">전력 수요</text>
+</svg>

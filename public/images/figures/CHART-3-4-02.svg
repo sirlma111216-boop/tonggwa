@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="염산 부피에 따른 반응 쌍 수 꺾은선 그래프: 0 mL와 60 mL에서 0, 20 mL에서 최대 40N. 혼합액 Ⅰ 20 mL 40N, Ⅱ 30 mL 30N, Ⅲ 40 mL 20N" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#172b26"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fb6"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+</defs>
+<line x1="100" y1="380" x2="600" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="94" y1="380" x2="100" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="385" font-size="15" fill="#52635d" text-anchor="end">0</text>
+<line x1="100" y1="320" x2="600" y2="320" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="320" x2="100" y2="320" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="325" font-size="15" fill="#52635d" text-anchor="end">10</text>
+<line x1="100" y1="260" x2="600" y2="260" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="260" x2="100" y2="260" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="265" font-size="15" fill="#52635d" text-anchor="end">20</text>
+<line x1="100" y1="200" x2="600" y2="200" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="200" x2="100" y2="200" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="205" font-size="15" fill="#52635d" text-anchor="end">30</text>
+<line x1="100" y1="140" x2="600" y2="140" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="140" x2="100" y2="140" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="145" font-size="15" fill="#52635d" text-anchor="end">40</text>
+<line x1="100" y1="80" x2="600" y2="80" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="80" x2="100" y2="80" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="85" font-size="15" fill="#52635d" text-anchor="end">50</text>
+<line x1="100" y1="380" x2="100" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="404" font-size="15" fill="#52635d" text-anchor="middle">0</text>
+<line x1="183.3" y1="380" x2="183.3" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="183.3" y="404" font-size="15" fill="#52635d" text-anchor="middle">10</text>
+<line x1="266.7" y1="380" x2="266.7" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="266.7" y="404" font-size="15" fill="#52635d" text-anchor="middle">20</text>
+<line x1="350" y1="380" x2="350" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="350" y="404" font-size="15" fill="#52635d" text-anchor="middle">30</text>
+<line x1="433.3" y1="380" x2="433.3" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="433.3" y="404" font-size="15" fill="#52635d" text-anchor="middle">40</text>
+<line x1="516.7" y1="380" x2="516.7" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="516.7" y="404" font-size="15" fill="#52635d" text-anchor="middle">50</text>
+<line x1="600" y1="380" x2="600" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="600" y="404" font-size="15" fill="#52635d" text-anchor="middle">60</text>
+<line x1="100" y1="380" x2="100" y2="70" stroke="#52635d" stroke-width="1.5"/>
+<text x="48" y="230" font-size="16" fill="#172b26" text-anchor="middle" transform="rotate(-90 48 230)">반응한 H⁺·OH⁻ 쌍의 수 (N)</text>
+<text x="100" y="424" font-size="15" fill="#3b6fb6" text-anchor="middle">60</text>
+<text x="183.3" y="424" font-size="15" fill="#3b6fb6" text-anchor="middle">50</text>
+<text x="266.7" y="424" font-size="15" fill="#3b6fb6" text-anchor="middle">40</text>
+<text x="350" y="424" font-size="15" fill="#3b6fb6" text-anchor="middle">30</text>
+<text x="433.3" y="424" font-size="15" fill="#3b6fb6" text-anchor="middle">20</text>
+<text x="516.7" y="424" font-size="15" fill="#3b6fb6" text-anchor="middle">10</text>
+<text x="600" y="424" font-size="15" fill="#3b6fb6" text-anchor="middle">0</text>
+<text x="82" y="404" font-size="15" fill="#172b26" text-anchor="end">염산</text>
+<text x="82" y="424" font-size="15" fill="#3b6fb6" text-anchor="end">NaOH</text>
+<text x="350" y="456" font-size="16" fill="#172b26" text-anchor="middle">부피 (mL) — 두 용액의 부피 합은 항상 60 mL</text>
+<path d="M100,380 L266.7,140 L600,380" fill="none" stroke="#087f68" stroke-width="3.5" stroke-linejoin="round"/>
+<line x1="266.7" y1="380" x2="266.7" y2="140" stroke="#52635d" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="266.7" cy="140" r="7" fill="#d9822b" stroke="#ffffff" stroke-width="2"/>
+<text x="278.7" y="132" font-size="16" fill="#172b26" font-weight="700">Ⅰ (20 mL, 40N)</text>
+<line x1="350" y1="380" x2="350" y2="200" stroke="#52635d" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="350" cy="200" r="7" fill="#d9822b" stroke="#ffffff" stroke-width="2"/>
+<text x="362" y="192" font-size="16" fill="#172b26" font-weight="700">Ⅱ (30 mL, 30N)</text>
+<line x1="433.3" y1="380" x2="433.3" y2="260" stroke="#52635d" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="433.3" cy="260" r="7" fill="#d9822b" stroke="#ffffff" stroke-width="2"/>
+<text x="445.3" y="252" font-size="16" fill="#172b26" font-weight="700">Ⅲ (40 mL, 20N)</text>
+<text x="133.3" y="188" font-size="15" fill="#52635d">H⁺가 모두 반응</text>
+<text x="133.3" y="207" font-size="15" fill="#52635d">(염산이 적은 쪽)</text>
+<text x="466.7" y="116" font-size="15" fill="#52635d">OH⁻가 모두 반응</text>
+<text x="466.7" y="135" font-size="15" fill="#52635d">(NaOH가 적은 쪽)</text>
+<text x="600" y="40" font-size="15" fill="#52635d" text-anchor="end">염산 1 mL당 H⁺ 2N, NaOH 수용액 1 mL당 OH⁻ N</text>
+</svg>

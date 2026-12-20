@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="수평면 위 상자에 오른쪽 8 N, 왼쪽 3 N이 작용하고, 아래 칸에 알짜힘 오른쪽 5 N을 다른 색 화살표로 나타낸 그림. 화살표 길이는 8:3:5.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<text x="400" y="34" font-size="22" text-anchor="middle" font-weight="700">한 물체에 반대 방향의 두 힘이 작용할 때</text>
+<line x1="120" y1="190" x2="680" y2="190" stroke="#52635d" stroke-width="3"/>
+<rect x="350" y="110" width="100" height="80" fill="#e8ece9" stroke="#52635d" stroke-width="2.5" rx="4"/>
+<text x="400" y="158" font-size="17" text-anchor="middle">상자</text>
+<line x1="450" y1="150" x2="656" y2="150" stroke="#3b6fb6" stroke-width="6"/>
+<path d="M674 150 L656 161 L656 139 Z" fill="#3b6fb6"/>
+<text x="562" y="134" font-size="20" text-anchor="middle" font-weight="700" fill="#3b6fb6">8 N</text>
+<line x1="350" y1="150" x2="284" y2="150" stroke="#3b6fb6" stroke-width="6"/>
+<path d="M266 150 L284 139 L284 161 Z" fill="#3b6fb6"/>
+<text x="308" y="134" font-size="20" text-anchor="middle" font-weight="700" fill="#3b6fb6">3 N</text>
+<text x="60" y="110" font-size="17" fill="#52635d">작용하는 두 힘</text>
+<line x1="40" y1="225" x2="760" y2="225" stroke="#dce5e0" stroke-width="2"/>
+<line x1="120" y1="370" x2="680" y2="370" stroke="#52635d" stroke-width="3"/>
+<rect x="350" y="290" width="100" height="80" fill="#e8ece9" stroke="#52635d" stroke-width="2.5" rx="4"/>
+<text x="400" y="338" font-size="17" text-anchor="middle">상자</text>
+<line x1="450" y1="330" x2="570" y2="330" stroke="#d9822b" stroke-width="8"/>
+<path d="M590 330 L570 343 L570 317 Z" fill="#d9822b"/>
+<text x="520" y="312" font-size="20" text-anchor="middle" font-weight="700" fill="#d9822b">알짜힘 5 N</text>
+<text x="60" y="280" font-size="17" fill="#52635d">두 힘을 방향까지 합한 알짜힘: 8 − 3 = 5 N (8 N 쪽)</text>
+<text x="400" y="430" font-size="16" text-anchor="middle" fill="#52635d">화살표 길이는 힘의 크기에 비례해요(8 : 3 : 5).</text>
+</g>
+</svg>

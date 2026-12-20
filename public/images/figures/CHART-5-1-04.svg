@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="2월·3월·4월 최고 기온 18·21·24℃, 최저 기온 8·12·16℃, 매개체 관측 수 0·0·8과 기준선 15℃ (가상 자료)" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="32" font-size="18" text-anchor="middle" fill="#172b26" font-weight="700">월별 기온과 매개체 관측 수 (가상 자료)</text>
+<line x1="100" y1="390" x2="690" y2="390" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="390" x2="94" y2="390" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="395" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="100" y1="340" x2="690" y2="340" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="340" x2="94" y2="340" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="345" font-size="15" text-anchor="end" fill="#172b26">5</text>
+<line x1="100" y1="290" x2="690" y2="290" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="290" x2="94" y2="290" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="295" font-size="15" text-anchor="end" fill="#172b26">10</text>
+<line x1="100" y1="240" x2="690" y2="240" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="240" x2="94" y2="240" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="245" font-size="15" text-anchor="end" fill="#172b26">15</text>
+<line x1="100" y1="190" x2="690" y2="190" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="190" x2="94" y2="190" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="195" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="100" y1="140" x2="690" y2="140" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="140" x2="94" y2="140" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="145" font-size="15" text-anchor="end" fill="#172b26">25</text>
+<line x1="100" y1="90" x2="690" y2="90" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="90" x2="94" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="95" font-size="15" text-anchor="end" fill="#172b26">30</text>
+<line x1="100" y1="390" x2="100" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<text x="44" y="240" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 44 240)">기온(℃)</text>
+<line x1="100" y1="390" x2="690" y2="390" stroke="#52635d" stroke-width="1.5"/>
+<text x="198.3" y="414" font-size="16" text-anchor="middle" fill="#172b26">2월</text>
+<text x="395" y="414" font-size="16" text-anchor="middle" fill="#172b26">3월</text>
+<text x="591.7" y="414" font-size="16" text-anchor="middle" fill="#172b26">4월</text>
+<line x1="690" y1="390" x2="696" y2="390" stroke="#52635d" stroke-width="1.5"/>
+<text x="700" y="395" font-size="15" text-anchor="start" fill="#172b26">0</text>
+<line x1="690" y1="330" x2="696" y2="330" stroke="#52635d" stroke-width="1.5"/>
+<text x="700" y="335" font-size="15" text-anchor="start" fill="#172b26">2</text>
+<line x1="690" y1="270" x2="696" y2="270" stroke="#52635d" stroke-width="1.5"/>
+<text x="700" y="275" font-size="15" text-anchor="start" fill="#172b26">4</text>
+<line x1="690" y1="210" x2="696" y2="210" stroke="#52635d" stroke-width="1.5"/>
+<text x="700" y="215" font-size="15" text-anchor="start" fill="#172b26">6</text>
+<line x1="690" y1="150" x2="696" y2="150" stroke="#52635d" stroke-width="1.5"/>
+<text x="700" y="155" font-size="15" text-anchor="start" fill="#172b26">8</text>
+<line x1="690" y1="90" x2="696" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<text x="700" y="95" font-size="15" text-anchor="start" fill="#172b26">10</text>
+<line x1="690" y1="390" x2="690" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<text x="750" y="240" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(90 750 240)">매개체 관측 수(마리)</text>
+<rect x="168.3" y="390" width="60" height="0" fill="#8a5cb8" fill-opacity="0.55"/>
+<text x="198.3" y="382" font-size="16" text-anchor="middle" fill="#8a5cb8" font-weight="700">0</text>
+<rect x="365" y="390" width="60" height="0" fill="#8a5cb8" fill-opacity="0.55"/>
+<text x="395" y="382" font-size="16" text-anchor="middle" fill="#8a5cb8" font-weight="700">0</text>
+<rect x="561.7" y="150" width="60" height="240" fill="#8a5cb8" fill-opacity="0.55"/>
+<text x="591.7" y="174" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700">8</text>
+<line x1="100" y1="240" x2="690" y2="240" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="108" y="232" font-size="16" text-anchor="start" fill="#c0392b" font-weight="700">기준 15℃</text>
+<path d="M198.3,210 L395,180 L591.7,150" fill="none" stroke="#d9822b" stroke-width="3"/>
+<circle cx="198.3" cy="210" r="5.5" fill="#d9822b"/>
+<text x="208.3" y="201" font-size="16" text-anchor="start" fill="#d9822b" font-weight="700">18</text>
+<circle cx="395" cy="180" r="5.5" fill="#d9822b"/>
+<text x="405" y="171" font-size="16" text-anchor="start" fill="#d9822b" font-weight="700">21</text>
+<circle cx="591.7" cy="150" r="5.5" fill="#d9822b"/>
+<text x="601.7" y="141" font-size="16" text-anchor="start" fill="#d9822b" font-weight="700">24</text>
+<path d="M198.3,310 L395,270 L591.7,230" fill="none" stroke="#3b6fb6" stroke-width="3"/>
+<circle cx="198.3" cy="310" r="5.5" fill="#3b6fb6"/>
+<text x="208.3" y="301" font-size="16" text-anchor="start" fill="#3b6fb6" font-weight="700">8</text>
+<circle cx="395" cy="270" r="5.5" fill="#3b6fb6"/>
+<text x="405" y="261" font-size="16" text-anchor="start" fill="#3b6fb6" font-weight="700">12</text>
+<circle cx="591.7" cy="230" r="5.5" fill="#3b6fb6"/>
+<text x="601.7" y="221" font-size="16" text-anchor="start" fill="#3b6fb6" font-weight="700">16</text>
+<line x1="120" y1="62" x2="150" y2="62" stroke="#d9822b" stroke-width="3"/>
+<text x="158" y="68" font-size="16" text-anchor="start" fill="#172b26">최고 기온(왼쪽 축)</text>
+<line x1="320" y1="62" x2="350" y2="62" stroke="#3b6fb6" stroke-width="3"/>
+<text x="358" y="68" font-size="16" text-anchor="start" fill="#172b26">최저 기온(왼쪽 축)</text>
+<rect x="520" y="54" width="22" height="16" fill="#8a5cb8" fill-opacity="0.55"/>
+<text x="550" y="68" font-size="16" text-anchor="start" fill="#172b26">매개체 관측 수(오른쪽 축)</text>
+<text x="400" y="446" font-size="16" text-anchor="middle" fill="#52635d">최고 기온은 2월부터 15℃ 이상이지만 매개체는 4월에 처음 관측됐어요.</text>
+</svg>

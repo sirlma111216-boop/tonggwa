@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" role="img" aria-label="20℃ 등수온선 깊이: 평상시 모형 서쪽 180 m·동쪽 60 m, 엘니뇨 모형 서쪽 130 m·동쪽 110 m" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="430" y="32" font-size="19" text-anchor="middle" fill="#172b26" font-weight="700">적도 태평양의 20℃ 등수온선 깊이 (단순 모형)</text>
+<path d="M110,80 L390,80 L390,152 C250,152 250,296 110,296 Z" fill="#f3c9c2"/>
+<path d="M110,296 C250,296 250,152 390,152 L390,380 L110,380 Z" fill="#cfe0f3"/>
+<line x1="110" y1="80" x2="390" y2="80" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="80" x2="104" y2="80" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="85" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="110" y1="140" x2="390" y2="140" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="140" x2="104" y2="140" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="145" font-size="15" text-anchor="end" fill="#172b26">50</text>
+<line x1="110" y1="200" x2="390" y2="200" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="200" x2="104" y2="200" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="205" font-size="15" text-anchor="end" fill="#172b26">100</text>
+<line x1="110" y1="260" x2="390" y2="260" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="260" x2="104" y2="260" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="265" font-size="15" text-anchor="end" fill="#172b26">150</text>
+<line x1="110" y1="320" x2="390" y2="320" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="320" x2="104" y2="320" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="325" font-size="15" text-anchor="end" fill="#172b26">200</text>
+<line x1="110" y1="380" x2="390" y2="380" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="380" x2="104" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="385" font-size="15" text-anchor="end" fill="#172b26">250</text>
+<line x1="110" y1="80" x2="110" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="110" y1="380" x2="390" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="390" y1="80" x2="390" y2="380" stroke="#52635d" stroke-width="1"/>
+<path d="M110,296 C250,296 250,152 390,152" fill="none" stroke="#c0392b" stroke-width="3"/>
+<circle cx="110" cy="296" r="5" fill="#c0392b"/>
+<circle cx="390" cy="152" r="5" fill="#c0392b"/>
+<text x="120" y="320" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">180 m</text>
+<text x="380" y="142" font-size="16" text-anchor="end" fill="#172b26" font-weight="700">60 m</text>
+<text x="250" y="212" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="700">20℃</text>
+<text x="250" y="66" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">평상시 모형</text>
+<text x="110" y="404" font-size="16" text-anchor="start" fill="#172b26">서쪽</text>
+<text x="390" y="404" font-size="16" text-anchor="end" fill="#172b26">동쪽</text>
+<text x="54" y="230" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 54 230)">깊이(m) — 아래로 갈수록 깊어요</text>
+<path d="M480,80 L760,80 L760,212 C620,212 620,236 480,236 Z" fill="#f3c9c2"/>
+<path d="M480,236 C620,236 620,212 760,212 L760,380 L480,380 Z" fill="#cfe0f3"/>
+<line x1="480" y1="80" x2="760" y2="80" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="80" x2="474" y2="80" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="85" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="480" y1="140" x2="760" y2="140" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="140" x2="474" y2="140" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="145" font-size="15" text-anchor="end" fill="#172b26">50</text>
+<line x1="480" y1="200" x2="760" y2="200" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="200" x2="474" y2="200" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="205" font-size="15" text-anchor="end" fill="#172b26">100</text>
+<line x1="480" y1="260" x2="760" y2="260" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="260" x2="474" y2="260" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="265" font-size="15" text-anchor="end" fill="#172b26">150</text>
+<line x1="480" y1="320" x2="760" y2="320" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="320" x2="474" y2="320" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="325" font-size="15" text-anchor="end" fill="#172b26">200</text>
+<line x1="480" y1="380" x2="760" y2="380" stroke="#dce5e0" stroke-width="1"/>
+<line x1="480" y1="380" x2="474" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="470" y="385" font-size="15" text-anchor="end" fill="#172b26">250</text>
+<line x1="480" y1="80" x2="480" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="480" y1="380" x2="760" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="760" y1="80" x2="760" y2="380" stroke="#52635d" stroke-width="1"/>
+<path d="M480,236 C620,236 620,212 760,212" fill="none" stroke="#c0392b" stroke-width="3"/>
+<circle cx="480" cy="236" r="5" fill="#c0392b"/>
+<circle cx="760" cy="212" r="5" fill="#c0392b"/>
+<text x="490" y="260" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">130 m</text>
+<text x="750" y="202" font-size="16" text-anchor="end" fill="#172b26" font-weight="700">110 m</text>
+<text x="620" y="212" font-size="16" text-anchor="middle" fill="#c0392b" font-weight="700">20℃</text>
+<text x="620" y="66" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">엘니뇨 모형</text>
+<text x="480" y="404" font-size="16" text-anchor="start" fill="#172b26">서쪽</text>
+<text x="760" y="404" font-size="16" text-anchor="end" fill="#172b26">동쪽</text>
+<text x="424" y="230" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 424 230)">깊이(m) — 아래로 갈수록 깊어요</text>
+<text x="430" y="440" font-size="16" text-anchor="middle" fill="#52635d">두 선은 모두 20℃예요. 선 위(붉은색)는 20℃보다 따뜻한 물, 선 아래(파란색)는 더 찬 물이에요.</text>
+</svg>

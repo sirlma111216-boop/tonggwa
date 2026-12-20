@@ -40,8 +40,8 @@ export function LoginPage() {
           </p>
         </div>
         <div>
-          <label className="field" htmlFor="email">아이디(이메일)</label>
-          <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <label className="field" htmlFor="email">아이디</label>
+          <input id="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
         </div>
         <div>
           <label className="field" htmlFor="pw">비밀번호</label>

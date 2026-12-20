@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="평년 강수량 서쪽 300 mm·동쪽 100 mm, 관측 강수량 서쪽 250 mm·동쪽 140 mm 막대그래프" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="36" font-size="19" text-anchor="middle" fill="#172b26" font-weight="700">어떤 달 서쪽·동쪽 지역의 강수량</text>
+<line x1="120" y1="430" x2="600" y2="430" stroke="#dce5e0" stroke-width="1"/>
+<line x1="120" y1="430" x2="114" y2="430" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="435" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="120" y1="381.4" x2="600" y2="381.4" stroke="#dce5e0" stroke-width="1"/>
+<line x1="120" y1="381.4" x2="114" y2="381.4" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="386.4" font-size="15" text-anchor="end" fill="#172b26">50</text>
+<line x1="120" y1="332.9" x2="600" y2="332.9" stroke="#dce5e0" stroke-width="1"/>
+<line x1="120" y1="332.9" x2="114" y2="332.9" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="337.9" font-size="15" text-anchor="end" fill="#172b26">100</text>
+<line x1="120" y1="284.3" x2="600" y2="284.3" stroke="#dce5e0" stroke-width="1"/>
+<line x1="120" y1="284.3" x2="114" y2="284.3" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="289.3" font-size="15" text-anchor="end" fill="#172b26">150</text>
+<line x1="120" y1="235.7" x2="600" y2="235.7" stroke="#dce5e0" stroke-width="1"/>
+<line x1="120" y1="235.7" x2="114" y2="235.7" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="240.7" font-size="15" text-anchor="end" fill="#172b26">200</text>
+<line x1="120" y1="187.1" x2="600" y2="187.1" stroke="#dce5e0" stroke-width="1"/>
+<line x1="120" y1="187.1" x2="114" y2="187.1" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="192.1" font-size="15" text-anchor="end" fill="#172b26">250</text>
+<line x1="120" y1="138.6" x2="600" y2="138.6" stroke="#dce5e0" stroke-width="1"/>
+<line x1="120" y1="138.6" x2="114" y2="138.6" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="143.6" font-size="15" text-anchor="end" fill="#172b26">300</text>
+<line x1="120" y1="90" x2="600" y2="90" stroke="#dce5e0" stroke-width="1"/>
+<line x1="120" y1="90" x2="114" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="95" font-size="15" text-anchor="end" fill="#172b26">350</text>
+<line x1="120" y1="430" x2="120" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<line x1="120" y1="430" x2="600" y2="430" stroke="#52635d" stroke-width="1.5"/>
+<text x="46" y="260" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 46 260)">강수량(mm)</text>
+<rect x="190" y="138.6" width="70" height="291.4" fill="#3b6fb6"/>
+<rect x="270" y="187.1" width="70" height="242.9" fill="#d9822b"/>
+<text x="225" y="130.6" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">300</text>
+<text x="305" y="179.1" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">250</text>
+<text x="265" y="456" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">서쪽</text>
+<rect x="410" y="332.9" width="70" height="97.1" fill="#3b6fb6"/>
+<rect x="490" y="294" width="70" height="136" fill="#d9822b"/>
+<text x="445" y="324.9" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">100</text>
+<text x="525" y="286" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">140</text>
+<text x="485" y="456" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">동쪽</text>
+<rect x="630" y="110" width="22" height="16" fill="#3b6fb6"/>
+<text x="660" y="124" font-size="16" text-anchor="start" fill="#172b26">평년 강수량</text>
+<rect x="630" y="140" width="22" height="16" fill="#d9822b"/>
+<text x="660" y="154" font-size="16" text-anchor="start" fill="#172b26">관측 강수량</text>
+</svg>

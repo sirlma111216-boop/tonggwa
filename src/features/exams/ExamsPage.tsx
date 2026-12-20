@@ -24,6 +24,9 @@ export function ExamsPage() {
         <p className="small muted" style={{ margin: 0 }}>
           2028학년도 수능 체제의 공식 예시이며 실제 수능 본시험 기출이 아니에요. 원문 페이지를 먼저 풀고 제출한 뒤에 공식 정답과 단계별 풀이가 열려요.
         </p>
+        <p className="small" style={{ margin: '8px 0 0' }}>
+          더 풀어 보고 싶다면 <Link to="/goe">경기도교육청 예시 40문항</Link>도 있어요(원문은 자료집 PDF로 연결).
+        </p>
       </div>
       {years.map((y) => (
         <section key={y} style={{ marginTop: 24 }}>

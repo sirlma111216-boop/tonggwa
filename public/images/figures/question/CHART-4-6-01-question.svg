@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="연료 1,000 J 공급 → 발전 장치 효율 50% → 전동기 효율 60% → 유용한 운동, 중간과 최종 값은 빈칸" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="34" font-size="19" text-anchor="middle" fill="#172b26" font-weight="700">발전 장치와 전동기를 거치는 에너지 전환</text>
+<rect x="40" y="80" width="170" height="200" fill="#087f68" fill-opacity="0.85"/>
+<text x="125" y="178" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">공급한 에너지</text>
+<text x="125" y="202" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">1,000 J</text>
+<rect x="210" y="80" width="14" height="200" fill="#172b26"/>
+<text x="217" y="68" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">발전 장치: 효율 50%</text>
+<rect x="224" y="80" width="206" height="100" fill="#3b6fb6" fill-opacity="0.85"/>
+<text x="327" y="136" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">전기 (　　) J</text>
+<path d="M224,180 C277,180 277,340 330,340 L330,440 C277,440 277,280 224,280 Z" fill="#d9822b" fill-opacity="0.75"/>
+<rect x="330" y="340" width="12" height="100" fill="#d9822b"/>
+<text x="352" y="386" font-size="16" text-anchor="start" fill="#172b26">그 밖의 에너지(주로 열)</text>
+<text x="352" y="408" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">(　　) J</text>
+<rect x="430" y="80" width="14" height="100" fill="#172b26"/>
+<text x="437" y="68" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">전동기: 효율 60%</text>
+<rect x="444" y="80" width="196" height="60" fill="#8a5cb8" fill-opacity="0.85"/>
+<text x="542" y="116" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">(　　) J</text>
+<rect x="640" y="80" width="12" height="60" fill="#8a5cb8"/>
+<text x="662" y="106" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">유용한 운동</text>
+<text x="662" y="128" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">(　　) J</text>
+<path d="M444,140 C502,140 502,250 560,250 L560,290 C502,290 502,180 444,180 Z" fill="#d9822b" fill-opacity="0.75"/>
+<rect x="560" y="250" width="12" height="40" fill="#d9822b"/>
+<text x="582" y="266" font-size="16" text-anchor="start" fill="#172b26">그 밖의 에너지(주로 열)</text>
+<text x="582" y="288" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">(　　) J</text>
+<text x="400" y="490" font-size="16" text-anchor="middle" fill="#52635d">띠의 폭은 에너지의 양에 비례해요. 갈라져 나간 에너지도 사라지지 않고 주변으로 전달돼요.</text>
+</svg>

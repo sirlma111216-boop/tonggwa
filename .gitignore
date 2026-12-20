@@ -2,8 +2,8 @@ node_modules/
 dist/
 public/content/
 public/march/
-tmp/
-output/
+tmp/march-exams/
+tmp/music-validation/
 .env
 .env.*
 !.env.example
@@ -13,3 +13,6 @@ output/
 *.log
 .DS_Store
 Thumbs.db
+
+# 로컬 전용 안내(계정 비밀번호 등)
+*.local.txt

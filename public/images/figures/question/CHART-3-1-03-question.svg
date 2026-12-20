@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="집단 X의 화석 산출 범위 도표: 중생대 지층에서 가는 띠로 시작해 신생대 지층에서 폭이 넓어짐" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#172b26"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fb6"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+</defs>
+<rect x="150" y="70" width="460" height="80" fill="#f3f7f5"/>
+<line x1="150" y1="70" x2="610" y2="70" stroke="#dce5e0" stroke-width="1"/>
+<text x="138" y="116" font-size="16" fill="#172b26" text-anchor="end">신생대</text>
+<rect x="150" y="150" width="460" height="80" fill="#ffffff"/>
+<line x1="150" y1="150" x2="610" y2="150" stroke="#dce5e0" stroke-width="1"/>
+<text x="138" y="196" font-size="16" fill="#172b26" text-anchor="end">중생대</text>
+<rect x="150" y="230" width="460" height="80" fill="#f3f7f5"/>
+<line x1="150" y1="230" x2="610" y2="230" stroke="#dce5e0" stroke-width="1"/>
+<text x="138" y="276" font-size="16" fill="#172b26" text-anchor="end">고생대</text>
+<rect x="150" y="310" width="460" height="80" fill="#ffffff"/>
+<line x1="150" y1="310" x2="610" y2="310" stroke="#dce5e0" stroke-width="1"/>
+<text x="138" y="356" font-size="15" fill="#172b26" text-anchor="end">선캄브리아 시대</text>
+<line x1="150" y1="390" x2="610" y2="390" stroke="#dce5e0" stroke-width="1"/>
+<line x1="150" y1="395" x2="150" y2="62" stroke="#52635d" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="138" y="52" font-size="15" fill="#52635d" text-anchor="end">최근 ↑</text>
+<text x="138" y="412" font-size="15" fill="#52635d" text-anchor="end">오래됨</text>
+<text x="400" y="52" font-size="16" fill="#172b26" text-anchor="middle" font-weight="700">집단 X</text>
+<path d="M401.6,205 L401.6,203 L401.6,201 L401.6,199 L401.6,197 L401.6,195 L401.6,193 L401.6,191 L401.6,189 L401.6,187 L401.6,185 L401.6,183 L401.6,181 L401.6,179 L401.6,177 L401.6,175 L401.6,173 L401.6,171 L401.6,169 L401.6,167 L401.6,165 L401.6,163 L401.6,161 L401.6,159 L401.6,157 L401.6,155 L401.6,153 L401.6,151 L401.6,149 L402,147 L402.7,145 L403.7,143 L404.9,141 L406.4,139 L408.1,137 L409.9,135 L411.9,133 L413.9,131 L416,129 L418.1,127 L420.3,125 L422.3,123 L424.3,121 L426.2,119 L428,117 L429.6,115 L430.9,113 L432,111 L432.9,109 L433.4,107 L433.6,105 L433.6,103 L433.6,101 L433.6,99 L433.6,97 L433.6,95 L433.6,93 L433.6,91 L433.6,89 L433.6,87 L433.6,85 L433.6,83 L433.6,81 L433.6,79 L433.6,77 L433.6,75 L433.6,73 L433.6,71 L366.4,71 L366.4,73 L366.4,75 L366.4,77 L366.4,79 L366.4,81 L366.4,83 L366.4,85 L366.4,87 L366.4,89 L366.4,91 L366.4,93 L366.4,95 L366.4,97 L366.4,99 L366.4,101 L366.4,103 L366.4,105 L366.6,107 L367.1,109 L368,111 L369.1,113 L370.4,115 L372,117 L373.8,119 L375.7,121 L377.7,123 L379.7,125 L381.9,127 L384,129 L386.1,131 L388.1,133 L390.1,135 L391.9,137 L393.6,139 L395.1,141 L396.3,143 L397.3,145 L398,147 L398.4,149 L398.4,151 L398.4,153 L398.4,155 L398.4,157 L398.4,159 L398.4,161 L398.4,163 L398.4,165 L398.4,167 L398.4,169 L398.4,171 L398.4,173 L398.4,175 L398.4,177 L398.4,179 L398.4,181 L398.4,183 L398.4,185 L398.4,187 L398.4,189 L398.4,191 L398.4,193 L398.4,195 L398.4,197 L398.4,199 L398.4,201 L398.4,203 L398.4,205 Z" fill="#087f68" stroke="#087f68" stroke-width="1" stroke-linejoin="round"/>
+<rect x="150" y="424" width="20" height="14" fill="#52635d"/>
+<text x="178" y="437" font-size="15" fill="#52635d">띠의 폭 = 화석이 확인된 양 (상대적인 크기, 눈금 없음)</text>
+<text x="178" y="460" font-size="15" fill="#52635d">세로 길이는 실제 시간 비율과 다름</text>
+</svg>

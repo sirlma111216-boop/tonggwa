@@ -1,29 +1,14 @@
 // 단원 JSON 보강: 용어집(glossary)과 카드별 활동(activity)을 붙인다.
 // - 용어집: 본문의 **용어:** 정의와 **굵은 용어**가 쓰인 문장을 모은다 (용어 패널의 재료).
-// - 활동: content/interactives/<unitId>.json 에 집필된 위젯이 있으면 그것, 없으면 자동 생성
-//   (① 이 카드의 정의 빈칸 → ② 수치 빈칸 → ③ 방금 읽은 문장 순서 맞추기).
+// - 활동: content/interactives/<unitId>.json 에 집필된 위젯만 붙인다.
+//   원고 문장을 기계적으로 잘라 만든 자동 활동(문장 순서 맞추기, 숫자 빈칸, 정의 빈칸, '내 말로 한 줄')은
+//   정답이 하나로 정해지지 않거나 무엇을 하라는지 알 수 없어 2026-11-22에 없앴다. 활동이 필요한 카드는 집필한다.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const normTerm = (t) => t.replace(/[:：.。!?]+$/g, '').trim();
 const stripMd = (s) => s.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
 const sentences = (text) => stripMd(text).split(/(?<=[.!?])\s+(?=[^\s])/).map((s) => s.trim()).filter((s) => s.length > 6);
-
-function hash(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
-  return h >>> 0;
-}
-function shuffle(arr, seed) {
-  const a = [...arr];
-  let s = seed || 1;
-  for (let i = a.length - 1; i > 0; i--) {
-    s = (Math.imul(s, 1103515245) + 12345) >>> 0;
-    const j = s % (i + 1);
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 const STOP = new Set(['오답 원인', '복습', '정답', '공식 정답', '도달 목표', '막혔다면 여기부터 읽어요', '공식 평가 초점']);
 
@@ -63,62 +48,6 @@ export function buildGlossary(unit) {
   return g;
 }
 
-function clozeFromDefinition(step, glossary, allTerms, seed) {
-  const defs = Object.values(glossary).filter((e) => e.definition && e.definedAt && e.definedAt.title === step.title && step.md.includes(`**${e.term}`));
-  if (!defs.length) return null;
-  const e = defs[seed % defs.length];
-  const pool = allTerms.filter((t) => t !== e.term && Math.abs(t.length - e.term.length) <= 6);
-  const distractors = shuffle(pool, seed).slice(0, 3);
-  if (distractors.length < 2) return null;
-  return {
-    widget: 'cloze',
-    title: '방금 읽은 정의, 빈칸을 채워 볼까요?',
-    auto: true,
-    props: { sentence: `____ : ${e.definition}`, answer: e.term, choices: shuffle([e.term, ...distractors], seed + 7) },
-  };
-}
-
-function clozeFromNumber(step, seed) {
-  const cands = [];
-  for (const b of step.md.split(/\n\n+/)) {
-    if (b.startsWith('|') || b.startsWith('#')) continue;
-    for (const s of sentences(b)) {
-      const m = [...s.matchAll(/(?<![\d.×⁻⁰-⁹])(\d+(?:\.\d+)?)(?=\s?(?:m|cm|mm|μm|nm|km|s|ms|μs|g|kg|N|J|배|m\/s|g\/cm³|kg\/m³|℃|K|%|개|단위)\b)/g)];
-      if (m.length >= 1 && s.length < 140) cands.push({ s, m });
-    }
-  }
-  if (!cands.length) return null;
-  const c = cands[seed % cands.length];
-  const pick = c.m[seed % c.m.length];
-  const answer = pick[1];
-  const n = Number(answer);
-  const variants = new Set();
-  for (const f of [10, 0.1, 2, 0.5, 100, 0.01, 3]) {
-    const v = n * f;
-    const txt = Number.isInteger(v) ? String(v) : String(Number(v.toPrecision(3)));
-    if (txt !== answer) variants.add(txt);
-  }
-  const choices = shuffle([answer, ...shuffle([...variants], seed).slice(0, 3)], seed + 3);
-  const sentence = c.s.slice(0, pick.index) + '____' + c.s.slice(pick.index + answer.length);
-  return { widget: 'cloze', title: '수치를 기억하나요?', auto: true, props: { sentence, answer, choices } };
-}
-
-function orderFromParagraph(step, seed) {
-  let best = null;
-  for (const b of step.md.split(/\n\n+/)) {
-    if (b.startsWith('|') || b.startsWith('#') || b.startsWith('**') && /[:：]\*\*/.test(b)) continue;
-    const ss = sentences(b).filter((s) => s.length <= 110);
-    if (ss.length >= 3 && (!best || ss.length > best.length)) best = ss.slice(0, 4);
-  }
-  if (!best) return null;
-  return {
-    widget: 'order',
-    title: '방금 읽은 설명을 순서대로 놓아 보세요',
-    auto: true,
-    props: { items: shuffle(best, seed), answer: best, hint: '글의 흐름(원인 → 결과, 일반 → 예시)을 떠올려 보세요.' },
-  };
-}
-
 export function attachActivities(unit, interactivesDir) {
   const file = path.join(interactivesDir, `${unit.id}.json`);
   const authored = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { activities: [] };
@@ -151,7 +80,6 @@ export function attachActivities(unit, interactivesDir) {
   const allTerms = Object.keys(glossary);
   const used = new Set();
   let authoredCount = 0;
-  let autoCount = 0;
   for (const st of unit.stages) {
     st.steps.forEach((step, idx) => {
       if (step.type === 'question') return;
@@ -184,7 +112,6 @@ export function attachActivities(unit, interactivesDir) {
           if (!/^https:\/\//.test(source.url) || !source.label || !source.note || !['article', 'video', 'interactive'].includes(source.kind)) throw new Error(`${unit.id}: invalid source ${source.url}`);
         }
       }
-      const seed = hash(`${unit.id}/${st.key}/${idx}`);
       const found = (authored.activities || []).filter((a) => matches(a, st, step, idx));
       if (found.length) {
         step.activities = found.map((a) => ({ id: a.id, widget: a.widget, title: a.title, intro: a.intro, props: a.props }));
@@ -193,18 +120,6 @@ export function attachActivities(unit, interactivesDir) {
         return;
       }
       if (authored.pilot) throw new Error(`${unit.id}/${st.key}/${idx}: pilot requires authored activity`);
-      if (step.type === 'remediation') return;
-      const auto =
-        clozeFromDefinition(step, glossary, allTerms, seed) ||
-        clozeFromNumber(step, seed) ||
-        orderFromParagraph(step, seed) || {
-          widget: 'reflect',
-          title: '내 말로 한 줄',
-          auto: true,
-          props: { prompt: `‘${step.title}’에서 기억할 한 가지를 내 말로 적어 보세요.`, placeholder: '핵심 개념과 그 이유를 연결해서 써 보세요.' },
-        };
-      step.activities = [auto];
-      autoCount++;
     });
   }
   for (const a of authored.activities || []) {
@@ -215,7 +130,7 @@ export function attachActivities(unit, interactivesDir) {
   }
   unit.glossaryExtra = authored.glossaryExtra || {};
   unit.links = authored.links || {};
-  return { authoredCount, autoCount };
+  return { authoredCount };
 }
 
 export function enrichUnit(unit, interactivesDir) {

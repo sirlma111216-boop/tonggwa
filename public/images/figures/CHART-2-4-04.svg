@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="같은 눈금의 두 힘–시간 그래프. 장치 A는 폭 0.04 s, 높이 60 N인 삼각형, 장치 B는 폭 0.12 s인 삼각형이며 B의 최대 힘은 물음표로 표시했다.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<line x1="70" y1="380" x2="339" y2="380" stroke="#52635d" stroke-width="2.5"/>
+<line x1="70" y1="380" x2="70" y2="96" stroke="#52635d" stroke-width="2.5"/>
+<line x1="70" y1="380" x2="70" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="70" y="406" font-size="15" text-anchor="middle">0</text>
+<line x1="142.86" y1="380" x2="142.86" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="142.86" y="406" font-size="15" text-anchor="middle">0.04</text>
+<line x1="288.57" y1="380" x2="288.57" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="288.57" y="406" font-size="15" text-anchor="middle">0.12</text>
+<line x1="64" y1="380" x2="70" y2="380" stroke="#52635d" stroke-width="2"/>
+<text x="60" y="385" font-size="15" text-anchor="end">0</text>
+<line x1="64" y1="148.57" x2="70" y2="148.57" stroke="#52635d" stroke-width="2"/>
+<text x="60" y="153.57" font-size="15" text-anchor="end">60</text>
+<text x="343" y="385" font-size="16">시간(s)</text>
+<text x="70" y="86" font-size="16" text-anchor="middle">힘(N)</text>
+<text x="197.5" y="50" font-size="19" text-anchor="middle" font-weight="700" fill="#3b6fb6">장치 A</text>
+<line x1="70" y1="148.57" x2="106.43" y2="148.57" stroke="#dce5e0" stroke-width="2"/>
+<path d="M70 380 L106.42857142857142 148.57142857142858 L142.85714285714283 380" fill="none" stroke="#3b6fb6" stroke-width="4" stroke-linejoin="round"/>
+<line x1="450" y1="380" x2="719" y2="380" stroke="#52635d" stroke-width="2.5"/>
+<line x1="450" y1="380" x2="450" y2="96" stroke="#52635d" stroke-width="2.5"/>
+<line x1="450" y1="380" x2="450" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="450" y="406" font-size="15" text-anchor="middle">0</text>
+<line x1="522.86" y1="380" x2="522.86" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="522.86" y="406" font-size="15" text-anchor="middle">0.04</text>
+<line x1="668.57" y1="380" x2="668.57" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="668.57" y="406" font-size="15" text-anchor="middle">0.12</text>
+<line x1="444" y1="380" x2="450" y2="380" stroke="#52635d" stroke-width="2"/>
+<text x="440" y="385" font-size="15" text-anchor="end">0</text>
+<line x1="444" y1="148.57" x2="450" y2="148.57" stroke="#52635d" stroke-width="2"/>
+<text x="440" y="153.57" font-size="15" text-anchor="end">60</text>
+<text x="723" y="385" font-size="16">시간(s)</text>
+<text x="450" y="86" font-size="16" text-anchor="middle">힘(N)</text>
+<text x="577.5" y="50" font-size="19" text-anchor="middle" font-weight="700" fill="#d9822b">장치 B</text>
+<line x1="450" y1="148.57" x2="705" y2="148.57" stroke="#dce5e0" stroke-width="2"/>
+<path d="M450 380 L559.2857142857142 302.8571428571429 L668.5714285714286 380" fill="none" stroke="#d9822b" stroke-width="4" stroke-linejoin="round"/>
+<text x="559.29" y="286.86" font-size="26" text-anchor="middle" font-weight="700" fill="#d9822b">?</text>
+<text x="400" y="440" font-size="16" text-anchor="middle" fill="#52635d">두 그래프의 눈금은 같아요. B의 최대 힘은 눈금을 표시하지 않았어요.</text>
+</g>
+</svg>

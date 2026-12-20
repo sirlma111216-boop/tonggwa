@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="생산자 8,000 kJ, 1차 소비자 1,200 kJ, 2차 소비자 120 kJ가 새로 저장된 에너지 자료" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="40" font-size="19" text-anchor="middle" fill="#172b26" font-weight="700">같은 기간·같은 면적에서 각 영양단계에 새로 저장된 에너지</text>
+<rect x="180" y="370" width="440" height="70" fill="#087f68" stroke="#087f68" stroke-width="1"/>
+<text x="400" y="400" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="700">생산자</text>
+<text x="400" y="426" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700">8,000 kJ</text>
+<rect x="260" y="274" width="280" height="70" fill="#3b6fb6" stroke="#3b6fb6" stroke-width="1"/>
+<text x="400" y="304" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="700">1차 소비자</text>
+<text x="400" y="330" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700">1,200 kJ</text>
+<rect x="335" y="178" width="130" height="70" fill="#d9822b" stroke="#d9822b" stroke-width="1"/>
+<text x="400" y="208" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="700">2차 소비자</text>
+<text x="400" y="234" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700">120 kJ</text>
+<text x="400" y="476" font-size="16" text-anchor="middle" fill="#52635d">막대 길이는 값에 비례하지 않아요(상위 단계가 보이도록 단계적으로 줄였어요).</text>
+</svg>

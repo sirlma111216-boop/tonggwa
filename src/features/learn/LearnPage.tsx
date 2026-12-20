@@ -5,6 +5,7 @@ import type { AnswerSet, Manifest, Stage, StageKey, Unit } from '../../content/t
 import { progress, unitStageStatus, useProgress } from '../../services/progress/store';
 import type { AnswerRecord } from '../../services/progress/types';
 import { ActivityBlock } from './Activity';
+import { CoachTip } from './CoachTip';
 import { HelpPanel } from './HelpPanel';
 import { Markdown } from './Markdown';
 import { QuestionStep } from './QuestionStep';
@@ -273,6 +274,8 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
 
       <div className={`lesson-body${help ? ' with-help' : ''}`}>
         <div className="lesson-card" key={anim}>
+          {state && step && <CoachTip uid={state.uid} kind={step.type === 'question' ? 'check' : 'read'} />}
+          {stage.key === 'strategy' && idx === 0 && <KiceRefs unit={unit} />}
           {step && step.type !== 'question' && step.lesson && <PilotLesson key={step.lesson.id} unit={unit} step={step} />}
           {step && step.type !== 'question' && !step.lesson && (
             <article className={`step-read${step.type === 'remediation' ? ' step-remed' : ''}`}>
@@ -283,7 +286,7 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
               <h2 className="step-title">{step.title}</h2>
               <Markdown md={step.md} />
               {step.activities?.map((a, i) => (
-                <ActivityBlock key={`${stage.key}/${idx}/${i}`} unitId={unit.id} storeKey={`${stage.key}/${idx}/${i}`} activity={a} />
+                <ActivityBlock key={a.id ?? `${stage.key}/${idx}/${i}`} unitId={unit.id} storeKey={a.id ?? `${stage.key}/${idx}/${i}`} activity={a} />
               ))}
             </article>
           )}
@@ -320,6 +323,46 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
       </footer>
     </div>
     </TermContext.Provider>
+  );
+}
+
+/* ---------------- 수능대비 전략: 연결된 평가원 공식 예시 문항 ---------------- */
+function KiceRefs({ unit }: { unit: Unit }) {
+  if (!unit.kiceRefs?.length) return <GoeRefs unit={unit} />;
+  return (
+    <>
+    <aside className="kice-refs" aria-label="평가원 공식 예시 문항">
+      <strong>실제 평가원 예시 문항은 이렇게 나와요</strong>
+      <p>이 단원과 연결된 평가원 공식 예시 문항이에요. 눌러서 문제가 어떻게 생겼는지 먼저 살펴보세요. 정답과 해설은 ‘직접 풀어 보기’에서 답을 낸 뒤에 열려요.</p>
+      {unit.kiceRefs.map((r) => (
+        <details key={r.id}>
+          <summary>{r.year}년 공개 예시 {r.number}번 · {r.title} <span className="muted small">({r.topic})</span></summary>
+          <figure>
+            <img src={r.image} alt={`평가원 ${r.year}년 공개 예시 ${r.number}번 원문 페이지`} loading="lazy" />
+            <figcaption>평가원 공식 예시 원문 페이지 이미지 · 원문 그대로 보존 (한 쪽에 여러 문항이 있으면 {r.number}번을 보세요)</figcaption>
+          </figure>
+          <Link className="btn" to={`/exams/${r.id}`} target="_blank" rel="noopener noreferrer">이 문항 직접 풀어 보기 ↗</Link>
+        </details>
+      ))}
+    </aside>
+    <GoeRefs unit={unit} />
+    </>
+  );
+}
+
+/** 이 단원의 성취기준이 들어간 경기도교육청 예시 문항. 원문은 외부 PDF라서 목록과 연결만 보여 준다. */
+function GoeRefs({ unit }: { unit: Unit }) {
+  if (!unit.goeRefs?.length) return null;
+  return (
+    <aside className="kice-refs" aria-label="경기도교육청 예시 문항">
+      <strong>이 단원이 들어간 경기도교육청 예시 문항</strong>
+      <p>여러 단원을 한 문제에 묶은 수능형 문항이에요. 단원을 마친 뒤 원문에서 풀고 채점해 보세요.</p>
+      <ul className="goe-ref-list">
+        {unit.goeRefs.map((r) => (
+          <li key={r.id}><Link to={`/goe#${r.id}`} target="_blank" rel="noopener noreferrer">{r.number}번 · {r.title} ↗</Link></li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 
@@ -367,6 +410,10 @@ function StageSummary({ unit, stage, nextStage, manifest }: { unit: Unit; stage:
         </>
       )}
       {unit.pilot && stage.kind === 'read' && <div className="notice notice-info">{stage.steps.flatMap((s) => s.type === 'question' ? [] : s.activities ?? []).filter((a) => up?.activities?.[a.id!]?.done).length} / {stage.steps.flatMap((s) => s.type === 'question' ? [] : s.activities ?? []).length} 활동에 응답했어요. 아직 시도하지 않은 활동은 언제든 돌아가 도전할 수 있어요.</div>}
+      <p className="small muted" style={{ marginTop: 16 }}>
+        {nextLabel ? `계속하려면 아래의 ‘다음 단계로’를 누르세요. ` : '아래의 ‘단원 마치기’를 누르면 다음 단원으로 안내해요. '}
+        여기서 쉬어도 돼요. 여기까지 저장됐고, 다음에는 시작 화면의 버튼이 이어서 할 곳으로 데려다줘요.
+      </p>
       {!nextStage && unit.answerNotes && (
         <div className="notice notice-info" style={{ marginTop: 16, fontSize: 'inherit' }}>
           <Markdown md={unit.answerNotes} />
@@ -403,7 +450,7 @@ function UnitDone({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
         </div>
         <div className="summary-grid">
           <div className="card"><div className="muted small">선택형</div><div className="summary-num">{choiceCorrect}<span>/{choiceTotal}</span></div></div>
-          <div className="card"><div className="muted small">서술형 · 맞게 썼어요</div><div className="summary-num">{shortOk}<span>/{shortTotal}</span></div></div>
+          {shortTotal > 0 && <div className="card"><div className="muted small">서술형 · 맞게 썼어요</div><div className="summary-num">{shortOk}<span>/{shortTotal}</span></div></div>}
         </div>
         {unit.chapterOutro && (
           <div className="notice notice-info" style={{ fontSize: 'inherit' }}>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="힘–시간 그래프. 0~2 s 동안 +3 N(넓이 +6 N·s, 초록), 2~7 s 동안 −2 N(넓이 −10 N·s, 주황)이며 전체 충격량은 −4 N·s.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<text x="400" y="36" font-size="21" text-anchor="middle" font-weight="700">물체에 작용한 수평 알짜힘 (오른쪽이 +)</text>
+<line x1="120" y1="128" x2="715" y2="128" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="120" y1="448" x2="715" y2="448" stroke="#dce5e0" stroke-width="1.5"/>
+<rect x="120" y="128" width="170" height="192" fill="#087f68" fill-opacity="0.25"/>
+<rect x="290" y="320" width="425" height="128" fill="#d9822b" fill-opacity="0.3"/>
+<text x="205" y="232" font-size="21" text-anchor="middle" font-weight="700" fill="#087f68">+6 N·s</text>
+<text x="502.5" y="392" font-size="21" text-anchor="middle" font-weight="700" fill="#a55a12">−10 N·s</text>
+<line x1="120" y1="320" x2="745" y2="320" stroke="#52635d" stroke-width="2.5"/>
+<line x1="120" y1="89.6" x2="120" y2="486.4" stroke="#52635d" stroke-width="2.5"/>
+<line x1="120" y1="314" x2="120" y2="326" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="346" font-size="16" text-anchor="middle">0</text>
+<line x1="290" y1="314" x2="290" y2="326" stroke="#52635d" stroke-width="2"/>
+<text x="290" y="346" font-size="16" text-anchor="middle">2</text>
+<line x1="715" y1="314" x2="715" y2="326" stroke="#52635d" stroke-width="2"/>
+<text x="715" y="346" font-size="16" text-anchor="middle">7</text>
+<line x1="114" y1="128" x2="120" y2="128" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="134" font-size="16" text-anchor="end">+3</text>
+<line x1="114" y1="448" x2="120" y2="448" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="454" font-size="16" text-anchor="end">−2</text>
+<text x="108" y="312" font-size="16" text-anchor="end">0</text>
+<text x="751" y="326" font-size="17">t(s)</text>
+<text x="120" y="77.6" font-size="17" text-anchor="middle">F(N)</text>
+<line x1="120" y1="128" x2="290" y2="128" stroke="#3b6fb6" stroke-width="4.5"/>
+<line x1="290" y1="128" x2="290" y2="448" stroke="#3b6fb6" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="290" y1="448" x2="715" y2="448" stroke="#3b6fb6" stroke-width="4.5"/>
+<line x1="715" y1="448" x2="715" y2="320" stroke="#52635d" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="150" y="508" width="500" height="70" fill="#f3f6f4" rx="10"/>
+<text x="400" y="536" font-size="17" text-anchor="middle">넓이 = 충격량 · 시간축 위는 +, 아래는 −</text>
+<text x="400" y="564" font-size="17" text-anchor="middle" font-weight="700">전체 충격량 = +6 + (−10) = −4 N·s</text>
+</g>
+</svg>

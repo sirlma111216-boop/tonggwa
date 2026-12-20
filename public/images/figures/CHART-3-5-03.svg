@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="얼음을 일정하게 가열할 때의 온도-시간 그래프: ① −20 ℃에서 0 ℃까지 상승, ② 0 ℃에서 수평(융해 중 에너지 흡수), ③ 0 ℃에서 40 ℃까지 상승" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#172b26"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fb6"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+</defs>
+<line x1="100" y1="400" x2="600" y2="400" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="400" x2="100" y2="400" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="405" font-size="15" fill="#52635d" text-anchor="end">−20</text>
+<line x1="100" y1="346.7" x2="600" y2="346.7" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="346.7" x2="100" y2="346.7" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="351.7" font-size="15" fill="#52635d" text-anchor="end">−10</text>
+<line x1="100" y1="293.3" x2="600" y2="293.3" stroke="#52635d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="94" y1="293.3" x2="100" y2="293.3" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="298.3" font-size="15" fill="#52635d" text-anchor="end">0</text>
+<line x1="100" y1="240" x2="600" y2="240" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="240" x2="100" y2="240" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="245" font-size="15" fill="#52635d" text-anchor="end">10</text>
+<line x1="100" y1="186.7" x2="600" y2="186.7" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="186.7" x2="100" y2="186.7" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="191.7" font-size="15" fill="#52635d" text-anchor="end">20</text>
+<line x1="100" y1="133.3" x2="600" y2="133.3" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="133.3" x2="100" y2="133.3" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="138.3" font-size="15" fill="#52635d" text-anchor="end">30</text>
+<line x1="100" y1="80" x2="600" y2="80" stroke="#dce5e0" stroke-width="1"/>
+<line x1="94" y1="80" x2="100" y2="80" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="85" font-size="15" fill="#52635d" text-anchor="end">40</text>
+<line x1="100" y1="400" x2="100" y2="62" stroke="#52635d" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="100" y1="400" x2="620" y2="400" stroke="#52635d" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="50" y="240" font-size="16" fill="#172b26" text-anchor="middle" transform="rotate(-90 50 240)">온도 (℃)</text>
+<text x="620" y="428" font-size="16" fill="#172b26" text-anchor="end">가열 시간 (일정하게 가열)</text>
+<path d="M100,400 L138.5,293.3 L446.2,293.3 L600,80" fill="none" stroke="#3b6fb6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="135.2" y="357.3" font-size="20" fill="#3b6fb6" font-weight="700">①</text>
+<text x="159.2" y="357.3" font-size="16" fill="#172b26">얼음</text>
+<text x="292.3" y="277.3" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">② 융해 중 (얼음 + 물): 0 ℃로 일정</text>
+<text x="493.1" y="144" font-size="20" fill="#3b6fb6" font-weight="700">③</text>
+<text x="517.1" y="144" font-size="16" fill="#172b26">물</text>
+<line x1="196.2" y1="368" x2="196.2" y2="301.3" stroke="#d9822b" stroke-width="2.5" marker-end="url(#aho)"/>
+<line x1="273.1" y1="368" x2="273.1" y2="301.3" stroke="#d9822b" stroke-width="2.5" marker-end="url(#aho)"/>
+<line x1="350" y1="368" x2="350" y2="301.3" stroke="#d9822b" stroke-width="2.5" marker-end="url(#aho)"/>
+<text x="273.1" y="390" font-size="15" fill="#d9822b" text-anchor="middle" font-weight="600">에너지를 계속 흡수 중 (온도는 그대로)</text>
+<text x="600" y="50" font-size="15" fill="#52635d" text-anchor="end">구간 시간 비 약 1 : 8 : 4 (정성적 모형)</text>
+</svg>

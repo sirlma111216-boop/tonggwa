@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="같은 눈금의 두 직사각형. A는 접촉 시간 0.02 s, 평균 힘 100 N, B는 0.10 s, 20 N이며 두 넓이는 모두 2 N·s.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<text x="400" y="34" font-size="21" text-anchor="middle" font-weight="700">평균 힘 × 접촉 시간 = 충격량 (두 넓이가 같아요)</text>
+<line x1="80" y1="326" x2="340" y2="326" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="80" y1="272" x2="340" y2="272" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="80" y1="218" x2="340" y2="218" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="80" y1="164" x2="340" y2="164" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="80" y1="110" x2="340" y2="110" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="80" y1="380" x2="354" y2="380" stroke="#52635d" stroke-width="2.5"/>
+<line x1="80" y1="380" x2="80" y2="96" stroke="#52635d" stroke-width="2.5"/>
+<line x1="80" y1="380" x2="80" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="80" y="406" font-size="15" text-anchor="middle">0</text>
+<line x1="132" y1="380" x2="132" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="132" y="406" font-size="15" text-anchor="middle">0.02</text>
+<line x1="184" y1="380" x2="184" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="184" y="406" font-size="15" text-anchor="middle">0.04</text>
+<line x1="236" y1="380" x2="236" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="236" y="406" font-size="15" text-anchor="middle">0.06</text>
+<line x1="288" y1="380" x2="288" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="288" y="406" font-size="15" text-anchor="middle">0.08</text>
+<line x1="340" y1="380" x2="340" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="340" y="406" font-size="15" text-anchor="middle">0.10</text>
+<line x1="74" y1="380" x2="80" y2="380" stroke="#52635d" stroke-width="2"/>
+<text x="70" y="385" font-size="15" text-anchor="end">0</text>
+<line x1="74" y1="326" x2="80" y2="326" stroke="#52635d" stroke-width="2"/>
+<text x="70" y="331" font-size="15" text-anchor="end">20</text>
+<line x1="74" y1="272" x2="80" y2="272" stroke="#52635d" stroke-width="2"/>
+<text x="70" y="277" font-size="15" text-anchor="end">40</text>
+<line x1="74" y1="218" x2="80" y2="218" stroke="#52635d" stroke-width="2"/>
+<text x="70" y="223" font-size="15" text-anchor="end">60</text>
+<line x1="74" y1="164" x2="80" y2="164" stroke="#52635d" stroke-width="2"/>
+<text x="70" y="169" font-size="15" text-anchor="end">80</text>
+<line x1="74" y1="110" x2="80" y2="110" stroke="#52635d" stroke-width="2"/>
+<text x="70" y="115" font-size="15" text-anchor="end">100</text>
+<text x="358" y="385" font-size="16">시간(s)</text>
+<text x="80" y="86" font-size="16" text-anchor="middle">평균 힘의 크기(N)</text>
+<text x="210" y="68" font-size="19" text-anchor="middle" font-weight="700" fill="#3b6fb6">A 단단한 벽</text>
+<rect x="80" y="110" width="52" height="270" fill="#3b6fb6" stroke="#3b6fb6" stroke-width="3" fill-opacity="0.3"/>
+<text x="144" y="231.5" font-size="16">100 × 0.02</text>
+<text x="144" y="255.5" font-size="17" font-weight="700">= 2 N·s</text>
+<line x1="455" y1="326" x2="715" y2="326" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="455" y1="272" x2="715" y2="272" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="455" y1="218" x2="715" y2="218" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="455" y1="164" x2="715" y2="164" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="455" y1="110" x2="715" y2="110" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="455" y1="380" x2="729" y2="380" stroke="#52635d" stroke-width="2.5"/>
+<line x1="455" y1="380" x2="455" y2="96" stroke="#52635d" stroke-width="2.5"/>
+<line x1="455" y1="380" x2="455" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="455" y="406" font-size="15" text-anchor="middle">0</text>
+<line x1="507" y1="380" x2="507" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="507" y="406" font-size="15" text-anchor="middle">0.02</text>
+<line x1="559" y1="380" x2="559" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="559" y="406" font-size="15" text-anchor="middle">0.04</text>
+<line x1="611" y1="380" x2="611" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="611" y="406" font-size="15" text-anchor="middle">0.06</text>
+<line x1="663" y1="380" x2="663" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="663" y="406" font-size="15" text-anchor="middle">0.08</text>
+<line x1="715" y1="380" x2="715" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="715" y="406" font-size="15" text-anchor="middle">0.10</text>
+<line x1="449" y1="380" x2="455" y2="380" stroke="#52635d" stroke-width="2"/>
+<text x="445" y="385" font-size="15" text-anchor="end">0</text>
+<line x1="449" y1="326" x2="455" y2="326" stroke="#52635d" stroke-width="2"/>
+<text x="445" y="331" font-size="15" text-anchor="end">20</text>
+<line x1="449" y1="272" x2="455" y2="272" stroke="#52635d" stroke-width="2"/>
+<text x="445" y="277" font-size="15" text-anchor="end">40</text>
+<line x1="449" y1="218" x2="455" y2="218" stroke="#52635d" stroke-width="2"/>
+<text x="445" y="223" font-size="15" text-anchor="end">60</text>
+<line x1="449" y1="164" x2="455" y2="164" stroke="#52635d" stroke-width="2"/>
+<text x="445" y="169" font-size="15" text-anchor="end">80</text>
+<line x1="449" y1="110" x2="455" y2="110" stroke="#52635d" stroke-width="2"/>
+<text x="445" y="115" font-size="15" text-anchor="end">100</text>
+<text x="733" y="385" font-size="16">시간(s)</text>
+<text x="455" y="86" font-size="16" text-anchor="middle">평균 힘의 크기(N)</text>
+<text x="585" y="68" font-size="19" text-anchor="middle" font-weight="700" fill="#d9822b">B 완충재</text>
+<rect x="455" y="326" width="260" height="54" fill="#d9822b" stroke="#d9822b" stroke-width="3" fill-opacity="0.3"/>
+<text x="585" y="286" font-size="16" text-anchor="middle">20 × 0.10</text>
+<text x="585" y="310" font-size="17" text-anchor="middle" font-weight="700">= 2 N·s</text>
+<text x="400" y="440" font-size="17" text-anchor="middle" fill="#52635d">시간 5배 × 평균 힘 1/5 → 같은 넓이</text>
+</g>
+</svg>

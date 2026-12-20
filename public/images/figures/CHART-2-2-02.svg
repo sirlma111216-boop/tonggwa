@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="해구 부근, 가운데 지점, 북쪽 지점의 대표 지진 깊이가 10, 60, 130 km로 깊어지고 북쪽 지표에 화산열이 있는 단면 자료.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<text x="420" y="38" font-size="23" text-anchor="middle" font-weight="700">해구에서 북쪽으로 가며 잰 대표 지진 깊이</text>
+<text x="128" y="156" font-size="16" text-anchor="end">0</text>
+<line x1="140" y1="215" x2="720" y2="215" stroke="#dce5e0" stroke-width="1.5"/>
+<text x="128" y="221" font-size="16" text-anchor="end">25</text>
+<line x1="140" y1="280" x2="720" y2="280" stroke="#dce5e0" stroke-width="1.5"/>
+<text x="128" y="286" font-size="16" text-anchor="end">50</text>
+<line x1="140" y1="345" x2="720" y2="345" stroke="#dce5e0" stroke-width="1.5"/>
+<text x="128" y="351" font-size="16" text-anchor="end">75</text>
+<line x1="140" y1="410" x2="720" y2="410" stroke="#dce5e0" stroke-width="1.5"/>
+<text x="128" y="416" font-size="16" text-anchor="end">100</text>
+<line x1="140" y1="475" x2="720" y2="475" stroke="#dce5e0" stroke-width="1.5"/>
+<text x="128" y="481" font-size="16" text-anchor="end">125</text>
+<line x1="140" y1="540" x2="720" y2="540" stroke="#dce5e0" stroke-width="1.5"/>
+<text x="128" y="546" font-size="16" text-anchor="end">150</text>
+<line x1="140" y1="150" x2="720" y2="150" stroke="#52635d" stroke-width="3"/>
+<line x1="140" y1="150" x2="140" y2="550" stroke="#52635d" stroke-width="2.5"/>
+<text x="62" y="345" font-size="18" text-anchor="middle" transform="rotate(-90 62 345)">대표 지진 깊이(km) — 아래로 갈수록 깊음</text>
+<text x="146" y="138" font-size="16" fill="#52635d">지표</text>
+<line x1="330" y1="76" x2="546" y2="76" stroke="#52635d" stroke-width="3"/>
+<path d="M560 76 L546 84 L546 68 Z" fill="#52635d"/>
+<text x="320" y="82" font-size="17" text-anchor="end">남(해구 쪽)</text>
+<text x="572" y="82" font-size="17">북</text>
+<line x1="250" y1="150" x2="250" y2="176" stroke="#52635d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="250" cy="176" r="9" fill="#c0392b"/>
+<text x="266" y="182" font-size="17" font-weight="700" fill="#c0392b">10 km</text>
+<text x="250" y="136" font-size="16" text-anchor="middle">해구 부근</text>
+<line x1="430" y1="150" x2="430" y2="306" stroke="#52635d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="430" cy="306" r="9" fill="#c0392b"/>
+<text x="446" y="312" font-size="17" font-weight="700" fill="#c0392b">60 km</text>
+<text x="430" y="136" font-size="16" text-anchor="middle">가운데 지점</text>
+<line x1="610" y1="150" x2="610" y2="488" stroke="#52635d" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="610" cy="488" r="9" fill="#c0392b"/>
+<text x="626" y="494" font-size="17" font-weight="700" fill="#c0392b">130 km</text>
+<text x="610" y="136" font-size="16" text-anchor="middle">북쪽 지점</text>
+<path d="M228 150 L250 166 L272 150" fill="none" stroke="#3b6fb6" stroke-width="3"/>
+<path d="M641 150 L655 124 L669 150 Z" fill="#d9822b" stroke="#9a5a1c" stroke-width="1.5"/>
+<path d="M676 150 L690 124 L704 150 Z" fill="#d9822b" stroke="#9a5a1c" stroke-width="1.5"/>
+<text x="672" y="116" font-size="16" text-anchor="middle" fill="#9a5a1c">화산열</text>
+<text x="430" y="580" font-size="16" text-anchor="middle" fill="#52635d">세 지점은 해구에서 북쪽으로 차례로 놓여 있어요(가로 간격은 실제 거리가 아님).</text>
+</g>
+</svg>

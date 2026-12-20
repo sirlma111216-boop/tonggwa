@@ -136,3 +136,12 @@ p.keyline strong, p.keyline .term { background: linear-gradient(transparent 58%,
   .ions-ctl { grid-template-columns: 1fr; }
   .callout { grid-template-columns: 1fr; }
 }
+
+/* 수능대비 전략: 연결된 평가원 공식 예시 문항 */
+.kice-refs { margin-bottom: 18px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-input); background: #fbfcfb; }
+.kice-refs > p { margin: 4px 0 10px; font-size: 15px; color: var(--muted); }
+.kice-refs details { border-top: 1px solid var(--border); padding: 8px 0; }
+.kice-refs summary { cursor: pointer; font-weight: 600; }
+.kice-refs figure { margin: 12px 0; }
+.kice-refs img { display: block; max-width: 100%; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.kice-refs figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }

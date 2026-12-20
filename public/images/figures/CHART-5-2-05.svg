@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 485" role="img" aria-label="6시~18시 기온 14·17·23·25·20℃(왼쪽 축)과 기압 1,016·1,015·1,012·1,010·1,011 hPa(오른쪽 축), 따로 그린 상대 습도 30·60·50·65%" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="450" y="32" font-size="18" text-anchor="middle" fill="#172b26" font-weight="700">여러 세로축이 있는 기상 그래프 읽기 (학습용 가상 자료)</text>
+<line x1="90" y1="390" x2="500" y2="390" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="390" x2="84" y2="390" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="395" font-size="15" text-anchor="end" fill="#172b26">10</text>
+<line x1="90" y1="320" x2="500" y2="320" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="320" x2="84" y2="320" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="325" font-size="15" text-anchor="end" fill="#172b26">15</text>
+<line x1="90" y1="250" x2="500" y2="250" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="250" x2="84" y2="250" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="255" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="90" y1="180" x2="500" y2="180" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="180" x2="84" y2="180" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="185" font-size="15" text-anchor="end" fill="#172b26">25</text>
+<line x1="90" y1="110" x2="500" y2="110" stroke="#dce5e0" stroke-width="1"/>
+<line x1="90" y1="110" x2="84" y2="110" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="115" font-size="15" text-anchor="end" fill="#172b26">30</text>
+<line x1="90" y1="390" x2="90" y2="110" stroke="#52635d" stroke-width="1.5"/>
+<line x1="500" y1="390" x2="506" y2="390" stroke="#52635d" stroke-width="1.5"/>
+<text x="510" y="395" font-size="15" text-anchor="start" fill="#172b26">1,005</text>
+<line x1="500" y1="296.7" x2="506" y2="296.7" stroke="#52635d" stroke-width="1.5"/>
+<text x="510" y="301.7" font-size="15" text-anchor="start" fill="#172b26">1,010</text>
+<line x1="500" y1="203.3" x2="506" y2="203.3" stroke="#52635d" stroke-width="1.5"/>
+<text x="510" y="208.3" font-size="15" text-anchor="start" fill="#172b26">1,015</text>
+<line x1="500" y1="110" x2="506" y2="110" stroke="#52635d" stroke-width="1.5"/>
+<text x="510" y="115" font-size="15" text-anchor="start" fill="#172b26">1,020</text>
+<line x1="500" y1="390" x2="500" y2="110" stroke="#52635d" stroke-width="1.5"/>
+<line x1="90" y1="390" x2="500" y2="390" stroke="#52635d" stroke-width="1.5"/>
+<line x1="115" y1="390" x2="115" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="115" y="414" font-size="16" text-anchor="middle" fill="#172b26">6시</text>
+<line x1="205" y1="390" x2="205" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="205" y="414" font-size="16" text-anchor="middle" fill="#172b26">9시</text>
+<line x1="295" y1="390" x2="295" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="295" y="414" font-size="16" text-anchor="middle" fill="#172b26">12시</text>
+<line x1="385" y1="390" x2="385" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="385" y="414" font-size="16" text-anchor="middle" fill="#172b26">15시</text>
+<line x1="475" y1="390" x2="475" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="475" y="414" font-size="16" text-anchor="middle" fill="#172b26">18시</text>
+<text x="38" y="250" font-size="16" text-anchor="middle" fill="#d9822b" font-weight="700" transform="rotate(-90 38 250)">기온(℃)</text>
+<text x="574" y="250" font-size="16" text-anchor="middle" fill="#3b6fb6" font-weight="700" transform="rotate(90 574 250)">기압(hPa)</text>
+<path d="M115,334 L205,292 L295,208 L385,180 L475,250" fill="none" stroke="#d9822b" stroke-width="3"/>
+<path d="M115,184.7 L205,203.3 L295,259.3 L385,296.7 L475,278" fill="none" stroke="#3b6fb6" stroke-width="3" stroke-dasharray="8 5"/>
+<circle cx="115" cy="334" r="5.5" fill="#d9822b"/>
+<rect x="110" y="179.7" width="10" height="10" fill="#3b6fb6"/>
+<circle cx="205" cy="292" r="5.5" fill="#d9822b"/>
+<rect x="200" y="198.3" width="10" height="10" fill="#3b6fb6"/>
+<circle cx="295" cy="208" r="5.5" fill="#d9822b"/>
+<rect x="290" y="254.3" width="10" height="10" fill="#3b6fb6"/>
+<circle cx="385" cy="180" r="5.5" fill="#d9822b"/>
+<rect x="380" y="291.7" width="10" height="10" fill="#3b6fb6"/>
+<circle cx="475" cy="250" r="5.5" fill="#d9822b"/>
+<rect x="470" y="273" width="10" height="10" fill="#3b6fb6"/>
+<line x1="100" y1="64" x2="130" y2="64" stroke="#d9822b" stroke-width="3"/>
+<circle cx="115" cy="64" r="5" fill="#d9822b"/>
+<text x="138" y="70" font-size="16" text-anchor="start" fill="#172b26">기온 — 왼쪽 축(℃)</text>
+<line x1="300" y1="64" x2="330" y2="64" stroke="#3b6fb6" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="310" y="59" width="10" height="10" fill="#3b6fb6"/>
+<text x="338" y="70" font-size="16" text-anchor="start" fill="#172b26">기압 — 오른쪽 축(hPa)</text>
+<text x="785" y="98" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">상대 습도(따로 그린 그래프)</text>
+<line x1="690" y1="390" x2="880" y2="390" stroke="#dce5e0" stroke-width="1"/>
+<line x1="690" y1="390" x2="684" y2="390" stroke="#52635d" stroke-width="1.5"/>
+<text x="680" y="395" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="690" y1="334" x2="880" y2="334" stroke="#dce5e0" stroke-width="1"/>
+<line x1="690" y1="334" x2="684" y2="334" stroke="#52635d" stroke-width="1.5"/>
+<text x="680" y="339" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="690" y1="278" x2="880" y2="278" stroke="#dce5e0" stroke-width="1"/>
+<line x1="690" y1="278" x2="684" y2="278" stroke="#52635d" stroke-width="1.5"/>
+<text x="680" y="283" font-size="15" text-anchor="end" fill="#172b26">40</text>
+<line x1="690" y1="222" x2="880" y2="222" stroke="#dce5e0" stroke-width="1"/>
+<line x1="690" y1="222" x2="684" y2="222" stroke="#52635d" stroke-width="1.5"/>
+<text x="680" y="227" font-size="15" text-anchor="end" fill="#172b26">60</text>
+<line x1="690" y1="166" x2="880" y2="166" stroke="#dce5e0" stroke-width="1"/>
+<line x1="690" y1="166" x2="684" y2="166" stroke="#52635d" stroke-width="1.5"/>
+<text x="680" y="171" font-size="15" text-anchor="end" fill="#172b26">80</text>
+<line x1="690" y1="110" x2="880" y2="110" stroke="#dce5e0" stroke-width="1"/>
+<line x1="690" y1="110" x2="684" y2="110" stroke="#52635d" stroke-width="1.5"/>
+<text x="680" y="115" font-size="15" text-anchor="end" fill="#172b26">100</text>
+<line x1="690" y1="390" x2="690" y2="110" stroke="#52635d" stroke-width="1.5"/>
+<line x1="690" y1="390" x2="880" y2="390" stroke="#52635d" stroke-width="1.5"/>
+<line x1="715" y1="390" x2="715" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="715" y="414" font-size="16" text-anchor="middle" fill="#172b26">시각1</text>
+<line x1="763.3" y1="390" x2="763.3" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="763.3" y="414" font-size="16" text-anchor="middle" fill="#172b26">시각2</text>
+<line x1="811.7" y1="390" x2="811.7" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="811.7" y="414" font-size="16" text-anchor="middle" fill="#172b26">시각3</text>
+<line x1="860" y1="390" x2="860" y2="396" stroke="#52635d" stroke-width="1.5"/>
+<text x="860" y="414" font-size="16" text-anchor="middle" fill="#172b26">시각4</text>
+<text x="640" y="250" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 640 250)">상대 습도(%)</text>
+<path d="M715,306 L763.3,222 L811.7,250 L860,208" fill="none" stroke="#087f68" stroke-width="3"/>
+<circle cx="715" cy="306" r="5.5" fill="#087f68"/>
+<text x="715" y="294" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">30</text>
+<circle cx="763.3" cy="222" r="5.5" fill="#087f68"/>
+<text x="763.3" y="210" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">60</text>
+<circle cx="811.7" cy="250" r="5.5" fill="#087f68"/>
+<text x="811.7" y="274" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">50</text>
+<circle cx="860" cy="208" r="5.5" fill="#087f68"/>
+<text x="860" y="196" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">65</text>
+<text x="735.2" y="334" font-size="17" text-anchor="middle" fill="#8a5cb8" font-weight="700">A</text>
+<line x1="715" y1="350.8" x2="763.3" y2="350.8" stroke="#8a5cb8" stroke-width="2.5"/>
+<text x="835.8" y="334" font-size="17" text-anchor="middle" fill="#8a5cb8" font-weight="700">B</text>
+<line x1="811.7" y1="350.8" x2="860" y2="350.8" stroke="#8a5cb8" stroke-width="2.5"/>
+<text x="450" y="444" font-size="16" text-anchor="middle" fill="#52635d">A 구간 30% → 60%(+30%p), B 구간 50% → 65%(+15%p)</text>
+<text x="450" y="468" font-size="16" text-anchor="middle" fill="#52635d">기온과 기압은 단위가 달라 종이 위 높이로 비교할 수 없어요.</text>
+</svg>

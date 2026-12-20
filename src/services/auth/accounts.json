@@ -7,5 +7,13 @@
       "sirlma111216@gmail.com"
     ],
     "passwordSha256": "3e71c610d3cf492f4cc9fb5c53d416854790d945e48fd8c14b92f28aeefdc823"
+  },
+  {
+    "uid": "student-local-002",
+    "displayName": "학생",
+    "emails": [
+      "adeul"
+    ],
+    "passwordSha256": "cb5e691eeeafaad30b7aead8138c2e3d9d097af0409b59e289b81675b9c475fd"
   }
 ]

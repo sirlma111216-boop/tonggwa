@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 570" role="img" aria-label="경과 시간 0·30·60·90·120초의 기온 18·20·23·21·18℃ 꺾은선그래프, 범위 5℃와 순변화량 0℃ 보조선" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="34" font-size="18" text-anchor="middle" fill="#172b26" font-weight="700">표를 그래프로: 경과 시간과 기온 (가상 자료)</text>
+<line x1="110" y1="440" x2="720" y2="440" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="440" x2="104" y2="440" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="445" font-size="15" text-anchor="end" fill="#172b26">16</text>
+<line x1="110" y1="396.3" x2="720" y2="396.3" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="396.3" x2="104" y2="396.3" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="401.3" font-size="15" text-anchor="end" fill="#172b26">17</text>
+<line x1="110" y1="352.5" x2="720" y2="352.5" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="352.5" x2="104" y2="352.5" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="357.5" font-size="15" text-anchor="end" fill="#172b26">18</text>
+<line x1="110" y1="308.8" x2="720" y2="308.8" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="308.8" x2="104" y2="308.8" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="313.8" font-size="15" text-anchor="end" fill="#172b26">19</text>
+<line x1="110" y1="265" x2="720" y2="265" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="265" x2="104" y2="265" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="270" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="110" y1="221.3" x2="720" y2="221.3" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="221.3" x2="104" y2="221.3" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="226.3" font-size="15" text-anchor="end" fill="#172b26">21</text>
+<line x1="110" y1="177.5" x2="720" y2="177.5" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="177.5" x2="104" y2="177.5" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="182.5" font-size="15" text-anchor="end" fill="#172b26">22</text>
+<line x1="110" y1="133.8" x2="720" y2="133.8" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="133.8" x2="104" y2="133.8" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="138.8" font-size="15" text-anchor="end" fill="#172b26">23</text>
+<line x1="110" y1="90" x2="720" y2="90" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="90" x2="104" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="95" font-size="15" text-anchor="end" fill="#172b26">24</text>
+<line x1="110" y1="440" x2="110" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<line x1="110" y1="440" x2="720" y2="440" stroke="#52635d" stroke-width="1.5"/>
+<line x1="150" y1="440" x2="150" y2="446" stroke="#52635d" stroke-width="1.5"/>
+<text x="150" y="464" font-size="16" text-anchor="middle" fill="#172b26">0초</text>
+<text x="150" y="486" font-size="16" text-anchor="middle" fill="#52635d">(연번 1)</text>
+<line x1="282.5" y1="440" x2="282.5" y2="446" stroke="#52635d" stroke-width="1.5"/>
+<text x="282.5" y="464" font-size="16" text-anchor="middle" fill="#172b26">30초</text>
+<text x="282.5" y="486" font-size="16" text-anchor="middle" fill="#52635d">(연번 2)</text>
+<line x1="415" y1="440" x2="415" y2="446" stroke="#52635d" stroke-width="1.5"/>
+<text x="415" y="464" font-size="16" text-anchor="middle" fill="#172b26">60초</text>
+<text x="415" y="486" font-size="16" text-anchor="middle" fill="#52635d">(연번 3)</text>
+<line x1="547.5" y1="440" x2="547.5" y2="446" stroke="#52635d" stroke-width="1.5"/>
+<text x="547.5" y="464" font-size="16" text-anchor="middle" fill="#172b26">90초</text>
+<text x="547.5" y="486" font-size="16" text-anchor="middle" fill="#52635d">(연번 4)</text>
+<line x1="680" y1="440" x2="680" y2="446" stroke="#52635d" stroke-width="1.5"/>
+<text x="680" y="464" font-size="16" text-anchor="middle" fill="#172b26">120초</text>
+<text x="680" y="486" font-size="16" text-anchor="middle" fill="#52635d">(연번 5)</text>
+<text x="415" y="516" font-size="16" text-anchor="middle" fill="#172b26">시작 뒤 경과 시간(초) — 연번 1이 0초</text>
+<text x="46" y="265" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 46 265)">기온(℃)</text>
+<line x1="110" y1="133.8" x2="720" y2="133.8" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="110" y1="352.5" x2="720" y2="352.5" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="706" y1="350.5" x2="706" y2="143.8" stroke="#c0392b" stroke-width="2"/>
+<path d="M706,134.8 L701.5,143.8 L710.5,143.8 Z" fill="#c0392b"/>
+<line x1="706" y1="135.8" x2="706" y2="342.5" stroke="#c0392b" stroke-width="2"/>
+<path d="M706,351.5 L710.5,342.5 L701.5,342.5 Z" fill="#c0392b"/>
+<text x="698" y="237.1" font-size="16" text-anchor="end" fill="#c0392b" font-weight="700">범위 23 − 18 = 5℃</text>
+<text x="158" y="378.5" font-size="16" text-anchor="start" fill="#3b6fb6" font-weight="700">순변화량(끝값 − 첫값) = 18 − 18 = 0℃</text>
+<path d="M150,352.5 L282.5,265 L415,133.8 L547.5,221.3 L680,352.5" fill="none" stroke="#087f68" stroke-width="3"/>
+<circle cx="150" cy="352.5" r="6" fill="#087f68"/>
+<text x="150" y="338.5" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">18</text>
+<circle cx="282.5" cy="265" r="6" fill="#087f68"/>
+<text x="282.5" y="251" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">20</text>
+<circle cx="415" cy="133.8" r="6" fill="#087f68"/>
+<text x="415" y="119.8" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">23</text>
+<circle cx="547.5" cy="221.3" r="6" fill="#087f68"/>
+<text x="547.5" y="207.3" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">21</text>
+<circle cx="680" cy="352.5" r="6" fill="#087f68"/>
+<text x="680" y="338.5" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">18</text>
+<text x="400" y="552" font-size="16" text-anchor="middle" fill="#52635d">가로축은 연번이 아니라 경과 시간이에요. 30초 간격으로 기록 5개 사이에 간격이 4개 있어요.</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="운동량 수직선 세 개. 처음 +6에서 나중 0, −4, −6으로 가는 화살표가 각각 변화량 −6, −10, −12를 나타낸다.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<text x="400" y="32" font-size="22" text-anchor="middle" font-weight="700">운동량 변화 = 나중 운동량 − 처음 운동량</text>
+<text x="400" y="58" font-size="16" text-anchor="middle" fill="#52635d">(2 kg 물체, 오른쪽이 +, 단위 kg·m/s)</text>
+<text x="20" y="156" font-size="17" font-weight="700">예 1 정지</text>
+<line x1="198" y1="150" x2="752" y2="150" stroke="#52635d" stroke-width="2"/>
+<line x1="198" y1="144" x2="198" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="198" y="176" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-8</text>
+<line x1="266" y1="144" x2="266" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="266" y="176" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-6</text>
+<line x1="334" y1="144" x2="334" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="334" y="176" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-4</text>
+<line x1="402" y1="144" x2="402" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="402" y="176" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-2</text>
+<line x1="470" y1="144" x2="470" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="470" y="176" font-size="15" text-anchor="middle" font-weight="700" fill="#172b26">0</text>
+<line x1="538" y1="144" x2="538" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="538" y="176" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+2</text>
+<line x1="606" y1="144" x2="606" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="606" y="176" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+4</text>
+<line x1="674" y1="144" x2="674" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="674" y="176" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+6</text>
+<line x1="742" y1="144" x2="742" y2="156" stroke="#52635d" stroke-width="2"/>
+<text x="742" y="176" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+8</text>
+<line x1="674" y1="124" x2="484" y2="124" stroke="#c0392b" stroke-width="4"/>
+<path d="M470 124 L484 116 L484 132 Z" fill="#c0392b"/>
+<line x1="674" y1="116" x2="674" y2="150" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="674" cy="150" r="8" fill="#3b6fb6"/>
+<circle cx="470" cy="150" r="8" fill="#d9822b"/>
+<text x="572" y="112" font-size="16" text-anchor="middle" font-weight="700" fill="#c0392b">0 − (+6) = −6</text>
+<text x="20" y="266" font-size="17" font-weight="700">예 2 되튐</text>
+<line x1="198" y1="260" x2="752" y2="260" stroke="#52635d" stroke-width="2"/>
+<line x1="198" y1="254" x2="198" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="198" y="286" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-8</text>
+<line x1="266" y1="254" x2="266" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="266" y="286" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-6</text>
+<line x1="334" y1="254" x2="334" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="334" y="286" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-4</text>
+<line x1="402" y1="254" x2="402" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="402" y="286" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-2</text>
+<line x1="470" y1="254" x2="470" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="470" y="286" font-size="15" text-anchor="middle" font-weight="700" fill="#172b26">0</text>
+<line x1="538" y1="254" x2="538" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="538" y="286" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+2</text>
+<line x1="606" y1="254" x2="606" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="606" y="286" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+4</text>
+<line x1="674" y1="254" x2="674" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="674" y="286" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+6</text>
+<line x1="742" y1="254" x2="742" y2="266" stroke="#52635d" stroke-width="2"/>
+<text x="742" y="286" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+8</text>
+<line x1="674" y1="234" x2="348" y2="234" stroke="#c0392b" stroke-width="4"/>
+<path d="M334 234 L348 226 L348 242 Z" fill="#c0392b"/>
+<line x1="674" y1="226" x2="674" y2="260" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="674" cy="260" r="8" fill="#3b6fb6"/>
+<circle cx="334" cy="260" r="8" fill="#d9822b"/>
+<text x="504" y="222" font-size="16" text-anchor="middle" font-weight="700" fill="#c0392b">−4 − (+6) = −10</text>
+<text x="20" y="376" font-size="17" font-weight="700">예 3 반대로 3 m/s</text>
+<line x1="198" y1="370" x2="752" y2="370" stroke="#52635d" stroke-width="2"/>
+<line x1="198" y1="364" x2="198" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="198" y="396" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-8</text>
+<line x1="266" y1="364" x2="266" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="266" y="396" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-6</text>
+<line x1="334" y1="364" x2="334" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="334" y="396" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-4</text>
+<line x1="402" y1="364" x2="402" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="402" y="396" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">-2</text>
+<line x1="470" y1="364" x2="470" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="470" y="396" font-size="15" text-anchor="middle" font-weight="700" fill="#172b26">0</text>
+<line x1="538" y1="364" x2="538" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="538" y="396" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+2</text>
+<line x1="606" y1="364" x2="606" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="606" y="396" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+4</text>
+<line x1="674" y1="364" x2="674" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="674" y="396" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+6</text>
+<line x1="742" y1="364" x2="742" y2="376" stroke="#52635d" stroke-width="2"/>
+<text x="742" y="396" font-size="15" text-anchor="middle" font-weight="400" fill="#52635d">+8</text>
+<line x1="674" y1="344" x2="280" y2="344" stroke="#c0392b" stroke-width="4"/>
+<path d="M266 344 L280 336 L280 352 Z" fill="#c0392b"/>
+<line x1="674" y1="336" x2="674" y2="370" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="674" cy="370" r="8" fill="#3b6fb6"/>
+<circle cx="266" cy="370" r="8" fill="#d9822b"/>
+<text x="470" y="332" font-size="16" text-anchor="middle" font-weight="700" fill="#c0392b">−6 − (+6) = −12</text>
+<circle cx="200" cy="432" r="8" fill="#3b6fb6"/>
+<text x="214" y="438" font-size="16">처음</text>
+<circle cx="290" cy="432" r="8" fill="#d9822b"/>
+<text x="304" y="438" font-size="16">나중</text>
+<line x1="380" y1="432" x2="418" y2="432" stroke="#c0392b" stroke-width="4"/>
+<path d="M430 432 L418 439 L418 425 Z" fill="#c0392b"/>
+<text x="440" y="438" font-size="16">변화량(처음 → 나중)</text>
+</g>
+</svg>

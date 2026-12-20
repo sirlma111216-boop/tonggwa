@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="운동량–시간 그래프. (0, +2), (2, +8), (6, 0), (7, −2)를 직선으로 이었고 0~2 s 기울기는 +3, 2~7 s 기울기는 −2이며 6 s에 시간축을 지난다.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<text x="400" y="36" font-size="21" text-anchor="middle" font-weight="700">같은 시간축의 운동량 (오른쪽이 +)</text>
+<line x1="120" y1="444" x2="715" y2="444" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="120" y1="316" x2="715" y2="316" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="120" y1="252" x2="715" y2="252" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="120" y1="188" x2="715" y2="188" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="120" y1="124" x2="715" y2="124" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="290" y1="108" x2="290" y2="460" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="630" y1="108" x2="630" y2="460" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="715" y1="108" x2="715" y2="460" stroke="#dce5e0" stroke-width="1.5"/>
+<line x1="120" y1="380" x2="745" y2="380" stroke="#52635d" stroke-width="2.5"/>
+<line x1="120" y1="82.4" x2="120" y2="469.6" stroke="#52635d" stroke-width="2.5"/>
+<line x1="120" y1="374" x2="120" y2="386" stroke="#52635d" stroke-width="2"/>
+<line x1="290" y1="374" x2="290" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="290" y="406" font-size="16" text-anchor="middle">2</text>
+<line x1="630" y1="374" x2="630" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="618" y="406" font-size="16" text-anchor="middle">6</text>
+<line x1="715" y1="374" x2="715" y2="386" stroke="#52635d" stroke-width="2"/>
+<text x="715" y="406" font-size="16" text-anchor="middle">7</text>
+<line x1="114" y1="444" x2="120" y2="444" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="450" font-size="16" text-anchor="end">−2</text>
+<line x1="114" y1="380" x2="120" y2="380" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="386" font-size="16" text-anchor="end">0</text>
+<line x1="114" y1="316" x2="120" y2="316" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="322" font-size="16" text-anchor="end">+2</text>
+<line x1="114" y1="252" x2="120" y2="252" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="258" font-size="16" text-anchor="end">+4</text>
+<line x1="114" y1="188" x2="120" y2="188" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="194" font-size="16" text-anchor="end">+6</text>
+<line x1="114" y1="124" x2="120" y2="124" stroke="#52635d" stroke-width="2"/>
+<text x="108" y="130" font-size="16" text-anchor="end">+8</text>
+<text x="751" y="386" font-size="17">t(s)</text>
+<text x="130" y="72.4" font-size="17">운동량(kg·m/s)</text>
+<path d="M120 316 L290 124 L630 380 L715 444" fill="none" stroke="#8a5cb8" stroke-width="4.5" stroke-linejoin="round"/>
+<circle cx="120" cy="316" r="7" fill="#8a5cb8"/>
+<circle cx="290" cy="124" r="7" fill="#8a5cb8"/>
+<circle cx="630" cy="380" r="10" fill="#d9822b"/>
+<circle cx="715" cy="444" r="7" fill="#8a5cb8"/>
+<text x="130" y="342" font-size="16" font-weight="700" fill="#8a5cb8">+2</text>
+<text x="290" y="110" font-size="16" text-anchor="middle" font-weight="700" fill="#8a5cb8">+8</text>
+<text x="725" y="466" font-size="16" font-weight="700" fill="#8a5cb8">−2</text>
+<text x="644" y="366" font-size="16" font-weight="700" fill="#d9822b">6 s: 순간 정지</text>
+<text x="141.25" y="168.8" font-size="16" font-weight="700" fill="#087f68">기울기 +3</text>
+<text x="141.25" y="188.8" font-size="15" fill="#087f68">(힘 +3 N)</text>
+<text x="485.5" y="200.8" font-size="16" font-weight="700" fill="#a55a12">기울기 −2 (힘 −2 N)</text>
+<text x="383.5" y="354.4" font-size="15" text-anchor="middle" fill="#52635d">2~6 s: 오른쪽으로 움직이며 느려짐</text>
+<rect x="150" y="490" width="500" height="80" fill="#f3f6f4" rx="10"/>
+<text x="400" y="520" font-size="17" text-anchor="middle" font-weight="700">운동량 = 처음 운동량 + 그때까지의 넓이</text>
+<text x="400" y="550" font-size="17" text-anchor="middle">0 s +2 → 2 s +8 → 6 s 0 → 7 s −2</text>
+</g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="해수면 높이 평년값 서쪽 60 cm·동쪽 10 cm, 관측값 서쪽 45 cm·동쪽 25 cm, 편차 서쪽 −15 cm·동쪽 +15 cm" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="36" font-size="19" text-anchor="middle" fill="#172b26" font-weight="700">해수면 높이의 평년값과 관측값 (학습용 가상 자료)</text>
+<line x1="110" y1="420" x2="560" y2="420" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="420" x2="104" y2="420" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="425" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="110" y1="374.3" x2="560" y2="374.3" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="374.3" x2="104" y2="374.3" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="379.3" font-size="15" text-anchor="end" fill="#172b26">10</text>
+<line x1="110" y1="328.6" x2="560" y2="328.6" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="328.6" x2="104" y2="328.6" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="333.6" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="110" y1="282.9" x2="560" y2="282.9" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="282.9" x2="104" y2="282.9" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="287.9" font-size="15" text-anchor="end" fill="#172b26">30</text>
+<line x1="110" y1="237.1" x2="560" y2="237.1" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="237.1" x2="104" y2="237.1" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="242.1" font-size="15" text-anchor="end" fill="#172b26">40</text>
+<line x1="110" y1="191.4" x2="560" y2="191.4" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="191.4" x2="104" y2="191.4" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="196.4" font-size="15" text-anchor="end" fill="#172b26">50</text>
+<line x1="110" y1="145.7" x2="560" y2="145.7" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="145.7" x2="104" y2="145.7" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="150.7" font-size="15" text-anchor="end" fill="#172b26">60</text>
+<line x1="110" y1="100" x2="560" y2="100" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="100" x2="104" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="105" font-size="15" text-anchor="end" fill="#172b26">70</text>
+<line x1="110" y1="420" x2="110" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<line x1="110" y1="420" x2="560" y2="420" stroke="#52635d" stroke-width="1.5"/>
+<text x="46" y="260" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 46 260)">해수면 높이(cm)</text>
+<rect x="170" y="145.7" width="70" height="274.3" fill="#3b6fb6"/>
+<rect x="250" y="214.3" width="70" height="205.7" fill="#d9822b"/>
+<text x="205" y="137.7" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">60</text>
+<text x="285" y="206.3" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">45</text>
+<text x="245" y="446" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">서쪽</text>
+<line x1="170" y1="145.7" x2="342" y2="145.7" stroke="#172b26" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="336" y1="145.7" x2="336" y2="204.3" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M336,214.3 L341,204.3 L331,204.3 Z" fill="#c0392b"/>
+<text x="344" y="186" font-size="16" text-anchor="start" fill="#c0392b" font-weight="700">편차 −15</text>
+<rect x="400" y="374.3" width="70" height="45.7" fill="#3b6fb6"/>
+<rect x="480" y="305.7" width="70" height="114.3" fill="#d9822b"/>
+<text x="435" y="366.3" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">10</text>
+<text x="515" y="297.7" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">25</text>
+<text x="475" y="446" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">동쪽</text>
+<line x1="400" y1="374.3" x2="572" y2="374.3" stroke="#172b26" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="566" y1="374.3" x2="566" y2="315.7" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M566,305.7 L561,315.7 L571,315.7 Z" fill="#c0392b"/>
+<text x="574" y="346" font-size="16" text-anchor="start" fill="#c0392b" font-weight="700">편차 +15</text>
+<rect x="600" y="110" width="22" height="16" fill="#3b6fb6"/>
+<text x="630" y="124" font-size="16" text-anchor="start" fill="#172b26">평년값</text>
+<rect x="600" y="140" width="22" height="16" fill="#d9822b"/>
+<text x="630" y="154" font-size="16" text-anchor="start" fill="#172b26">관측값(어떤 시기)</text>
+<line x1="600" y1="178" x2="622" y2="178" stroke="#172b26" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="630" y="184" font-size="16" text-anchor="start" fill="#172b26">평년값 높이</text>
+<line x1="611" y1="200" x2="611" y2="216" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M611,224 L615,216 L607,216 Z" fill="#c0392b"/>
+<text x="630" y="218" font-size="16" text-anchor="start" fill="#172b26">편차(관측−평년)</text>
+<text x="400" y="486" font-size="17" text-anchor="middle" fill="#172b26">편차의 차(서−동) = (−15) − (+15) = −30 cm</text>
+<text x="400" y="516" font-size="17" text-anchor="middle" fill="#172b26">실제 높이의 차(서−동) = 45 − 25 = 20 cm → 서쪽이 여전히 더 높아요</text>
+<text x="400" y="556" font-size="16" text-anchor="middle" fill="#52635d">해수면 높이는 등수온선 깊이와 다른 물리량이에요(단위: cm, 같은 기준면에서 잰 가상 값).</text>
+</svg>

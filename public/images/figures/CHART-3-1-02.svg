@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="두 자료의 생물 종수 막대그래프: (가) 경계 전 100종, 경계 직후 35종, 훨씬 뒤 90종 / (나) 지층 A 80종, B 25종, C 70종" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#172b26"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fb6"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+</defs>
+<text x="90" y="34" font-size="17" fill="#172b26" font-weight="700">(가) 가상의 해양 생물 자료</text>
+<text x="490" y="34" font-size="17" fill="#172b26" font-weight="700">(나) 지층 A·B·C의 화석 종수</text>
+<line x1="90" y1="364" x2="380" y2="364" stroke="#52635d" stroke-width="1.5"/>
+<line x1="84" y1="364" x2="90" y2="364" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="369" font-size="15" fill="#52635d" text-anchor="end">0</text>
+<line x1="90" y1="304" x2="380" y2="304" stroke="#dce5e0" stroke-width="1"/>
+<line x1="84" y1="304" x2="90" y2="304" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="309" font-size="15" fill="#52635d" text-anchor="end">20</text>
+<line x1="90" y1="244" x2="380" y2="244" stroke="#dce5e0" stroke-width="1"/>
+<line x1="84" y1="244" x2="90" y2="244" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="249" font-size="15" fill="#52635d" text-anchor="end">40</text>
+<line x1="90" y1="184" x2="380" y2="184" stroke="#dce5e0" stroke-width="1"/>
+<line x1="84" y1="184" x2="90" y2="184" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="189" font-size="15" fill="#52635d" text-anchor="end">60</text>
+<line x1="90" y1="124" x2="380" y2="124" stroke="#dce5e0" stroke-width="1"/>
+<line x1="84" y1="124" x2="90" y2="124" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="129" font-size="15" fill="#52635d" text-anchor="end">80</text>
+<line x1="90" y1="64" x2="380" y2="64" stroke="#dce5e0" stroke-width="1"/>
+<line x1="84" y1="64" x2="90" y2="64" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="69" font-size="15" fill="#52635d" text-anchor="end">100</text>
+<line x1="90" y1="56" x2="90" y2="364" stroke="#52635d" stroke-width="1.5"/>
+<rect x="109.3" y="64" width="58" height="300" fill="#087f68" stroke="#ffffff" stroke-width="1.5"/>
+<text x="138.3" y="56" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">100</text>
+<text x="138.3" y="388" font-size="16" fill="#172b26" text-anchor="middle">경계 전</text>
+<rect x="206" y="259" width="58" height="105" fill="#087f68" stroke="#ffffff" stroke-width="1.5"/>
+<text x="235" y="251" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">35</text>
+<text x="235" y="388" font-size="16" fill="#172b26" text-anchor="middle">경계 직후</text>
+<rect x="302.7" y="94" width="58" height="270" fill="#087f68" stroke="#ffffff" stroke-width="1.5"/>
+<text x="331.7" y="86" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">90</text>
+<text x="331.7" y="388" font-size="16" fill="#172b26" text-anchor="middle">훨씬 뒤</text>
+<text x="44" y="214" font-size="16" fill="#172b26" text-anchor="middle" transform="rotate(-90 44 214)">확인된 종수 (종)</text>
+<text x="235" y="416" font-size="16" fill="#52635d" text-anchor="middle">시기 (왼쪽일수록 오래됨)</text>
+<line x1="490" y1="364" x2="780" y2="364" stroke="#52635d" stroke-width="1.5"/>
+<line x1="484" y1="364" x2="490" y2="364" stroke="#52635d" stroke-width="1.5"/>
+<text x="480" y="369" font-size="15" fill="#52635d" text-anchor="end">0</text>
+<line x1="490" y1="304" x2="780" y2="304" stroke="#dce5e0" stroke-width="1"/>
+<line x1="484" y1="304" x2="490" y2="304" stroke="#52635d" stroke-width="1.5"/>
+<text x="480" y="309" font-size="15" fill="#52635d" text-anchor="end">20</text>
+<line x1="490" y1="244" x2="780" y2="244" stroke="#dce5e0" stroke-width="1"/>
+<line x1="484" y1="244" x2="490" y2="244" stroke="#52635d" stroke-width="1.5"/>
+<text x="480" y="249" font-size="15" fill="#52635d" text-anchor="end">40</text>
+<line x1="490" y1="184" x2="780" y2="184" stroke="#dce5e0" stroke-width="1"/>
+<line x1="484" y1="184" x2="490" y2="184" stroke="#52635d" stroke-width="1.5"/>
+<text x="480" y="189" font-size="15" fill="#52635d" text-anchor="end">60</text>
+<line x1="490" y1="124" x2="780" y2="124" stroke="#dce5e0" stroke-width="1"/>
+<line x1="484" y1="124" x2="490" y2="124" stroke="#52635d" stroke-width="1.5"/>
+<text x="480" y="129" font-size="15" fill="#52635d" text-anchor="end">80</text>
+<line x1="490" y1="64" x2="780" y2="64" stroke="#dce5e0" stroke-width="1"/>
+<line x1="484" y1="64" x2="490" y2="64" stroke="#52635d" stroke-width="1.5"/>
+<text x="480" y="69" font-size="15" fill="#52635d" text-anchor="end">100</text>
+<line x1="490" y1="56" x2="490" y2="364" stroke="#52635d" stroke-width="1.5"/>
+<rect x="509.3" y="124" width="58" height="240" fill="#3b6fb6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="538.3" y="116" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">80</text>
+<text x="538.3" y="388" font-size="16" fill="#172b26" text-anchor="middle">지층 A</text>
+<rect x="606" y="289" width="58" height="75" fill="#3b6fb6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="635" y="281" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">25</text>
+<text x="635" y="388" font-size="16" fill="#172b26" text-anchor="middle">지층 B</text>
+<rect x="702.7" y="154" width="58" height="210" fill="#3b6fb6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="731.7" y="146" font-size="16" fill="#172b26" text-anchor="middle" font-weight="600">70</text>
+<text x="731.7" y="388" font-size="16" fill="#172b26" text-anchor="middle">지층 C</text>
+<text x="444" y="214" font-size="16" fill="#172b26" text-anchor="middle" transform="rotate(-90 444 214)">확인된 종수 (종)</text>
+<text x="635" y="416" font-size="16" fill="#52635d" text-anchor="middle">지층 (왼쪽일수록 오래됨)</text>
+</svg>

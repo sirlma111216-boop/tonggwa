@@ -8,15 +8,19 @@ import { fileURLToPath } from 'node:url';
 import { enrichUnit } from './enrich.mjs';
 import { attachConceptJourney } from './concept-journey.mjs';
 import { attachQuestionMedia } from './question-media.mjs';
+import { attachFigures, loadFigurePlacements } from './figures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'content', 'source', '교재');
 const IDX = path.join(ROOT, 'content', 'source', 'index');
 const OUT = path.join(ROOT, 'public', 'content');
 const INTERACTIVES = path.join(ROOT, 'content', 'interactives');
-const activityStats = { authored: 0, auto: 0, textOnly: 0 };
+const activityStats = { authored: 0, textOnly: 0 };
 const FIGURES = JSON.parse(fs.readFileSync(path.join(IDX, 'figures.json'), 'utf8'));
 const figureUse = new Set();
+// 새 교과서 삽화 배치표. replaces 가 있으면 원고의 REF 원본 도판 자리를 새 그림으로 바꾼다.
+const NEW_FIGURES = loadFigurePlacements(ROOT);
+const figureStats = { replaced: 0, attached: 0 };
 
 const STAGES = [
   { key: 'prerequisite', label: '선개념', heading: '1. 선개념', kind: 'check' },
@@ -74,10 +78,21 @@ function rewriteImages(md) {
       const f = FIGURES[id];
       if (!f) throw new Error(`도판 등록표에 없는 그림 ${id}`);
       figureUse.add(id);
+      const redrawn = NEW_FIGURES?.replaces[id];
+      if (redrawn) { figureStats.replaced++; return `![${redrawn.caption}](${redrawn.src})`; }
       // alt = 제목|출처종류|ID → 렌더러가 '교과서/하이탑 원본 이미지 · 재제작 필요' 캡션을 그린다
       return `![${f.title}|${f.kind}|${id}](/content/images/references/${id}.png)`;
     })
-    .replace(/\]\((images\/[^)]+)\)/g, (_, p) => `](/content/${p})`);
+    // 옛 자체 도해(SCI-AUTH-xx)를 다시 그린 새 그림이 있으면 그 자리에서 바꾼다.
+    .replace(/!\[[^\]]*\]\(images\/authored\/(SCI-AUTH-\d+)[^)]*\)/g, (all, id) => {
+      const redrawn = NEW_FIGURES?.authored?.[id];
+      return redrawn ? `![${redrawn.caption}](${redrawn.src})` : all;
+    })
+    .replace(/\]\((images\/[^)]+)\)/g, (_, p) => `](/content/${p})`)
+    // 편집자용 도해 기록·재구성 지시문은 학생 화면에 넣지 않는다.
+    .split(/\n\n+/)
+    .filter((block) => !/^\*\*(자료·도해 기록|도해 재구성 지시문)/.test(block.trim()))
+    .join('\n\n');
 }
 
 function parseChoices(block) {
@@ -124,7 +139,11 @@ function parseStage(body) {
       const ch = parseChoices(b);
       if (ch) cur.choices = ch;
       else if (/^[①②③④⑤]/.test(b)) (cur.choices ||= []).push(b.slice(1).trim()); // 선지가 문단마다 하나씩
-      else cur.prompt.push(b);
+      else if (cur.choices) {
+        // 선지 뒤에 오는 문단은 문항이 아니라 보충 설명이다. 문항에 붙이면 제출 전에 답의 단서가 보인다.
+        cur = null;
+        mdBuf.push(b);
+      } else cur.prompt.push(b);
     } else {
       mdBuf.push(b);
     }
@@ -176,6 +195,19 @@ function parseAnswers(body, fullIds) {
 // 평가 단계는 문항 하나가 한 카드, 앞뒤 설명(막혔다면 …)은 별도 카드.
 const MAX_BLOCKS = { concept: 4, advanced: 4, strategy: 1, prerequisite: 3, concept_check: 3, advanced_check: 3, exam_check: 3 };
 
+// 수능대비 전략의 굵은 표제는 편집 용어라 학생이 처음 보면 무슨 뜻인지 알기 어렵다(예: ‘왜 묻는가?’).
+// 본문은 그대로 두고 카드 제목만 무엇을 다루는 카드인지 드러나게 바꾼다.
+const STRATEGY_TITLES = {
+  '왜 묻는가': '이 단원의 수능형 문항은 무엇을 확인할까?',
+  '처음 볼 것': '문제를 받으면 먼저 확인할 것',
+  '처음 볼 곳': '문제를 받으면 먼저 확인할 것',
+  '적용 조건': '이 풀이 방법이 통하는 조건',
+  '반례': '이 방법이 틀리는 경우(반례)',
+  '힌트': '막혔을 때 쓰는 힌트',
+  '막히면 쓰는 힌트': '막혔을 때 쓰는 힌트',
+  '단계 힌트': '막혔을 때 쓰는 단계별 힌트',
+};
+
 function chunkBlocks(bs, max) {
   const out = [];
   for (let i = 0; i < bs.length; i += max) out.push(bs.slice(i, i + max));
@@ -185,12 +217,14 @@ function chunkBlocks(bs, max) {
 function toSteps(items, st, unitTitle) {
   const steps = [];
   const max = MAX_BLOCKS[st.key] ?? 4;
-  for (const it of items) {
+  const lastQuestion = items.map((it) => it.type).lastIndexOf('question');
+  for (const [itemIndex, it] of items.entries()) {
     if (it.type === 'question') {
       steps.push({ type: 'question', id: it.id });
       continue;
     }
-    const isRemed = it.md.startsWith('**막혔다면');
+    // 평가 단계에서 마지막 문항 뒤에 오는 글은 표제가 없어도 보충 설명 카드다.
+    const isRemed = it.md.startsWith('**막혔다면') || (st.kind === 'check' && lastQuestion >= 0 && itemIndex > lastQuestion);
     // #### 소제목 단위로 나눈다
     const sections = [];
     let cur = { title: null, blocks: [] };
@@ -204,7 +238,8 @@ function toSteps(items, st, unitTitle) {
     }
     if (cur.blocks.length || cur.title) sections.push(cur);
     for (const sec of sections) {
-      const parts = chunkBlocks(sec.blocks, max);
+      // 수능대비 전략의 새 형식(#### 이런 문제가 나와요 …)은 소제목 하나가 한 화면이다. 옛 형식(굵은 표제 문단)은 문단마다 한 화면.
+      const parts = chunkBlocks(sec.blocks, st.key === 'strategy' && sec.title ? 4 : max);
       parts.forEach((p, i) => {
         let title = isRemed ? '막혔다면 여기부터 읽어요' : sec.title ?? null;
         let md = p.join('\n\n');
@@ -216,6 +251,7 @@ function toSteps(items, st, unitTitle) {
           const lab = md.match(/^\*\*([^*\n]{2,40}?)\*\*(?=\s|$)/);
           if (lab) {
             title = lab[1].replace(/[:：]$/, '').trim();
+            if (st.key === 'strategy') title = STRATEGY_TITLES[title.replace(/[?？]$/, '')] ?? title;
             md = md.slice(lab[0].length);
             fromLabel = true;
           } else title = unitTitle ?? st.label;
@@ -401,6 +437,35 @@ function main() {
   fs.mkdirSync(path.join(OUT, 'exams'), { recursive: true });
 
   const chapters = CHAPTER_FILES.map((c) => parseChapter(c, index, prereqIndex));
+  // 평가원 공식 예시 문항 해설의 ‘연결 학습’ 성취기준 코드로 단원과 문항을 잇는다(수능대비 전략에서 실제 예시를 보여 준다).
+  const kice = parseKice();
+  const kiceByCode = {};
+  for (const it of kice.items) {
+    const sol = kice.solutions[it.id];
+    const text = [sol?.startMd ?? '', sol?.md ?? ''].join('\n');
+    const line = text.split('\n').find((l) => l.includes('연결 학습:')) ?? '';
+    for (const m of line.matchAll(/10통과[12]-\d\d-\d\d/g)) (kiceByCode[m[0]] ||= []).push({ id: it.id, year: it.year, number: it.number, title: it.title, topic: it.topic, image: it.image });
+  }
+  // 경기도교육청 평가문항 예시 자료집(2025.11) 40문항: 문항 원문은 싣지 않는다(이용 허락 표시 없음).
+  // 분류·자체 요약·원문 PDF 쪽 번호·정답 번호만 content/goe/items.json 에 두고, 정답은 제출 뒤에만 받도록 파일을 나눈다.
+  const goeFile = path.join(ROOT, 'content', 'goe', 'items.json');
+  const goe = fs.existsSync(goeFile) ? JSON.parse(read(goeFile)) : null;
+  const goeByCode = {};
+  if (goe) {
+    const knownCodes = new Set(chapters.flatMap((c) => c.units.map((u) => u.code)));
+    const seen = new Set();
+    if (goe.items.length !== goe.source.itemCount) throw new Error(`goe: 문항 수 ${goe.items.length} ≠ ${goe.source.itemCount}`);
+    for (const it of goe.items) {
+      if (!/^GOE-2025-Q\d\d$/.test(it.id) || seen.has(it.id)) throw new Error(`goe: 잘못되거나 중복된 ID ${it.id}`);
+      seen.add(it.id);
+      if (!Number.isInteger(it.answerIndex) || it.answerIndex < 0 || it.answerIndex > 4) throw new Error(`goe: 정답 번호 없음 ${it.id}`);
+      if (!Number.isInteger(it.pdfPage) || !it.title || !it.summary || !it.codes?.length) throw new Error(`goe: 필수 항목 누락 ${it.id}`);
+      for (const code of it.codes) {
+        if (!knownCodes.has(code)) throw new Error(`goe: 단원에 없는 성취기준 ${it.id} ${code}`);
+        (goeByCode[code] ||= []).push({ id: it.id, number: it.number, title: it.title, pdfPage: it.pdfPage });
+      }
+    }
+  }
   let totalQ = 0;
   const allIds = new Set();
   const manifestChapters = [];
@@ -410,10 +475,13 @@ function main() {
       const st = enrichUnit(u, INTERACTIVES);
       attachConceptJourney(u, path.join(INTERACTIVES, '..', 'lessons'));
       attachQuestionMedia(u, path.join(INTERACTIVES, '..', 'lessons'), path.join(ROOT, 'public'));
-      activityStats.authored += st.authoredCount; activityStats.auto += st.autoCount;
+      figureStats.attached += attachFigures(u, u._answers, NEW_FIGURES);
+      activityStats.authored += st.authoredCount;
       for (const sg of u.stages) for (const sp of sg.steps) if (sp.type !== 'question' && !sp.activities) activityStats.textOnly++;
       const { _answers, ...pub } = u;
       if (ch.units[ch.units.length - 1] === u && ch.outro) pub.chapterOutro = ch.outro;
+      if (kiceByCode[u.code]?.length) pub.kiceRefs = kiceByCode[u.code];
+      if (goeByCode[u.code]?.length) pub.goeRefs = goeByCode[u.code];
       fs.writeFileSync(path.join(OUT, 'units', `${u.id}.json`), JSON.stringify(pub));
       fs.writeFileSync(path.join(OUT, 'answers', `${u.id}.json`), JSON.stringify(_answers));
       const qc = Object.keys(u.questions).length;
@@ -430,9 +498,17 @@ function main() {
   const idxSet = new Set(index.question_ids);
   for (const id of allIds) if (!idxSet.has(id)) throw new Error(`색인에 없는 문항 ${id}`);
 
-  const kice = parseKice();
   fs.writeFileSync(path.join(OUT, 'exams', 'kice.json'), JSON.stringify({ intro: kice.intro, items: kice.items }));
   fs.writeFileSync(path.join(OUT, 'exams', 'kice-solutions.json'), JSON.stringify(kice.solutions));
+  if (goe) {
+    const unitByCode = {};
+    for (const c of chapters) for (const u of c.units) unitByCode[u.code] ??= { id: u.id, title: u.title, chapter: c.title };
+    fs.writeFileSync(path.join(OUT, 'exams', 'goe.json'), JSON.stringify({
+      source: goe.source,
+      items: goe.items.map(({ answerIndex, ...it }) => ({ ...it, units: it.codes.map((code) => ({ code, ...unitByCode[code] })) })),
+    }));
+    fs.writeFileSync(path.join(OUT, 'exams', 'goe-answers.json'), JSON.stringify(Object.fromEntries(goe.items.map((it) => [it.id, { choiceIndex: it.answerIndex }]))));
+  }
 
   copyImages();
   // 이미지 경로 검사
@@ -455,7 +531,8 @@ function main() {
   };
   fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2));
   console.log(`figures used: ${figureUse.size}/${Object.keys(FIGURES).length}`);
-  console.log(`activities: authored=${activityStats.authored} auto=${activityStats.auto} textOnly=${activityStats.textOnly}`);
+  if (NEW_FIGURES) console.log(`new figures: ${NEW_FIGURES.list.length} · REF 대체 ${figureStats.replaced}곳 · 화면 배치 ${figureStats.attached}곳`);
+  console.log(`activities: authored=${activityStats.authored} textOnly=${activityStats.textOnly}`);
   console.log(`content OK: units=${manifest.stats.units} standards=${manifest.stats.standards} questions=${totalQ} kice=${kice.items.length} images=${manifest.stats.images}`);
 }
 

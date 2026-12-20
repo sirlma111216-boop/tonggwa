@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="같은 RNA A U G C C U G A A를 두 줄로 놓은 도식. 첫째 염기부터 묶으면 AUG, CCU, GAA, 둘째 염기부터 묶으면 A 다음 UGC, CUG, 남는 AA가 된다.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<text x="400" y="34" font-size="21" text-anchor="middle" font-weight="700">같은 RNA라도 읽기 시작 위치가 바뀌면 묶음이 달라져요</text>
+<text x="20" y="140" font-size="17" font-weight="700">첫째 염기부터</text>
+<rect x="152" y="102" width="162" height="60" fill="#087f68" stroke="#087f68" stroke-width="3" rx="10" fill-opacity="0.14"/>
+<text x="232" y="188" font-size="18" text-anchor="middle" font-weight="700" fill="#087f68">AUG</text>
+<rect x="320" y="102" width="162" height="60" fill="#3b6fb6" stroke="#3b6fb6" stroke-width="3" rx="10" fill-opacity="0.14"/>
+<text x="400" y="188" font-size="18" text-anchor="middle" font-weight="700" fill="#3b6fb6">CCU</text>
+<rect x="488" y="102" width="162" height="60" fill="#8a5cb8" stroke="#8a5cb8" stroke-width="3" rx="10" fill-opacity="0.14"/>
+<text x="568" y="188" font-size="18" text-anchor="middle" font-weight="700" fill="#8a5cb8">GAA</text>
+<rect x="156" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="178" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">A</text>
+<rect x="212" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="234" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">U</text>
+<rect x="268" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="290" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">G</text>
+<rect x="324" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="346" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">C</text>
+<rect x="380" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="402" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">C</text>
+<rect x="436" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="458" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">U</text>
+<rect x="492" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="514" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">G</text>
+<rect x="548" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="570" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">A</text>
+<rect x="604" y="110" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="626" y="140" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">A</text>
+<text x="20" y="310" font-size="17" font-weight="700">둘째 염기부터</text>
+<rect x="208" y="272" width="162" height="60" fill="#d9822b" stroke="#d9822b" stroke-width="3" rx="10" fill-opacity="0.14"/>
+<text x="288" y="358" font-size="18" text-anchor="middle" font-weight="700" fill="#d9822b">UGC</text>
+<rect x="376" y="272" width="162" height="60" fill="#c0392b" stroke="#c0392b" stroke-width="3" rx="10" fill-opacity="0.14"/>
+<text x="456" y="358" font-size="18" text-anchor="middle" font-weight="700" fill="#c0392b">CUG</text>
+<rect x="152" y="272" width="50" height="60" fill="none" stroke="#52635d" stroke-width="2" rx="10" stroke-dasharray="6 5"/>
+<rect x="544" y="272" width="106" height="60" fill="none" stroke="#52635d" stroke-width="2" rx="10" stroke-dasharray="6 5"/>
+<rect x="156" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="178" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">A</text>
+<rect x="212" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="234" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">U</text>
+<rect x="268" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="290" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">G</text>
+<rect x="324" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="346" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">C</text>
+<rect x="380" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="402" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">C</text>
+<rect x="436" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="458" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">U</text>
+<rect x="492" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="514" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">G</text>
+<rect x="548" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="570" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">A</text>
+<rect x="604" y="280" width="44" height="44" fill="#ffffff" stroke="#52635d" stroke-width="2" rx="6"/>
+<text x="626" y="310" font-size="24" text-anchor="middle" font-weight="700" fill="#172b26">A</text>
+<line x1="234" y1="250" x2="234" y2="258" stroke="#52635d" stroke-width="2.5"/>
+<path d="M234 268 L228 258 L240 258 Z" fill="#52635d"/>
+<text x="246" y="254" font-size="15" fill="#52635d">한 칸 옮겨 시작</text>
+<text x="400" y="420" font-size="16" text-anchor="middle" fill="#52635d">점선 칸은 세 염기 묶음을 이루지 못한 부분이에요.</text>
+</g>
+</svg>

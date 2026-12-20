@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="판 A와 B가 모두 동쪽으로 움직이는 두 경우. A 2 cm/년, B 5 cm/년이면 1년 뒤 사이가 3 cm 벌어지고, A 5 cm/년, B 2 cm/년이면 3 cm 가까워진다. B 기준 C의 상대 속도는 2−5=−3 cm/년.">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#172b26">
+<text x="400" y="32" font-size="21" text-anchor="middle" font-weight="700">두 판이 모두 동쪽으로 움직여도 사이 거리는 달라질 수 있어요</text>
+<rect x="20" y="48" width="370" height="255" fill="#f3f6f4" rx="10"/>
+<text x="205" y="74" font-size="16" text-anchor="middle" font-weight="700">경우 1: A 동쪽 2 cm/년, B 동쪽 5 cm/년</text>
+<text x="30" y="102" font-size="15" fill="#52635d">처음</text>
+<rect x="70" y="122" width="90" height="34" fill="#dbe7f5" stroke="#3b6fb6" stroke-width="2"/>
+<text x="115" y="146" font-size="16" text-anchor="middle">판 A</text>
+<rect x="230" y="122" width="90" height="34" fill="#f7e2cb" stroke="#d9822b" stroke-width="2"/>
+<text x="275" y="146" font-size="16" text-anchor="middle">판 B</text>
+<line x1="115" y1="112" x2="135" y2="112" stroke="#087f68" stroke-width="4"/>
+<path d="M147 112 L135 119 L135 105 Z" fill="#087f68"/>
+<line x1="275" y1="112" x2="343" y2="112" stroke="#087f68" stroke-width="4"/>
+<path d="M355 112 L343 119 L343 105 Z" fill="#087f68"/>
+<text x="151" y="118" font-size="15" font-weight="700" fill="#087f68">2</text>
+<text x="359" y="118" font-size="15" font-weight="700" fill="#087f68">5</text>
+<line x1="160" y1="164" x2="230" y2="164" stroke="#c0392b" stroke-width="2"/>
+<line x1="160" y1="158" x2="160" y2="170" stroke="#c0392b" stroke-width="2"/>
+<line x1="230" y1="158" x2="230" y2="170" stroke="#c0392b" stroke-width="2"/>
+<text x="30" y="194" font-size="15" fill="#52635d">1년 뒤</text>
+<rect x="102" y="214" width="90" height="34" fill="#dbe7f5" stroke="#3b6fb6" stroke-width="2"/>
+<text x="147" y="238" font-size="16" text-anchor="middle">판 A</text>
+<rect x="310" y="214" width="90" height="34" fill="#f7e2cb" stroke="#d9822b" stroke-width="2"/>
+<text x="355" y="238" font-size="16" text-anchor="middle">판 B</text>
+<line x1="192" y1="256" x2="310" y2="256" stroke="#c0392b" stroke-width="2"/>
+<line x1="192" y1="250" x2="192" y2="262" stroke="#c0392b" stroke-width="2"/>
+<line x1="310" y1="250" x2="310" y2="262" stroke="#c0392b" stroke-width="2"/>
+<text x="205" y="296" font-size="17" text-anchor="middle" font-weight="700" fill="#c0392b">사이 거리 3 cm 늘어남 → 발산</text>
+<rect x="410" y="48" width="370" height="255" fill="#f3f6f4" rx="10"/>
+<text x="595" y="74" font-size="16" text-anchor="middle" font-weight="700">경우 2: A 동쪽 5 cm/년, B 동쪽 2 cm/년</text>
+<text x="420" y="102" font-size="15" fill="#52635d">처음</text>
+<rect x="460" y="122" width="90" height="34" fill="#dbe7f5" stroke="#3b6fb6" stroke-width="2"/>
+<text x="505" y="146" font-size="16" text-anchor="middle">판 A</text>
+<rect x="620" y="122" width="90" height="34" fill="#f7e2cb" stroke="#d9822b" stroke-width="2"/>
+<text x="665" y="146" font-size="16" text-anchor="middle">판 B</text>
+<line x1="505" y1="112" x2="573" y2="112" stroke="#087f68" stroke-width="4"/>
+<path d="M585 112 L573 119 L573 105 Z" fill="#087f68"/>
+<line x1="665" y1="112" x2="685" y2="112" stroke="#087f68" stroke-width="4"/>
+<path d="M697 112 L685 119 L685 105 Z" fill="#087f68"/>
+<text x="589" y="118" font-size="15" font-weight="700" fill="#087f68">5</text>
+<text x="701" y="118" font-size="15" font-weight="700" fill="#087f68">2</text>
+<line x1="550" y1="164" x2="620" y2="164" stroke="#c0392b" stroke-width="2"/>
+<line x1="550" y1="158" x2="550" y2="170" stroke="#c0392b" stroke-width="2"/>
+<line x1="620" y1="158" x2="620" y2="170" stroke="#c0392b" stroke-width="2"/>
+<text x="420" y="194" font-size="15" fill="#52635d">1년 뒤</text>
+<rect x="540" y="214" width="90" height="34" fill="#dbe7f5" stroke="#3b6fb6" stroke-width="2"/>
+<text x="585" y="238" font-size="16" text-anchor="middle">판 A</text>
+<rect x="652" y="214" width="90" height="34" fill="#f7e2cb" stroke="#d9822b" stroke-width="2"/>
+<text x="697" y="238" font-size="16" text-anchor="middle">판 B</text>
+<line x1="630" y1="256" x2="652" y2="256" stroke="#c0392b" stroke-width="2"/>
+<line x1="630" y1="250" x2="630" y2="262" stroke="#c0392b" stroke-width="2"/>
+<line x1="652" y1="250" x2="652" y2="262" stroke="#c0392b" stroke-width="2"/>
+<text x="595" y="296" font-size="17" text-anchor="middle" font-weight="700" fill="#c0392b">사이 거리 3 cm 줄어듦 → 수렴</text>
+<line x1="40" y1="345" x2="108" y2="345" stroke="#172b26" stroke-width="3"/>
+<path d="M120 345 L108 352 L108 338 Z" fill="#172b26"/>
+<text x="128" y="351" font-size="16">동쪽 = (+)</text>
+<text x="40" y="378" font-size="15" fill="#52635d">초록 화살표 길이 = 1년 동안 움직인 거리(속력에 비례)</text>
+<rect x="410" y="320" width="370" height="118" fill="#f3f6f4" rx="10"/>
+<text x="595" y="344" font-size="16" text-anchor="middle" font-weight="700">B를 기준으로 본 C의 상대 속도</text>
+<text x="430" y="374" font-size="16" font-weight="700">B</text>
+<line x1="520" y1="368" x2="588" y2="368" stroke="#087f68" stroke-width="4"/>
+<path d="M600 368 L588 375 L588 361 Z" fill="#087f68"/>
+<text x="606" y="374" font-size="15">+5</text>
+<text x="430" y="400" font-size="16" font-weight="700">C</text>
+<line x1="520" y1="394" x2="540" y2="394" stroke="#087f68" stroke-width="4"/>
+<path d="M552 394 L540 401 L540 387 Z" fill="#087f68"/>
+<text x="558" y="400" font-size="15">+2</text>
+<text x="430" y="428" font-size="16" font-weight="700">C−B</text>
+<line x1="520" y1="422" x2="484" y2="422" stroke="#c0392b" stroke-width="4"/>
+<path d="M472 422 L484 415 L484 429 Z" fill="#c0392b"/>
+<text x="530" y="428" font-size="15" fill="#c0392b">2 − 5 = −3 cm/년 (B에 대해 서쪽)</text>
+<line x1="520" y1="356" x2="520" y2="432" stroke="#52635d" stroke-width="1.5" stroke-dasharray="4 4"/>
+</g>
+</svg>

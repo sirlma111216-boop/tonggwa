@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 455" role="img" aria-label="기온 20.0·20.5·21.0·21.5℃를 세로축 0~25℃ 그래프와 19.5~22.0℃ 그래프로 나란히 그린 그림" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="34" font-size="18" text-anchor="middle" fill="#172b26" font-weight="700">같은 자료, 다른 세로축 범위 (학습용 가상 자료)</text>
+<text x="230" y="78" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">(가) 세로축 0~25℃</text>
+<line x1="100" y1="380" x2="360" y2="380" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="380" x2="94" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="385" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="100" y1="324" x2="360" y2="324" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="324" x2="94" y2="324" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="329" font-size="15" text-anchor="end" fill="#172b26">5</text>
+<line x1="100" y1="268" x2="360" y2="268" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="268" x2="94" y2="268" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="273" font-size="15" text-anchor="end" fill="#172b26">10</text>
+<line x1="100" y1="212" x2="360" y2="212" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="212" x2="94" y2="212" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="217" font-size="15" text-anchor="end" fill="#172b26">15</text>
+<line x1="100" y1="156" x2="360" y2="156" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="156" x2="94" y2="156" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="161" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="100" y1="100" x2="360" y2="100" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="100" x2="94" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="105" font-size="15" text-anchor="end" fill="#172b26">25</text>
+<line x1="100" y1="380" x2="100" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<line x1="100" y1="380" x2="360" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="130" y1="380" x2="130" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="130" y="404" font-size="16" text-anchor="middle" fill="#172b26">시각1</text>
+<line x1="200" y1="380" x2="200" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="200" y="404" font-size="16" text-anchor="middle" fill="#172b26">시각2</text>
+<line x1="270" y1="380" x2="270" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="270" y="404" font-size="16" text-anchor="middle" fill="#172b26">시각3</text>
+<line x1="340" y1="380" x2="340" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="340" y="404" font-size="16" text-anchor="middle" fill="#172b26">시각4</text>
+<text x="40" y="240" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 40 240)">기온(℃)</text>
+<path d="M130,156 L200,150.4 L270,144.8 L340,139.2" fill="none" stroke="#087f68" stroke-width="3"/>
+<circle cx="130" cy="156" r="5.5" fill="#087f68"/>
+<text x="130" y="144" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">20.0</text>
+<circle cx="200" cy="150.4" r="5.5" fill="#087f68"/>
+<text x="200" y="138.4" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">20.5</text>
+<circle cx="270" cy="144.8" r="5.5" fill="#087f68"/>
+<text x="270" y="132.8" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">21.0</text>
+<circle cx="340" cy="139.2" r="5.5" fill="#087f68"/>
+<text x="340" y="127.2" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">21.5</text>
+<text x="630" y="78" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">(나) 세로축 19.5~22.0℃</text>
+<line x1="500" y1="380" x2="760" y2="380" stroke="#dce5e0" stroke-width="1"/>
+<line x1="500" y1="380" x2="494" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="490" y="385" font-size="15" text-anchor="end" fill="#172b26">19.5</text>
+<line x1="500" y1="324" x2="760" y2="324" stroke="#dce5e0" stroke-width="1"/>
+<line x1="500" y1="324" x2="494" y2="324" stroke="#52635d" stroke-width="1.5"/>
+<text x="490" y="329" font-size="15" text-anchor="end" fill="#172b26">20.0</text>
+<line x1="500" y1="268" x2="760" y2="268" stroke="#dce5e0" stroke-width="1"/>
+<line x1="500" y1="268" x2="494" y2="268" stroke="#52635d" stroke-width="1.5"/>
+<text x="490" y="273" font-size="15" text-anchor="end" fill="#172b26">20.5</text>
+<line x1="500" y1="212" x2="760" y2="212" stroke="#dce5e0" stroke-width="1"/>
+<line x1="500" y1="212" x2="494" y2="212" stroke="#52635d" stroke-width="1.5"/>
+<text x="490" y="217" font-size="15" text-anchor="end" fill="#172b26">21.0</text>
+<line x1="500" y1="156" x2="760" y2="156" stroke="#dce5e0" stroke-width="1"/>
+<line x1="500" y1="156" x2="494" y2="156" stroke="#52635d" stroke-width="1.5"/>
+<text x="490" y="161" font-size="15" text-anchor="end" fill="#172b26">21.5</text>
+<line x1="500" y1="100" x2="760" y2="100" stroke="#dce5e0" stroke-width="1"/>
+<line x1="500" y1="100" x2="494" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="490" y="105" font-size="15" text-anchor="end" fill="#172b26">22.0</text>
+<line x1="500" y1="380" x2="500" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<line x1="500" y1="380" x2="760" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<line x1="530" y1="380" x2="530" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="530" y="404" font-size="16" text-anchor="middle" fill="#172b26">시각1</text>
+<line x1="600" y1="380" x2="600" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="600" y="404" font-size="16" text-anchor="middle" fill="#172b26">시각2</text>
+<line x1="670" y1="380" x2="670" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="670" y="404" font-size="16" text-anchor="middle" fill="#172b26">시각3</text>
+<line x1="740" y1="380" x2="740" y2="386" stroke="#52635d" stroke-width="1.5"/>
+<text x="740" y="404" font-size="16" text-anchor="middle" fill="#172b26">시각4</text>
+<text x="440" y="240" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 440 240)">기온(℃)</text>
+<path d="M530,324 L600,268 L670,212 L740,156" fill="none" stroke="#087f68" stroke-width="3"/>
+<circle cx="530" cy="324" r="5.5" fill="#087f68"/>
+<text x="530" y="312" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">20.0</text>
+<circle cx="600" cy="268" r="5.5" fill="#087f68"/>
+<text x="600" y="256" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">20.5</text>
+<circle cx="670" cy="212" r="5.5" fill="#087f68"/>
+<text x="670" y="200" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">21.0</text>
+<circle cx="740" cy="156" r="5.5" fill="#087f68"/>
+<text x="740" y="144" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">21.5</text>
+<text x="400" y="438" font-size="16" text-anchor="middle" fill="#52635d">두 그래프의 자료는 같아요(20.0 → 21.5℃, 전체 변화량 1.5℃). 눈금을 읽어 변화량을 직접 계산해요.</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-label="낮 사진 200장 중 180장(90%), 밤 사진 30장 중 12장(40%)을 맞힌 결과를 가로 폭이 사진 수에 비례하는 막대로 나타낸 그림, 전체 약 83.5%, 단순 평균 65%" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="32" font-size="18" text-anchor="middle" fill="#172b26" font-weight="700">집단별 정확도와 전체 정확도 (가상 자료)</text>
+<line x1="90" y1="380" x2="84" y2="380" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="385" font-size="15" text-anchor="end" fill="#172b26">0%</text>
+<line x1="90" y1="310" x2="84" y2="310" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="315" font-size="15" text-anchor="end" fill="#172b26">25%</text>
+<line x1="90" y1="240" x2="84" y2="240" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="245" font-size="15" text-anchor="end" fill="#172b26">50%</text>
+<line x1="90" y1="170" x2="84" y2="170" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="175" font-size="15" text-anchor="end" fill="#172b26">75%</text>
+<line x1="90" y1="100" x2="84" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="80" y="105" font-size="15" text-anchor="end" fill="#172b26">100%</text>
+<line x1="90" y1="380" x2="90" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="36" y="240" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 36 240)">맞힌 비율</text>
+<rect x="100" y="100" width="360" height="280" fill="#fff" stroke="#52635d" stroke-width="1.5"/>
+<rect x="100" y="128" width="360" height="252" fill="#087f68"/>
+<text x="280" y="404" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">낮 사진</text>
+<text x="280" y="426" font-size="16" text-anchor="middle" fill="#172b26">200장</text>
+<text x="280" y="260" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">맞힘 180장 (90%)</text>
+<rect x="476" y="100" width="54" height="280" fill="#fff" stroke="#52635d" stroke-width="1.5"/>
+<rect x="476" y="268" width="54" height="112" fill="#087f68"/>
+<text x="503" y="404" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">밤 사진</text>
+<text x="503" y="426" font-size="16" text-anchor="middle" fill="#172b26">30장</text>
+<text x="538" y="330" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">맞힘 12장 (40%)</text>
+<rect x="560" y="96" width="22" height="16" fill="#087f68"/>
+<text x="590" y="110" font-size="16" text-anchor="start" fill="#172b26">색칠 = 맞힘</text>
+<rect x="560" y="122" width="22" height="16" fill="#fff" stroke="#52635d" stroke-width="1.5"/>
+<text x="590" y="136" font-size="16" text-anchor="start" fill="#172b26">빈칸 = 틀림</text>
+<text x="560" y="166" font-size="16" text-anchor="start" fill="#172b26">가로 폭 = 평가한 사진 수</text>
+<text x="560" y="210" font-size="16" text-anchor="start" fill="#172b26" font-weight="400">전체 정확도</text>
+<text x="560" y="236" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">(180+12) ÷ 230 × 100 ≈ 83.5%</text>
+<text x="560" y="262" font-size="16" text-anchor="start" fill="#172b26" font-weight="400">단순 평균(잘못 섞은 값)</text>
+<text x="560" y="288" font-size="16" text-anchor="start" fill="#172b26" font-weight="700">(90% + 40%) ÷ 2 = 65%</text>
+<text x="400" y="455" font-size="16" text-anchor="middle" fill="#52635d">사진 수가 다른 두 집단은 정확도를 단순 평균하면 전체 정확도와 달라져요.</text>
+</svg>

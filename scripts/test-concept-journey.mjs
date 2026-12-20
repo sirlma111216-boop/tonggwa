@@ -440,7 +440,9 @@ test('평가 삽화는 필요한 문항에만 연결되며 선택지 앞에 보�
       if (!catalog[question.id]) assert.equal(question.media, undefined, `${question.id}: unrequested illustration attached`);
     }
     const otherUnit = JSON.parse(await fs.readFile(new URL('../public/content/units/unit-1-2.json', import.meta.url), 'utf8'));
-    assert.ok(Object.values(otherUnit.questions).every(question => !question.media), 'The first-unit catalog must not affect another unit');
+    // 다른 단원 문항에도 교과서 삽화(content/figures/placements.json)가 붙을 수 있다. 첫 단원 목록의 그림만 섞이지 않으면 된다.
+    const firstUnitSources = new Set(Object.values(catalog).flat().map(image => image.src));
+    assert.ok(Object.values(otherUnit.questions).every(question => (question.media ?? []).every(image => !firstUnitSources.has(image.src))), 'The first-unit catalog must not affect another unit');
   } finally {
     await server.close();
   }

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-label="같은 입력 100 J에서 효율 20%는 유용 20 J·그 밖 80 J, 40%는 40 J·60 J. 같은 출력 40 J에서 효율 20%는 입력 200 J, 40%는 입력 100 J" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="28" font-size="19" text-anchor="middle" fill="#172b26" font-weight="700">효율이 20%와 40%인 두 장치 비교</text>
+<line x1="100" y1="400" x2="760" y2="400" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="400" x2="94" y2="400" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="405" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="100" y1="325" x2="760" y2="325" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="325" x2="94" y2="325" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="330" font-size="15" text-anchor="end" fill="#172b26">50</text>
+<line x1="100" y1="250" x2="760" y2="250" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="250" x2="94" y2="250" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="255" font-size="15" text-anchor="end" fill="#172b26">100</text>
+<line x1="100" y1="175" x2="760" y2="175" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="175" x2="94" y2="175" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="180" font-size="15" text-anchor="end" fill="#172b26">150</text>
+<line x1="100" y1="100" x2="760" y2="100" stroke="#dce5e0" stroke-width="1"/>
+<line x1="100" y1="100" x2="94" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<text x="90" y="105" font-size="15" text-anchor="end" fill="#172b26">200</text>
+<line x1="100" y1="400" x2="100" y2="100" stroke="#52635d" stroke-width="1.5"/>
+<line x1="100" y1="400" x2="760" y2="400" stroke="#52635d" stroke-width="1.5"/>
+<text x="40" y="250" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 40 250)">에너지(J)</text>
+<rect x="150" y="370" width="80" height="30" fill="#087f68"/>
+<rect x="150" y="250" width="80" height="120" fill="#d9822b"/>
+<text x="190" y="391" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">20 J</text>
+<text x="190" y="316" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">80 J</text>
+<text x="190" y="240" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">입력 100 J</text>
+<text x="190" y="424" font-size="16" text-anchor="middle" fill="#172b26">효율 20%</text>
+<rect x="290" y="340" width="80" height="60" fill="#087f68"/>
+<rect x="290" y="250" width="80" height="90" fill="#d9822b"/>
+<text x="330" y="376" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">40 J</text>
+<text x="330" y="301" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">60 J</text>
+<text x="330" y="240" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">입력 100 J</text>
+<text x="330" y="424" font-size="16" text-anchor="middle" fill="#172b26">효율 40%</text>
+<rect x="500" y="340" width="80" height="60" fill="#087f68"/>
+<rect x="500" y="100" width="80" height="240" fill="#d9822b"/>
+<text x="540" y="376" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">40 J</text>
+<text x="540" y="226" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">160 J</text>
+<text x="540" y="90" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">입력 200 J</text>
+<text x="540" y="424" font-size="16" text-anchor="middle" fill="#172b26">효율 20%</text>
+<rect x="640" y="340" width="80" height="60" fill="#087f68"/>
+<rect x="640" y="250" width="80" height="90" fill="#d9822b"/>
+<text x="680" y="376" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">40 J</text>
+<text x="680" y="301" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">60 J</text>
+<text x="680" y="240" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">입력 100 J</text>
+<text x="680" y="424" font-size="16" text-anchor="middle" fill="#172b26">효율 40%</text>
+<line x1="430" y1="70" x2="430" y2="440" stroke="#dce5e0" stroke-width="2"/>
+<text x="260" y="456" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">입력이 같음 (100 J씩 공급)</text>
+<text x="600" y="456" font-size="17" text-anchor="middle" fill="#172b26" font-weight="700">출력이 같음 (유용한 에너지 40 J씩)</text>
+<rect x="230" y="50" width="20" height="16" fill="#087f68"/>
+<text x="256" y="64" font-size="16" text-anchor="start" fill="#172b26">유용한 에너지</text>
+<rect x="400" y="50" width="20" height="16" fill="#d9822b"/>
+<text x="426" y="64" font-size="16" text-anchor="start" fill="#172b26">그 밖의 에너지(주로 열)</text>
+</svg>

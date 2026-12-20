@@ -1,8 +1,14 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { auth, useAuthUser } from '../services/auth';
 import { progress, useProgress } from '../services/progress/store';
+import { StudyMusic } from './StudyMusic';
 
 export function AppShell() {
+  const user = useAuthUser();
+  return <><ShellContent /><StudyMusic key={user?.uid} /></>;
+}
+
+function ShellContent() {
   const user = useAuthUser();
   const navigate = useNavigate();
   const { pathname } = useLocation();

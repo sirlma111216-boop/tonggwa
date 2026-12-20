@@ -340,3 +340,52 @@ label.field { display: block; font-weight: 600; margin-bottom: 6px; }
 .choices label.selected .circ, .choices label.correct .circ { background: var(--accent); border-color: var(--accent); color: #fff; }
 .choices label.wrong .circ { background: var(--bad-text); border-color: var(--bad-text); color: #fff; }
 .choices label:has(input:focus-visible) { outline: 3px solid #8fd1c1; outline-offset: 2px; }
+
+/* ---------- 시작 화면: 혼자 따라가는 안내 ---------- */
+.guide-now h1 { margin: 4px 0 4px; }
+.guide-kicker { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-strong); }
+.guide-stages { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 4px; margin: 16px 0 18px; padding: 0; }
+.guide-stages li { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; font-size: 14px; color: var(--muted); border: 1px solid var(--border); background: var(--bg); }
+.guide-stages .dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 1px solid var(--border-strong); font-size: 12px; font-weight: 700; }
+.guide-stages li.done { color: var(--accent-strong); background: var(--accent-soft); border-color: #bfe3d6; }
+.guide-stages li.done .dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+.guide-stages li.now { color: var(--text); font-weight: 700; background: #fff; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.guide-stages li.now .dot { border-color: var(--accent); color: var(--accent-strong); }
+.guide-go { align-self: flex-start; }
+.guide-how { margin-top: 20px; }
+.guide-how summary { cursor: pointer; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.guide-how summary h2 { margin: 0; display: inline; }
+.guide-how ol { margin: 14px 0 12px; padding-left: 22px; line-height: 1.7; }
+.guide-how li + li { margin-top: 6px; }
+.guide-road { margin-top: 20px; }
+.guide-road-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.guide-road-head h2 { margin: 0; }
+.guide-bar { height: 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; margin: 10px 0 6px; }
+.guide-bar i { display: block; height: 100%; background: var(--accent); }
+.guide-chapter h3 { margin: 16px 0 6px; font-size: 15px; color: var(--muted); }
+.guide-chapter ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.guide-chapter li a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 12px; border-radius: var(--radius-input); color: inherit; border: 1px solid transparent; font-size: 16px; }
+.guide-chapter li a:hover { background: var(--bg); text-decoration: none; }
+.guide-chapter li .mark { color: var(--accent-strong); font-weight: 700; text-align: center; }
+.guide-chapter li.done .title { color: var(--muted); }
+.guide-chapter li.now a { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.guide-extra { margin: 8px 0 0; padding-left: 20px; line-height: 1.9; }
+
+/* ---------- 학습 화면: 첫 방문 안내 ---------- */
+.coach-tip { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; padding: 14px 16px; border-radius: var(--radius-input); background: var(--info-bg); color: var(--info-text); border: 1px solid #c8dbef; font-size: 15px; line-height: 1.6; }
+.coach-tip ul { margin: 6px 0 0; padding-left: 18px; }
+.coach-tip .btn { flex: none; min-height: 36px; padding: 6px 12px; }
+
+/* ---------- 경기도교육청 예시 문항 (원문은 외부 PDF) ---------- */
+.goe-how { margin: 10px 0; padding-left: 22px; line-height: 1.7; }
+.goe-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.goe-filter .btn { min-height: 38px; padding: 6px 12px; font-size: 15px; }
+.goe-card { margin-top: 12px; scroll-margin-top: 80px; }
+.goe-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.goe-hint { margin-top: 10px; }
+.goe-hint summary { cursor: pointer; font-weight: 600; color: var(--accent-strong); }
+.goe-answer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.goe-choices { display: inline-flex; gap: 6px; }
+.goe-choice { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-strong); background: #fff; font-size: 18px; cursor: pointer; }
+.goe-choice.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.goe-ref-list { margin: 0; padding-left: 20px; line-height: 1.8; }

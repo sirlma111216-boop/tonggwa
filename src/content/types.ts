@@ -161,6 +161,10 @@ export interface Unit {
   links: Record<string, { label: string; url: string }[]>;
   answerNotes: string;
   chapterOutro?: string;
+  /** 이 단원의 성취기준과 연결된 평가원 공식 예시 문항 (수능대비 전략에서 보여 준다) */
+  kiceRefs?: { id: string; year: number; number: number; title: string; topic: string; image: string }[];
+  /** 이 단원의 성취기준이 들어간 경기도교육청 예시 문항 (원문은 외부 PDF) */
+  goeRefs?: { id: string; number: number; title: string; pdfPage: number }[];
 }
 
 export interface ConceptScene {
@@ -212,6 +216,28 @@ export interface KiceItem {
 export interface KiceIndex {
   intro: string;
   items: KiceItem[];
+}
+
+/** 경기도교육청 평가문항 예시 자료집 문항. 원문은 싣지 않고 분류·자체 요약·원문 쪽 번호만 둔다. */
+export interface GoeItem {
+  id: string;
+  number: number;
+  pdfPage: number;
+  codes: string[];
+  contentElements: string[];
+  behavior: string;
+  title: string;
+  dataForm: string;
+  askForm: string;
+  summary: string;
+  keyConcepts: string[];
+  tip: string;
+  units: { code: string; id?: string; title?: string; chapter?: string }[];
+}
+
+export interface GoeIndex {
+  source: { title: string; publisher: string; published: string; itemCount: number; url?: string };
+  items: GoeItem[];
 }
 
 export interface KiceSolution {

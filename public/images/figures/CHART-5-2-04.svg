@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 610" role="img" aria-label="포화 수증기량 곡선 위에 기온 30℃·수증기량 17.3 g/m³인 공기 P를 찍고, 상대 습도 약 57%와 수평으로 이동해 만나는 이슬점 20℃를 나타낸 그래프" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="400" y="34" font-size="18" text-anchor="middle" fill="#172b26" font-weight="700">기온에 따른 포화 수증기량 (대략적인 값)</text>
+<line x1="110" y1="480" x2="720" y2="480" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="480" x2="104" y2="480" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="485" font-size="15" text-anchor="end" fill="#172b26">0</text>
+<line x1="110" y1="424.3" x2="720" y2="424.3" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="424.3" x2="104" y2="424.3" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="429.3" font-size="15" text-anchor="end" fill="#172b26">5</text>
+<line x1="110" y1="368.6" x2="720" y2="368.6" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="368.6" x2="104" y2="368.6" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="373.6" font-size="15" text-anchor="end" fill="#172b26">10</text>
+<line x1="110" y1="312.9" x2="720" y2="312.9" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="312.9" x2="104" y2="312.9" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="317.9" font-size="15" text-anchor="end" fill="#172b26">15</text>
+<line x1="110" y1="257.1" x2="720" y2="257.1" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="257.1" x2="104" y2="257.1" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="262.1" font-size="15" text-anchor="end" fill="#172b26">20</text>
+<line x1="110" y1="201.4" x2="720" y2="201.4" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="201.4" x2="104" y2="201.4" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="206.4" font-size="15" text-anchor="end" fill="#172b26">25</text>
+<line x1="110" y1="145.7" x2="720" y2="145.7" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="145.7" x2="104" y2="145.7" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="150.7" font-size="15" text-anchor="end" fill="#172b26">30</text>
+<line x1="110" y1="90" x2="720" y2="90" stroke="#dce5e0" stroke-width="1"/>
+<line x1="110" y1="90" x2="104" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<text x="100" y="95" font-size="15" text-anchor="end" fill="#172b26">35</text>
+<line x1="110" y1="480" x2="110" y2="90" stroke="#52635d" stroke-width="1.5"/>
+<line x1="110" y1="480" x2="720" y2="480" stroke="#52635d" stroke-width="1.5"/>
+<line x1="110" y1="480" x2="110" y2="486" stroke="#52635d" stroke-width="1.5"/>
+<text x="110" y="504" font-size="15" text-anchor="middle" fill="#172b26">0</text>
+<line x1="197.1" y1="480" x2="197.1" y2="486" stroke="#52635d" stroke-width="1.5"/>
+<text x="197.1" y="504" font-size="15" text-anchor="middle" fill="#172b26">5</text>
+<line x1="284.3" y1="480" x2="284.3" y2="486" stroke="#52635d" stroke-width="1.5"/>
+<text x="284.3" y="504" font-size="15" text-anchor="middle" fill="#172b26">10</text>
+<line x1="371.4" y1="480" x2="371.4" y2="486" stroke="#52635d" stroke-width="1.5"/>
+<text x="371.4" y="504" font-size="15" text-anchor="middle" fill="#172b26">15</text>
+<line x1="458.6" y1="480" x2="458.6" y2="486" stroke="#52635d" stroke-width="1.5"/>
+<text x="458.6" y="504" font-size="15" text-anchor="middle" fill="#172b26">20</text>
+<line x1="545.7" y1="480" x2="545.7" y2="486" stroke="#52635d" stroke-width="1.5"/>
+<text x="545.7" y="504" font-size="15" text-anchor="middle" fill="#172b26">25</text>
+<line x1="632.9" y1="480" x2="632.9" y2="486" stroke="#52635d" stroke-width="1.5"/>
+<text x="632.9" y="504" font-size="15" text-anchor="middle" fill="#172b26">30</text>
+<line x1="720" y1="480" x2="720" y2="486" stroke="#52635d" stroke-width="1.5"/>
+<text x="720" y="504" font-size="15" text-anchor="middle" fill="#172b26">35</text>
+<text x="415" y="532" font-size="16" text-anchor="middle" fill="#172b26">기온(℃)</text>
+<text x="46" y="285" font-size="16" text-anchor="middle" fill="#172b26" transform="rotate(-90 46 285)">수증기량(g/m³)</text>
+<path d="M110,426.5 C124.5,422.8 168.1,412.8 197.1,404.2 C226.2,395.7 255.2,386.4 284.3,375.3 C313.3,364.1 342.4,352 371.4,337.4 C400.5,322.7 429.5,306.2 458.6,287.2 C487.6,268.3 516.7,248 545.7,223.7 C574.8,199.4 618.3,155 632.9,141.3" fill="none" stroke="#3b6fb6" stroke-width="3.5"/>
+<circle cx="284.3" cy="375.3" r="5" fill="#3b6fb6"/>
+<circle cx="458.6" cy="287.2" r="5" fill="#3b6fb6"/>
+<circle cx="632.9" cy="141.3" r="5" fill="#3b6fb6"/>
+<text x="276.3" y="363.3" font-size="16" text-anchor="end" fill="#3b6fb6" font-weight="700">9.4</text>
+<text x="450.6" y="273.2" font-size="16" text-anchor="end" fill="#3b6fb6" font-weight="700">17.3</text>
+<text x="622.9" y="135.3" font-size="16" text-anchor="end" fill="#3b6fb6" font-weight="700">30.4</text>
+<text x="493.4" y="190.3" font-size="16" text-anchor="end" fill="#3b6fb6" font-weight="700">포화 수증기량 곡선</text>
+<circle cx="632.9" cy="287.2" r="7" fill="#d9822b"/>
+<text x="620.9" y="315.2" font-size="16" text-anchor="end" fill="#9a5410" font-weight="700">P (30℃, 17.3 g/m³)</text>
+<line x1="623.9" y1="287.2" x2="477.6" y2="287.2" stroke="#d9822b" stroke-width="2.5"/>
+<path d="M466.6,287.2 L477.6,292.7 L477.6,281.7 Z" fill="#d9822b"/>
+<text x="545.7" y="277.2" font-size="16" text-anchor="middle" fill="#9a5410">수증기량 그대로 냉각</text>
+<line x1="458.6" y1="287.2" x2="458.6" y2="480" stroke="#d9822b" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="464.6" y="470" font-size="16" text-anchor="start" fill="#9a5410" font-weight="700">이슬점 20℃</text>
+<line x1="656.9" y1="480" x2="656.9" y2="287.2" stroke="#d9822b" stroke-width="6"/>
+<line x1="686.9" y1="480" x2="686.9" y2="141.3" stroke="#3b6fb6" stroke-width="6"/>
+<line x1="632.9" y1="141.3" x2="686.9" y2="141.3" stroke="#3b6fb6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="632.9" y1="480" x2="632.9" y2="141.3" stroke="#dce5e0" stroke-width="1"/>
+<text x="400" y="566" font-size="16" text-anchor="middle" fill="#172b26" font-weight="700">상대 습도 = 실제 수증기량 ÷ 포화 수증기량 × 100 = 17.3 ÷ 30.4 × 100 ≈ 57%</text>
+<text x="400" y="592" font-size="16" text-anchor="middle" fill="#52635d">(주황 막대 길이 ÷ 파란 막대 길이)  ·  값은 교과서 수준의 대략적인 값이에요.</text>
+</svg>
