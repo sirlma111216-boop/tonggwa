@@ -62,7 +62,9 @@ try {
   }
   await page.goto('/exams')
   await page.getByText(ids.size+' 정답',{exact:false}).first().waitFor()
-  assert.equal(await page.getByText('새 문제만 풀기 →').count(),0)
+  const next=page.getByText('새 문제만 풀기 →')
+  await next.waitFor()
+  assert.equal(await next.getAttribute('href'),'/exams/practice/density/1?new=1')
   await page.evaluate(()=>{
     const key='tonggwa.progress.v1.student-local-001'
     const saved=JSON.parse(localStorage.getItem(key))

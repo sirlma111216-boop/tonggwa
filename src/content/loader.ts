@@ -21,6 +21,11 @@ async function getJson<T>(path: string): Promise<T> {
   return cache.get(path) as Promise<T>;
 }
 
+export type VariantQuestion = {id:string;prompt:string;choices:string[];image?:{src:string;caption:string}}
+export type VariantSolution = {answer:number;why:string}
+export const loadVariants = (topic:string) => getJson<VariantQuestion[]>('/content/variants/'+topic+'.json')
+export const loadVariantAnswers = (topic:string) => getJson<Record<string,VariantSolution>>('/content/variants/'+topic+'-answers.json')
+
 export const loadManifest = () => getJson<Manifest>('/content/manifest.json');
 export const loadUnit = (unitId: string) => getJson<Unit>(`/content/units/${encodeURIComponent(unitId)}.json`);
 // 정답·해설은 학생이 제출한 뒤에만 요청한다. 서버 채점(Firebase Functions)으로 옮기기 전까지의 임시 경계.

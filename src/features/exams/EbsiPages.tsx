@@ -6,6 +6,7 @@ import { ExampleList } from '../learn/WorkedExample'
 import { progress, useProgress } from '../../services/progress/store'
 import type { ProgressState } from '../../services/progress/types'
 import { rounds, questions, questionPath, indexPath, ebsiSource, type Round, type OfficialQuestion } from './ebsi'
+import {variants,resumeUrl} from './practiceTopics'
 import './ebsi.css'
 
 const Paper = lazy(() => import('./EbsiPaper'))
@@ -140,6 +141,7 @@ function Player({round,q}:{round:Round;q:OfficialQuestion}){
   const [params]=useSearchParams()
   const scores=useProgress()?.exams??{}
   const names=useUnitNames()
+  const practice=variants.find(s=>s.source.id===q.id)
   const scope=params.get('round')===q.code?round.questions:questions
   const pool=scope.filter(item=>item.id===q.id||matches(params,item,scores))
   const i=pool.indexOf(q)
@@ -164,6 +166,7 @@ function Player({round,q}:{round:Round;q:OfficialQuestion}){
       <section className="card eb-sheet-side">
         <Mark key={q.id} q={q} round={round} onExplain={()=>explain(!explaining)} explaining={explaining} />
         <ReviewConcepts key={q.id+'-review'} q={q}/>
+        {practice&&<Link className="btn" to={resumeUrl(practice,scores)}>같은 유형 변형 {practice.items.length}문항 풀기 →</Link>}
         <div className="eb-row">
           {i>0&&<Link className="btn" to={path(pool[i-1])}>← 이전</Link>}
           <Link className="btn btn-primary" to={next?path(next):back}>{!next?'목록으로':next.code===round.code?'다음 문제 →':'다음 회차 →'}</Link>

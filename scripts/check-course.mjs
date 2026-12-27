@@ -42,4 +42,12 @@ for(const s of sets){
   assert(figures.includes('\n'+s.id+':['),s.id)
   for(const q of s.items)check(q,q.answer,q.why)
 }
-console.log(sets.length,'practice sets',ids.size-manifest.stats.questions,'practice questions')
+const catalog=JSON.parse(readFileSync('content/variants/catalog.json'))
+for(const slug of Object.keys(catalog)){
+  const answers=read('variants/'+slug+'-answers')
+  for(const q of read('variants/'+slug)){
+    check(q,answers[q.id].answer,answers[q.id].why)
+    if(q.image)assert(existsSync('public'+q.image.src),q.id)
+  }
+}
+console.log(sets.length+Object.keys(catalog).length,'practice sets',ids.size-manifest.stats.questions,'practice questions')

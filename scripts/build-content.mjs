@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildFoundations } from './build-foundations.mjs';
+import { buildVariants } from './build-variants.mjs';
 import { attachExamples } from './study-examples.mjs';
 import { renew } from './renew-assessments.mjs';
 import { enrichUnit } from './enrich.mjs';
@@ -526,6 +527,7 @@ async function main() {
     if (!fs.existsSync(path.join(OUT, r))) throw new Error(`깨진 이미지 경로 ${r}`);
   }
 
+  buildVariants(OUT);
   const manifest = {
     revisions,
     contentVersion: index.version,

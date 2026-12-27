@@ -150,4 +150,3 @@ for(const [id,a,b,c,key,why] of combined){
 for(const [id,m,n,prompt,choices,key,why] of mockCases){
   sets.find(s=>s.id===id)!.items.push({id:'practice-'+id+'-2026-'+m+'-'+n,prompt,choices,answer:key-1,why})
 }
-export const practiceCount=sets.reduce((n,s)=>n+s.items.length,0)

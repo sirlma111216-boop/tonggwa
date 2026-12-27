@@ -1,0 +1,39 @@
+.variant-shelf { margin: 24px 0; word-break:keep-all; }
+.variant-bar,.variant-buttons,.variant-filters,.variant-filters div { display:flex;align-items:center;gap:8px;flex-wrap:wrap }
+.variant-bar h2 {font-size:1.28rem;margin:0}
+.variant-bar span,.variant-meta {font-weight:650;color:#11675f;font-size:.93rem}
+.variant-filters {justify-content:space-between; margin:12px 0;}
+.variant-filters select {padding:10px 15px;background:white;border:1px solid var(--border-strong);border-radius:10px;color:inherit;font:inherit;min-height:44px}
+.variant-filters [aria-pressed=true] {background:var(--accent);color:white;border-color:var(--accent)}
+.variant-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
+.variant-tile {display:flex;flex-direction:column;align-items:flex-start;padding:16px 18px;background:white;border:1px solid var(--border);border-radius:14px}
+.variant-title {flex:1;display:block;font-size:1.08rem;font-weight:700;line-height:1.45;padding:7px 0 14px;color:var(--ink);text-decoration:none}
+.variant-title:hover {text-decoration:underline}
+.variant-buttons {align-self:stretch}
+.variant-buttons .btn {flex:1;padding:7px;min-height:44px}
+.variant-buttons [data-score=true] {color:var(--accent);background:var(--accent-soft)}
+.variant-buttons [data-score=false] {color:var(--bad-text);background:var(--bad-bg)}
+.variant-page .prose {max-width:none;line-height:1.75;font-size:1.1rem;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.variant-page .prose p {margin:.45em 0 .75em}
+.variant-page .prose table {display:table;max-width:100%;font-variant-numeric:tabular-nums;margin:14px auto}
+.variant-page .prose :is(td,th) {text-align:center;padding:8px}
+.variant-page .practice-layout {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.variant-material {min-width:0}
+.variant-material figure {margin:16px 0}
+.variant-material img {display:block;margin:auto;width:100%;max-width:600px;border-radius:8px}
+.variant-material figcaption {text-align:center;font-size:.94rem;color:#455c5a;margin:8px 0;}
+.variant-statements {border-top:1px solid var(--border);padding-top:14px;margin-top:18px}
+.variant-marks {padding:12px 14px;background:var(--accent-soft);border-radius:12px;margin-bottom:16px}
+.variant-marks .row {margin-top:7px}
+.variant-marks .btn {min-width:48px;min-height:44px}
+.variant-marks [aria-pressed=true] {background:var(--accent);color:white}
+.variant-compare {font-size:.97rem;font-weight:600}
+.variant-page .choices {margin:0 0 16px;}
+.variant-page .choices label {min-height:56px}
+.variant-page .notice .prose {font-size:1rem}
+.variant-page .row {flex-wrap:wrap}
+.variant-page .practice-layout > div {min-width:0}
+@media (max-width:640px){
+ .variant-page .prose table{display:block;overflow-x:auto}
+ .variant-page .prose :is(td,th){padding:6px;font-size:.97rem}
+}

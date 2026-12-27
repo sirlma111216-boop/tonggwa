@@ -6,6 +6,7 @@ import {progress,useProgress} from '../services/progress/store'
 import {ExampleList,FoundationList} from '../features/learn/WorkedExample'
 import {Markdown} from '../features/learn/Markdown'
 import {sets} from '../features/exams/practiceBank'
+import {topics as practices} from '../features/exams/practiceTopics'
 import {lookupQuestion} from '../features/exams/ebsi'
 import {PracticeDiagram} from '../features/exams/PracticeDiagram'
 
@@ -97,10 +98,12 @@ export function Notebook(){
     return ()=>{active=false}
   },[id])
   if(!state)return null
-  const exam=parts[1]==='exams'&&parts[2]==='ebsi'?lookupQuestion(parts[3],Number(parts[4])):undefined
+  const practice=parts[1]==='exams'&&parts[2]==='practice'?practices.find(s=>s.id===parts[3]):undefined
+  const exam=parts[1]==='exams'&&parts[2]==='ebsi'?lookupQuestion(parts[3],Number(parts[4])):
+    practice && 'source' in practice ? practice.source : undefined
   const examUnit=exam?.studyUnit
   const suggested=['learn','workbook'].includes(parts[1])?parts[2]:
-    examUnit&&/^\d+-\d+$/.test(examUnit)?'unit-'+examUnit:sets.find(s=>s.id===parts[3])?.unit
+    examUnit&&/^\d+-\d+$/.test(examUnit)?'unit-'+examUnit:practice?.unit
   if(!id)return <button className="btn btn-primary jot" onClick={()=>{const target=suggested||last.current?.unit||state.lastPosition?.unitId||'unit-0-1';turn(last.current?.unit===target?last.current.page:1);select(target)}}>✎ 내 필기</button>
   return <aside className="notepad" aria-label="내 필기" style={side?{left:0,right:'auto'}:undefined}>
     <div className="row"><strong>내 필기</strong><button className="btn" onClick={()=>flip(!side)}>좌우 이동</button><button className="btn" onClick={()=>{last.current={unit:id,page};select('')}}>닫기</button></div>

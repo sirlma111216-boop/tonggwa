@@ -16,6 +16,7 @@ import { TermPanel } from './TermPanel';
 import { PilotLesson, PilotUnitPanel, TransferReview, pilotEvidence } from './PilotLesson';
 import { RevisionNotice } from './RevisionNotice';
 import { EbsiLink } from '../exams/EbsiPages';
+import { VariantShelf } from '../exams/VariantShelf';
 import { ConceptReview, PracticeUpdate } from '../exams/Practice';
 import { ConceptJourneyPlayer } from './journey/ConceptJourneyPlayer';
 import { currentAnswerRecord, firstUnansweredQuestionStep } from './answerRecord';
@@ -96,6 +97,7 @@ function UnitMap({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
       <ConceptReview unit={unit.id} />
       <EbsiLink compact unit={unit.id}/>
       <PracticeUpdate unit={unit.id}/>
+      <VariantShelf unit={unit.id}/>
       {unit.pilot && <PilotUnitPanel unit={unit} />}
       <div className="row" style={{ margin: '16px 0 22px' }}>
         <Link className="btn btn-primary btn-lg" to={`/learn/${unit.id}/${firstOpen.key}`}>

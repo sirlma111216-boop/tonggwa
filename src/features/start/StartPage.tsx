@@ -1,7 +1,7 @@
 import {RevisionNotice} from '../learn/RevisionNotice'
 import {EbsiLink} from '../exams/EbsiPages'
 import {PracticeUpdate} from '../exams/Practice'
-import {practiceCount} from '../exams/practiceBank'
+import {practiceCount} from '../exams/practiceTopics'
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { loadManifest } from '../../content/loader';
