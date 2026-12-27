@@ -16,3 +16,6 @@ Thumbs.db
 
 # 로컬 전용 안내(계정 비밀번호 등)
 *.local.txt
+
+# EBSi 원문과 문항 위치 검수 자료
+output/pdf/ebsi/

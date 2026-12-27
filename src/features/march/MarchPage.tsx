@@ -1,11 +1,14 @@
 import { RecentExams } from '../exams/Practice'
 import {scheduleReport} from '../../services/progress/report';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { lookupQuestion } from '../exams/ebsi';
 import { Link } from 'react-router-dom';
 import { useAuthUser } from '../../services/auth';
 import { chooseSet, emptyJournal, latestAttempts, makeSession, recordGraded, restoreJournal } from './model';
 import type { Bank, Confidence, Journal, Session, Solution } from './model';
 import './march.css';
+
+const Paper = lazy(() => import('../exams/EbsiPaper'));
 
 async function getJson<T>(url: string): Promise<T> {
   const r = await fetch(url);
@@ -62,6 +65,7 @@ function MarchAccount({ uid }: { uid: string }) {
         </div>
         {!chooseSet(bank.questions,journal,'new').length && <p>현재 연습 범위의 새 문제를 모두 풀었어요. 회차별로 다시 풀거나 실력 점검에 도전해 보세요.</p>}
       </section>
+      <Link className="eb-compact" to="/exams/ebsi?unit=middle">전국연합 3월 기출 전체 보기 <strong>중학교 과학 복습 →</strong></Link>
       <RecentExams/>
       <section className="card march-section">
         <h2>남겨 둔 시험으로 실력 확인하기</h2>
@@ -95,6 +99,7 @@ function SessionPlayer({bank,journal,save,close}:{bank:Bank;journal:Journal;save
   const index=session.done?reviewIndex:session.index;
   const q=bank.questions.find(q=>q.id===session.ids[index])!;
   const exam=bank.exams.find(e=>e.code===q.exam)!;
+  const official=lookupQuestion('20'+q.exam,q.number);
   const response=session.responses[q.id];
   const reveal=session.done || (session.mode==='practice' && response?.correct!==undefined);
   const previous=journal.attempts.some(a=>a.questionId===q.id && a.sessionId!==session.id);
@@ -133,9 +138,11 @@ function SessionPlayer({bank,journal,save,close}:{bank:Bank;journal:Journal;save
     {session.done && <section className="card march-section" aria-live="polite"><h2>{session.ids.filter(id=>session.responses[id].correct).length} / {session.ids.length} 정답</h2><p>이 앱에서 처음 푼 문제 {session.ids.filter(id=>!journal.attempts.some(a=>a.questionId===id&&a.sessionId!==session.id)).length}개 · 나머지는 다시 푼 문제예요. 복습까지 마친 뒤에도 첫 풀이 기록은 유지돼요.</p><div className="march-actions">{session.ids.map((id,i)=><button className={`btn ${reviewIndex===i?'btn-primary':''}`} key={id} onClick={()=>setReviewIndex(i)}>{i+1} · {session.responses[id].correct?'정답':'오답'}</button>)}<button className="btn" onClick={close}>다른 세트 고르기</button></div></section>}
     <p>{exam.title} · {q.number}번 · 원문 PDF {q.page}쪽 {previous && <span className="badge">전에 풀어 본 문제</span>}</p>
     <div className="march-workspace">
-      <section className="card march-source"><h2>원문에서 {q.number}번을 풀어 주세요</h2><p className="small muted">원문 페이지에는 다른 문제도 함께 있어요. 해당 번호만 풀면 돼요.</p>
+      <section className="card march-source"><h2>{q.number}번 기출문제</h2>
+        <Suspense fallback={<p>문제를 여는 중이에요…</p>}>
+          <Paper label="문제지" url={exam.paper} page={q.page} box={official?.box}/>
+        </Suspense>
         <a className="btn" href={`${exam.paper}#page=${q.page}`} target="_blank" rel="noreferrer">원문 문제지 열기 ↗</a>
-        <details key={q.id} className="march-section"><summary>이 화면에서 원문 보기</summary><iframe title={`${exam.title} 문제지 ${q.page}쪽`} src={`${exam.paper}#page=${q.page}&view=FitH`} loading="lazy" /></details>
         <p className="small muted">원문이 열리지 않으면 <a href="https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperList.ebs?targetCd=D100" target="_blank" rel="noreferrer">EBSi 고1 기출문제</a>에서 해당 연도·월 과학 문제지를 열어 주세요.</p>
       </section>
       <section className="card march-answer">

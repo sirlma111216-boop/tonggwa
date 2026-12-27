@@ -3,6 +3,7 @@ import {Link} from 'react-router-dom'
 import {loadManifest,orderedUnits} from '../../content/loader'
 import type {Report} from '../../services/progress/report'
 import {sets} from '../exams/practiceBank'
+import {rounds} from '../exams/ebsi'
 
 export function Teacher(){
   const [reports,set]=useState<Report[]|null>(null)
@@ -11,7 +12,8 @@ export function Teacher(){
   const [titles,label]=useState<Record<string,string>>({})
   useEffect(()=>{loadManifest().then(m=>label(Object.fromEntries([
     ...orderedUnits(m).map(u=>[u.id,u.title]),...sets.map(s=>['practice-'+s.id,'변형 · '+s.title]),
-    ['march','3월 모의고사'],['official','평가원·교육청 예시']
+    ...rounds.map(r=>['ebsi-'+r.code,r.label+' 전국연합학력평가']),
+    ['march','3월 모의고사 대비'],['official','평가원·교육청 예시']
   ])))},[])
   useEffect(()=>{
     if(!reports)return

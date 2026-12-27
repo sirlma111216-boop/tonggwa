@@ -19,6 +19,7 @@
     "cf:dev": "wrangler dev"
   },
   "dependencies": {
+    "pdfjs-dist": "^5.7.284",
     "pretendard": "^1.3.9",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

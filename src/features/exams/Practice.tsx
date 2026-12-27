@@ -2,7 +2,8 @@
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { progress, useProgress } from '../../services/progress/store'
-import { mockCases, papers, sets, type PracticeSet } from './practiceBank'
+import { mockCases, sets, type PracticeSet } from './practiceBank'
+import { EbsiLink } from './EbsiPages'
 import { PracticeDiagram } from './PracticeDiagram'
 
 const url=(s:PracticeSet,i=0)=>`/exams/practice/${s.id}/${i+1}`
@@ -26,7 +27,7 @@ export function PracticeIndex(){
   const all=sets.flatMap(s=>s.items)
   const missed=sets.filter(s=>s.items.some(q=>records[q.id]?.correct===false))
   return <>
-    <h1>평가문제</h1><PracticeUpdate/><RecentExams/>
+    <h1>평가문제</h1><EbsiLink/><PracticeUpdate/><RecentExams/>
     <p><strong>내신·수능 유형 변형 {all.length}문항</strong> · {all.filter(q=>records[q.id]?.correct).length} 정답 · <a href="#official">평가원 공식 예시 ↓</a></p>
     {missed.length>0&&<details className="card"><summary style={{cursor:'pointer'}}>오답 다시 풀기</summary>
       {missed.map(s=><p key={s.id}>{s.title} {s.items.map((q,i)=>records[q.id]?.correct===false&&<Link className="btn" key={q.id} to={url(s,i)}> {i+1}번 </Link>)}</p>)}
@@ -63,6 +64,7 @@ function Exercise({s,i}:{s:PracticeSet,i:number}){
   const scope=params.get("unit")
   const upcoming=fresh?sets.filter(a=>!scope||a.unit===scope).flatMap(a=>a.items.map((b,j)=>({a,b,j}))).find(({b})=>!records[b.id]):undefined
   const ok=choice===q.answer
+  const reference=mockCases.find(([id,m,n])=>id===s.id&&q.id.endsWith("-2026-"+m+"-"+n))
   const next=sets[sets.indexOf(s)+1]
   return <div className="page page-narrow practice-page">
     <p className="crumbs"><Link to="/exams">평가문제</Link> › <Link to={'/learn/'+s.unit}>단원 복습</Link></p>
@@ -85,6 +87,7 @@ function Exercise({s,i}:{s:PracticeSet,i:number}){
           <p>{q.why}</p>
         </div>
         <details><summary>핵심 개념</summary><p>{s.tip}</p></details>
+        {reference&&<p><Link to={'/exams/ebsi/2026'+String(reference[1]).padStart(2,'0')+'/'+reference[2]}>관련 기출 풀기 · 2026년 {reference[1]}월 {reference[2]}번 →</Link></p>}
         <div className="row" style={{marginTop:16}}>
           <button className="btn" onClick={()=>{choose(null);grade(false)}}>다시 풀기</button>
           {fresh?<Link className="btn btn-primary" to={upcoming?url(upcoming.a,upcoming.j)+"?"+params:"/exams"}>{upcoming?"다음 새 문제 →":"새 문제 완료 →"}</Link>:i+1<s.items.length?<Link className="btn btn-primary" to={url(s,i+1)}>다음 문제 →</Link>:<>
@@ -117,7 +120,7 @@ export function RecentExams(){
     {mockCases.map(([id,m,n])=>{
       const s=sets.find(a=>a.id===id)!
       return <div key={id} className="row" style={{marginBlock:8,flexWrap:'wrap'}}>
-        <a href={papers[m]} target="_blank" rel="noreferrer">{m}월 {n}번 원문 ↗</a>
+        <Link to={'/exams/ebsi/2026'+String(m).padStart(2,'0')+'/'+n}>{m}월 {n}번 기출 풀기</Link>
         <Link className="btn" to={url(s,s.items.findIndex(q=>q.id.endsWith('-2026-'+m+'-'+n)))}>{s.title} 풀기</Link>
       </div>
     })}

@@ -21,16 +21,16 @@
 
 ## 출처와 원문 표시
 
-아래 공개 PDF의 연도·월·고1 표제와 정답표, 문항 내용을 대조했다.
+[EBSi 고1 기출문제](https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperList.ebs?targetCd=D100)에서 공개한 아래 6회분은 앱의 전국연합학력평가 36회분에도 포함된다. 3월 대비 세트의 첫 풀이 기록과 기출 개별 연습 기록은 별도로 관리한다.
 
-- [2025년 3월](https://gichulbada.kr/round/H1_2503)
-- [2025년 6월](https://gichulbada.kr/round/H1_2506)
-- [2025년 9월](https://gichulbada.kr/round/H1_2509)
-- [2026년 3월](https://gichulbada.kr/round/H1_2603)
-- [2026년 6월](https://gichulbada.kr/round/H1_2606)
-- [2026년 9월](https://gichulbada.kr/round/H1_2609)
+- [2025년 3월 문제지](https://wdown.ebsi.co.kr/W61001/01exam/20250326/go1/g_sci_mun_NA5L3D8R.pdf) · [정답과 해설](https://wdown.ebsi.co.kr/W61001/01exam/20250326/go1/g_sci_hsj_M8L14DEN.pdf)
+- [2025년 6월 문제지](https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/g_sci_mun_K8H97769.pdf) · [정답과 해설](https://wdown.ebsi.co.kr/W61001/01exam/20250604/go1/g_sci_hsj_2OC55L9Z.pdf)
+- [2025년 9월 문제지](https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/g_sci_mun_VF2C9729_1.pdf) · [정답과 해설](https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/g_sci_hsj_8P7RA2O4_1.pdf)
+- [2026년 3월 문제지](https://wdown.ebsi.co.kr/W61001/01exam/20260324/go1/g_sci_mun_26XWX6A6.pdf) · [정답과 해설](https://wdown.ebsi.co.kr/W61001/01exam/20260324/go1/g_sci_hsj_9D51C67A.pdf)
+- [2026년 6월 문제지](https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/g_sci_mun_GADF2497.pdf) · [정답과 해설](https://wdown.ebsi.co.kr/W61001/01exam/20260604/go1/g_sci_hsj_J218F86M.pdf)
+- [2026년 9월 문제지](https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/g_sci_mun_55C7ID5H.pdf) · [정답과 해설](https://wdown.ebsi.co.kr/W61001/01exam/20260902/go1/g_sci_hsj_HBD4IQVA.pdf)
 
-공개 원문에는 무단 전재·재배포 금지가 명시되어 있다. 앱은 시험지나 공식 해설을 복제하여 배포하지 않는다. 외부 원문 PDF의 해당 페이지 링크, 선택형 답안 입력, 제출 후 자체 복습 설명을 제공한다. 사용자가 펼치면 외부 PDF를 임베드하는 선택지도 있다. 원문에는 여러 문항이 함께 있으므로 목표 번호를 명시한다. 외부 제공처 접근 또는 브라우저 PDF 지원 문제가 있으면 EBSi 고1 기출 검색으로 이동할 수 있다. 개별 문항 이미지를 앱에 내장한 형태가 아니며, 외부 원문의 가용성은 이 앱이 보장하지 못한다.
+학생이 문항을 열면 브라우저가 EBSi 서버에서 PDF를 직접 가져와 해당 번호의 영역을 보여 준다. 페이지 전체와 원문 링크도 열 수 있다. 앱에 PDF를 포함하지 않으므로 인터넷 연결이 필요하다.
 
 ## 학습과 기록
 
@@ -54,4 +54,4 @@
 - 문구 정리: 화면의 ‘통과’(앱 약칭)가 합격으로 읽혀 ‘이 앱’으로 바꿨다. 헷갈림 안내는 정답일 때만 표시한다.
 - GitHub `main` 푸시로 운영 배포.
 
-교사에 의한 경계 문항 재분류는 아직 수행하지 않았다. 외부 원문 PDF(gichulbada.kr)가 내려가면 문제를 볼 수 없으므로, 그때는 EBSi 링크로 안내한다.
+교사에 의한 경계 문항 재분류는 아직 수행하지 않았다.

@@ -8,18 +8,25 @@ const errors=[];
 async function context(uid,viewport={width:1365,height:1000}) {
  const ctx=await browser.newContext({viewport});
  await ctx.addInitScript(uid=>{localStorage.setItem('tonggwa.session.v1',JSON.stringify({uid,displayName:'화면 검증',email:'qa@example.invalid',provider:'local'}));},uid);
+ await ctx.route('**/api/classroom/report',r=>r.fulfill({json:{device:'qa'}}));
+ if(process.env.EBSI_LOCAL) await ctx.route('https://wdown.ebsi.co.kr/**',r=>r.fulfill({
+   path:'output/pdf/ebsi/'+r.request().url().split('/')[5]+'-paper.pdf',
+   contentType:'application/pdf',headers:{'Access-Control-Allow-Origin':'*'}
+ }));
  const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));return {ctx,page};
 }
 try {
  const {ctx,page}=await context('march-ui-practice');
  let answerRequests=0;page.on('request',r=>{if(r.url().endsWith('/march/answers.json'))answerRequests++;});
- await page.goto('http://127.0.0.1:5173/march');await page.getByRole('button',{name:'새 문제 5개 풀기'}).waitFor();
+ const address=(process.env.MARCH_BASE_URL||'http://127.0.0.1:5173')+'/march';
+ await page.goto(address);await page.getByRole('button',{name:'새 문제 5개 풀기'}).waitFor();
  await page.screenshot({path:`${out}/desktop.png`,fullPage:true});
  assert.equal(answerRequests,0);
  await page.getByRole('button',{name:'새 문제 5개 풀기'}).click();
  assert.equal(await page.getByText('10초 확인 · 개념 O/X').count(),0);
- // Each original source opens only after explicit user action.
- const source=page.getByRole('link',{name:'원문 문제지 열기 ↗'});assert.match(await source.getAttribute('href'),/^https:\/\/gichulbada.kr\/.+#page=\d+$/);
+ if(process.env.EBSI_LOCAL)await page.locator('.march-source canvas').waitFor();
+ // The official source link opens the original page.
+ const source=page.getByRole('link',{name:'원문 문제지 열기 ↗'});assert.match(await source.getAttribute('href'),/^https:\/\/wdown\.ebsi\.co\.kr\/.+#page=\d+$/);
  assert.equal(answerRequests,0);
  for(let i=0;i<5;i++){
   await page.locator('input[name="answer"]').first().check();await page.getByLabel('찍었어요',{exact:true}).check();
@@ -35,7 +42,7 @@ try {
  await ctx.close();
  const {ctx:mobile,page:mp}=await context('march-ui-assessment',{width:390,height:844});
  let requests=0;mp.on('request',r=>{if(r.url().endsWith('/march/answers.json'))requests++;});
- await mp.goto('http://127.0.0.1:5173/march');await mp.getByRole('button',{name:'2026년 3월 실력 점검 시작'}).waitFor();
+ await mp.goto(address);await mp.getByRole('button',{name:'2026년 3월 실력 점검 시작'}).waitFor();
  await mp.screenshot({path:`${out}/mobile.png`,fullPage:true});
  assert.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await mp.getByRole('button',{name:'2026년 3월 실력 점검 시작'}).click();

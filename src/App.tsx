@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { Teacher } from './features/account/Teacher';
+import { EbsiIndex, EbsiQuestion } from './features/exams/EbsiPages';
 import { PracticePage } from './features/exams/Practice';
 import { ExamPage, ExamsPage } from './features/exams/ExamsPage';
 import { GoePage } from './features/exams/GoePage';
@@ -47,6 +48,8 @@ export default function App() {
           <Route path="/exams" element={<ExamsPage />} />
           <Route path="/goe" element={<GoePage />} />
           <Route path="/march" element={<MarchPage />} />
+          <Route path="/exams/ebsi" element={<EbsiIndex />} />
+          <Route path="/exams/ebsi/:code/:num" element={<EbsiQuestion />} />
           <Route path="/exams/:kiceId" element={<ExamPage />} />
           <Route path="/record" element={<RecordPage />} />
         </Route>

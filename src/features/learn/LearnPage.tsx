@@ -13,6 +13,7 @@ import { QuestionStep } from './QuestionStep';
 import { TermContext } from './TermContext';
 import { TermPanel } from './TermPanel';
 import { PilotLesson, PilotUnitPanel, TransferReview, pilotEvidence } from './PilotLesson';
+import { EbsiLink } from '../exams/EbsiPages';
 import { ConceptReview, PracticeUpdate } from '../exams/Practice';
 import { ConceptJourneyPlayer } from './journey/ConceptJourneyPlayer';
 import { currentAnswerRecord, firstUnansweredQuestionStep } from './answerRecord';
@@ -85,6 +86,7 @@ function UnitMap({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
       </div>
       {unit.goal && <p className="learn-goal"><strong>도달 목표</strong> · {unit.goal}</p>}
       <ConceptReview unit={unit.id} />
+      <EbsiLink compact unit={unit.id}/>
       <PracticeUpdate unit={unit.id}/>
       {unit.pilot && <PilotUnitPanel unit={unit} />}
       <div className="row" style={{ margin: '16px 0 22px' }}>
@@ -388,6 +390,7 @@ function StageSummary({ unit, stage, nextStage, manifest }: { unit: Unit; stage:
       <div className="step-kicker"><span className="badge badge-done">단계 완료</span></div>
       <h2 className="step-title">{stage.label} 단계를 마쳤어요</h2>
       {stage.key === "concept" && <p>✎ 내 필기를 열고 방금 배운 내용을 한 줄로 설명해 보세요. 문제에서 막히면 필기 안의 개념 다시 보기를 펼쳐 보세요.</p>}
+      {stage.key === "exam_check" && <EbsiLink compact unit={unit.id}/>}
       {stage.key === "exam_check" && <PracticeUpdate unit={unit.id}/>}
       {stage.kind === 'read' ? (
         <p className="prose">{stage.steps.length}개 화면의 마지막에 도착했어요. {unit.pilot ? '활동과 필기 기록은 단원 지도에서 확인할 수 있어요. ' : ''}{nextLabel ? `다음은 ${nextLabel}이에요.` : ''}</p>
@@ -451,6 +454,7 @@ function UnitDone({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
       <p className="crumbs"><Link to="/">시작</Link> › <Link to={`/start/units/${unit.semester}`}>{unit.semester}학기</Link> › {unit.chapter.title}</p>
       <h1>{unit.title}</h1>
       <ConceptReview unit={unit.id} />
+      <EbsiLink compact unit={unit.id}/>
       {unit.pilot && <PilotUnitPanel unit={unit} />}
       <div className="card stack">
         <div className={`notice ${done === keys.length ? 'notice-ok' : 'notice-warn'}`}>

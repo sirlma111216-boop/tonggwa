@@ -20,7 +20,7 @@ export class Classroom extends DurableObject {
       const device=(await digest(data.key)).slice(0,12)
       const rows:Report['rows']={}
       for(const [name,v] of Object.entries(data.rows)){
-        if(!/^(unit-\d+-\d+|practice-[a-z]+|march|official)$/.test(name)||!Array.isArray(v)||v.length!==4||
+        if(!/^(unit-\d+-\d+|practice-[a-z]+|ebsi-20\d{2}(?:0[1-9]|1[0-2])|march|official)$/.test(name)||!Array.isArray(v)||v.length!==4||
           !v.every(n=>Number.isInteger(n)&&n>=0&&n<=10000)||v[1]>v[0]||v[0]+v[2]===0&&v[3]===0)return deny()
         rows[name]=v
       }

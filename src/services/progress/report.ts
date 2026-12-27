@@ -33,7 +33,7 @@ async function upload(){
     }
     const groups:Record<string,{correct:boolean|null}[]>={}
     for(const [id,a] of Object.entries(latest.exams)){
-      const group=id.match(/^practice-[a-z]+/)?.[0]??'official'
+      const group=id.match(/^(ebsi-20\d{2}(?:0[1-9]|1[0-2]))-[1-9]\d*$/)?.[1]??id.match(/^practice-[a-z]+/)?.[0]??'official'
       ;(groups[group]??=[]).push(a)
     }
     for(const [id,answers] of Object.entries(groups))add(id,answers)

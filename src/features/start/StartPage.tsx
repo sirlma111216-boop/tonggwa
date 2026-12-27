@@ -1,3 +1,4 @@
+import {EbsiLink} from '../exams/EbsiPages'
 import {PracticeUpdate} from '../exams/Practice'
 import {practiceCount} from '../exams/practiceBank'
 import { useEffect, useState } from 'react';
@@ -26,6 +27,7 @@ export function StartPage() {
 
   return (
     <div className="page page-narrow">
+      <EbsiLink compact/>
       <PracticeUpdate/>
       <div className="start-hero">
         <section className="card guide-now" aria-labelledby="guide-now-title">
