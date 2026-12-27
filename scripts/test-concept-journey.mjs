@@ -411,7 +411,15 @@ test('과학의 물결표 범위는 취소선으로 바뀌지 않고 명시적�
 
 test('평가 삽화는 필요한 문항에만 연결되며 선택지 앞에 보이고 정답 해설을 노출하지 않는다', async () => {
   const catalog = JSON.parse(await fs.readFile(new URL('../content/lessons/unit-1-1-question-media.json', import.meta.url), 'utf8'));
-  for (const id of ['T1-02-01-C1', 'T1-02-01-C2', 'T1-02-01-A1']) assert.ok(catalog[id]?.length, `${id}: the requested observation illustration is missing`);
+  const { default: revised } = await import('../content/renew/1-1.mjs');
+  for (const suffix of ['A1', 'S1']) {
+    const id = 'T1-02-01-' + suffix;
+    const { body, caption } = revised[suffix].figure;
+    const src = `/content/assessments/${id}-${unit.questions[id].revision}.svg`;
+    assert.equal(await fs.readFile(new URL('../public' + src, import.meta.url), 'utf8'), body, id);
+    catalog[id] = [{ src, caption, alt: caption }];
+  }
+  for (const id of ['T1-02-01-C1', 'T1-02-01-C2', 'T1-02-01-C3', 'T1-02-01-A1', 'T1-02-01-S1']) assert.ok(catalog[id]?.length, `${id}: the requested observation illustration is missing`);
   const server = await createServer({ server: { middlewareMode: true, watch: null }, cacheDir: 'node_modules/.vite-question-media-check', logLevel: 'error' });
   try {
     const { QuestionStep } = await server.ssrLoadModule('/src/features/learn/QuestionStep.tsx');
@@ -420,7 +428,7 @@ test('평가 삽화는 필요한 문항에만 연결되며 선택지 앞에 보�
       assert.deepEqual(question.media, media, `${id}: authored and served media differ`);
       for (const image of media) {
         assert.deepEqual(Object.keys(image).sort(), (image.panels ? ['alt', 'caption', 'panels', 'src'] : ['alt', 'caption', 'src']), 'Assessment illustrations must not carry answer fields');
-        assert.match(image.src, /^\/images\/.*\.(?:png|jpe?g|webp|avif)$/i);
+        assert.match(image.src, /^(?:\/images\/.*\.(?:png|jpe?g|webp|avif)|\/content\/assessments\/[\w-]+\.svg)$/i);
         assert.ok((await fs.stat(new URL(`../public${image.src}`, import.meta.url))).isFile(), image.src);
       }
       const hiddenExplanation = '제출 후에만 보여야 하는 검사 전용 해설';
@@ -434,6 +442,7 @@ test('평가 삽화는 필요한 문항에만 연결되며 선택지 앞에 보�
       assert.equal((html.match(/type="radio"/g) ?? []).length, 5, `${id}: imagery must not replace the five choices`);
       assert.ok(html.indexOf('class="question-media') < html.indexOf('role="radiogroup"'), `${id}: show observation imagery before the choices`);
       assert.ok(!html.includes(hiddenExplanation) && !html.includes('feedback-head'), `${id}: illustration must not reveal answer feedback`);
+      assert.ok(!html.includes('/exams/ebsi/'), `${id}: link to the original question is shown only after grading`);
       for (const image of media) assert.ok(html.includes(escapeHtml(image.caption)), `${id}: missing observation caption`);
     }
     for (const question of Object.values(unit.questions)) {

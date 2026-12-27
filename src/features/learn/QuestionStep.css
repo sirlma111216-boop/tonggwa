@@ -15,3 +15,28 @@
 .question-panel-captions span { display:block; word-break:keep-all; font-size:14px; }
 .question-media-card figcaption { white-space:pre-line; }
 @media(max-width:450px) { .question-panel-captions span { font-size:12px; } }
+
+.revised .exam-statements {
+  padding: 16px 20px;
+  background: #f5faf9;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1.2em;
+}
+.revised .exam-statements .prose p { margin-bottom: .55em; }
+.revised .exam-statements .prose p:last-child { margin-bottom: 0; }
+.revised .prose th, .revised .prose td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 9px 14px;
+  font-variant-numeric: tabular-nums;
+}
+.revised .prose th { background: #e4f4f0; }
+.revised .question-media-card img[src^="/content/assessments"] {
+  max-width: 720px;
+  margin: 0 auto;
+}
+@media(max-width: 800px) {
+  .revised .prose :is(th, td) { padding: 7px; font-size: 16px; }
+  .revised .exam-statements { padding: 12px; }
+}

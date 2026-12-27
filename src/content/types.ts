@@ -42,7 +42,15 @@ export interface ManifestSemester {
   chapters: ManifestChapter[];
 }
 
+export interface AssessmentRevision {
+  id: string;
+  revision: string;
+  stage: StageKey;
+  step: number;
+}
+
 export interface Manifest {
+  revisions?: Record<string, AssessmentRevision[]>;
   contentVersion: string;
   sourceDate: string;
   generatedAt: string;
@@ -129,6 +137,8 @@ export interface QuestionMedia {
 }
 
 export interface Question {
+  revision?: string;
+  relatedExam?: string;
   id: string;
   label?: string;
   kind: 'choice' | 'short';

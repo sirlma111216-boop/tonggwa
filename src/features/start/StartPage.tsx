@@ -1,3 +1,4 @@
+import {RevisionNotice} from '../learn/RevisionNotice'
 import {EbsiLink} from '../exams/EbsiPages'
 import {PracticeUpdate} from '../exams/Practice'
 import {practiceCount} from '../exams/practiceBank'
@@ -27,6 +28,7 @@ export function StartPage() {
 
   return (
     <div className="page page-narrow">
+      <RevisionNotice manifest={manifest}/>
       <EbsiLink compact/>
       <PracticeUpdate/>
       <div className="start-hero">

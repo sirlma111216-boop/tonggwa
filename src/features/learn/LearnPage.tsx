@@ -13,6 +13,7 @@ import { QuestionStep } from './QuestionStep';
 import { TermContext } from './TermContext';
 import { TermPanel } from './TermPanel';
 import { PilotLesson, PilotUnitPanel, TransferReview, pilotEvidence } from './PilotLesson';
+import { RevisionNotice } from './RevisionNotice';
 import { EbsiLink } from '../exams/EbsiPages';
 import { ConceptReview, PracticeUpdate } from '../exams/Practice';
 import { ConceptJourneyPlayer } from './journey/ConceptJourneyPlayer';
@@ -85,6 +86,7 @@ function UnitMap({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
         <span className="badge">{unit.code}</span>
       </div>
       {unit.goal && <p className="learn-goal"><strong>도달 목표</strong> · {unit.goal}</p>}
+      <RevisionNotice manifest={manifest} unitId={unit.id} />
       <ConceptReview unit={unit.id} />
       <EbsiLink compact unit={unit.id}/>
       <PracticeUpdate unit={unit.id}/>
@@ -190,6 +192,7 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
     const a = ans[q.id];
     const rec: AnswerRecord = {
       value,
+      revision: q.revision,
       submittedAt: new Date().toISOString(),
       correct: q.kind === 'choice' && a?.choiceIndex !== undefined ? value === a.choiceIndex : null,
     };

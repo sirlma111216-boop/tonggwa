@@ -51,14 +51,20 @@ export function QuestionStep({ question, number, total, record: savedRecord, ans
     return () => window.removeEventListener('keydown', h);
   }, [checked, question]);
 
+  const [round,no] = question.relatedExam?.split('/') ?? [];
   const blocks = question.prompt.split(/\r?\n\r?\n/);
-  const finalQuestion = question.media?.length && blocks.length > 1 ? blocks.pop() : undefined;
+  // Keep the observation and the diagram together. Read the statements below them.
+  const start = question.revision ? blocks.findIndex(s=>/^(?:\*\*)?[<〈]보기[>〉]/.test(s)) : -1;
+  const statements = start >= 0 ? blocks.splice(start) : [];
+  const ask = statements.length ? statements.pop() : undefined;
+  const finalQuestion = ask ?? (question.media?.length && blocks.length > 1 ? blocks.pop() : undefined);
   const chosen = checked ? (record.value as number) : choice;
 
   return (
-    <div className="step-q">
+    <div className={question.revision ? 'step-q revised' : 'step-q'}>
       <div className="step-kicker">
         <span className="badge">문항 {number} / {total}</span>
+        {question.revision && <span className="badge badge-done">학력평가 유형</span>}
         <span className="muted small">{question.id}{question.label ? ` · ${question.label}` : ''}</span>
       </div>
       <Markdown md={blocks.join('\n\n')} />
@@ -75,6 +81,7 @@ export function QuestionStep({ question, number, total, record: savedRecord, ans
         </div>
       )}
 
+      {statements.length > 0 && <div className="exam-statements"><Markdown md={statements.join('\n\n')} plain /></div>}
       {finalQuestion && <Markdown md={finalQuestion} />}
       {question.kind === 'choice' && question.choices ? (
         <ul className="choices choices-lg" role="radiogroup" aria-label="선택지">
@@ -115,6 +122,9 @@ export function QuestionStep({ question, number, total, record: savedRecord, ans
             {record.correct === null && <span>정답 기준 · {answer.key}</span>}
           </div>
           <Markdown md={answer.explanation} />
+          {round && no && <a className="btn" href={'/exams/ebsi/'+round+'/'+no} target="_blank" rel="noreferrer">
+            관련 기출 풀기 · {round.slice(0,4)}년 {Number(round.slice(-2))}월 {no}번 ↗
+          </a>}
           {record.correct === null && (
             <div className="self-mark-wrap">
               <div className="small">내가 쓴 답을 정답 기준과 비교해서 표시해 주세요. (AI 서술 검토는 연결 전이에요)</div>

@@ -3,6 +3,7 @@ import type { StageKey } from '../../content/types';
 export type StageStatus = 'not_started' | 'in_progress' | 'done';
 
 export interface AnswerRecord {
+  revision?: string;
   /** 선택형은 선지 번호(0부터), 서술형은 학생이 쓴 글 */
   value: number | string;
   submittedAt: string;
@@ -16,6 +17,7 @@ export interface UnitProgress {
   /** step: 마지막으로 보던 화면 번호(0부터) */
   stages: Partial<Record<StageKey, { status: StageStatus; step?: number; updatedAt: string }>>;
   answers: Record<string, AnswerRecord>;
+  previousAnswers?: Record<string, AnswerRecord[]>;
   /** 카드 활동 결과. key = stageKey/stepIndex/activityIndex */
   activities?: Record<string, ActivityRecord>;
   activityDrafts?: Record<string, unknown>;

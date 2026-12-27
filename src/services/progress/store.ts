@@ -1,3 +1,5 @@
+import { loadManifest } from '../../content/loader';
+import { reopenRevised } from './revisions';
 import { scheduleReport } from './report';
 import { useEffect, useState } from 'react';
 import type { StageKey } from '../../content/types';
@@ -22,7 +24,9 @@ class ProgressStore {
   async open(uid: string) {
     if (this.state?.uid === uid) return this.state;
     const loaded = await backend.load(uid);
+    const manifest = loaded ? await loadManifest().catch(() => null) : null;
     this.state = loaded ?? { version: 1, uid, units: {}, exams: {}, updatedAt: new Date().toISOString() };
+    if (manifest && reopenRevised(this.state, manifest)) this.scheduleSave();
     this.emit();
     scheduleReport(this.state);
     return this.state;

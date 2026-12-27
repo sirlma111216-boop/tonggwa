@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renew } from './renew-assessments.mjs';
 import { enrichUnit } from './enrich.mjs';
 import { attachConceptJourney } from './concept-journey.mjs';
 import { attachQuestionMedia } from './question-media.mjs';
@@ -428,7 +429,7 @@ function copyImages() {
   fs.cpSync(srcImg, dst, { recursive: true });
 }
 
-function main() {
+async function main() {
   const index = JSON.parse(read(path.join(IDX, '교재_구성과문항색인.json')));
   const prereqIndex = JSON.parse(read(path.join(IDX, '중학교과학_선수개념_연결색인.json')));
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -469,6 +470,7 @@ function main() {
   let totalQ = 0;
   const allIds = new Set();
   const manifestChapters = [];
+  const revisions = {};
   for (const ch of chapters) {
     const units = [];
     for (const u of ch.units) {
@@ -476,6 +478,7 @@ function main() {
       attachConceptJourney(u, path.join(INTERACTIVES, '..', 'lessons'));
       attachQuestionMedia(u, path.join(INTERACTIVES, '..', 'lessons'), path.join(ROOT, 'public'));
       figureStats.attached += attachFigures(u, u._answers, NEW_FIGURES);
+      revisions[u.id] = await renew(u, OUT);
       activityStats.authored += st.authoredCount;
       for (const sg of u.stages) for (const sp of sg.steps) if (sp.type !== 'question' && !sp.activities) activityStats.textOnly++;
       const { _answers, ...pub } = u;
@@ -519,6 +522,7 @@ function main() {
   }
 
   const manifest = {
+    revisions,
     contentVersion: index.version,
     sourceDate: index.date,
     generatedAt: new Date().toISOString(),
@@ -536,4 +540,4 @@ function main() {
   console.log(`content OK: units=${manifest.stats.units} standards=${manifest.stats.standards} questions=${totalQ} kice=${kice.items.length} images=${manifest.stats.images}`);
 }
 
-main();
+await main();
