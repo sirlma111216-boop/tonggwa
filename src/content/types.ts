@@ -150,6 +150,7 @@ export interface Question {
 
 export interface StudyExample {
   practiceTopic?: string;
+  choicePractice?: {statements: string[]; options: string[]};
   focusExams?: string[];
   examTopics?: string[];
   stage: 'concept' | 'advanced';

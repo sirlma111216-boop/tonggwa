@@ -61,6 +61,25 @@ try {
       const links=await cards.first().locator('a').evaluateAll(els=>els.map(el=>el.getAttribute('href')))
       assert.deepEqual(links,unit.foundations[0].refs.map(k=>'/exams/ebsi/'+k))
     }
+    const pre=unit.stages.find(s=>s.key==='prerequisite')
+    await visit('/learn/'+id+'/prerequisite?s=0')
+    for(const step of pre.steps){
+      const screen=page.locator('.lesson-card .step-read')
+      await screen.getByRole('heading',{name:step.title,exact:true}).waitFor()
+      assert.equal(await page.locator('.lesson-card :is(.step-q,.activity,.worked,textarea,input,.feedback)').count(),0,id)
+      const layout=await screen.evaluate(async el=>{
+        await Promise.all([...el.querySelectorAll('img')].map(im=>im.decode()))
+        return el.scrollWidth<=el.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth
+      })
+      assert(layout,id+' 선개념')
+      await click(page.locator('.lesson-actions .btn-primary:enabled'))
+    }
+    await page.locator('.lesson-card .summary').waitFor()
+    assert.equal(await page.locator('.summary-grid').count(),0,id)
+    await click(page.locator('.lesson-actions .btn-primary'))
+    await page.waitForURL(url=>url.pathname==='/learn/'+id+'/concept' && url.searchParams.has('s'))
+    await page.goto('/learn/'+id)
+    await index.waitFor()
     for(const stage of unit.stages.filter(s=>['concept','advanced'].includes(s.key))){
       const path='/learn/'+id+'/'+stage.key+'?s='
       const journey=stage.key==='concept' && unit.conceptJourney
@@ -74,6 +93,25 @@ try {
       for(const [j,ex] of examples.entries()){
         const card=page.locator('article.worked').filter({has:page.getByRole('heading',{name:ex.title,exact:true})})
         await card.waitFor()
+        if(ex.choicePractice){
+          const choices=card.locator('.worked-choices')
+          const boxes=choices.getByRole('checkbox')
+          assert.equal(await boxes.count(),3)
+          assert.equal(await choices.locator('.worked-options span').count(),5)
+          let last=0
+          // Each step toggles one box. Exercise all seven subsets, then clear the last mark.
+          for(const mask of [1,3,2,6,7,5,4,0]){
+            await click(boxes.nth(Math.log2(last^mask)))
+            last=mask
+            const group=['ㄱ','ㄴ','ㄷ'].filter((_,i)=>mask & (1<<i)).join('')
+            const index=ex.choicePractice.options.indexOf(group)
+            const matches=await choices.locator('[data-match="true"]').allTextContents()
+            assert.deepEqual(matches,index<0?[]:['①②③④⑤'[index]+' '+[...group].join(', ')],ex.title)
+            const status=await choices.getByRole('status').innerText()
+            assert(status.includes(!mask?'표시한 조합':index<0?'선택지에 없어요':'①②③④⑤'[index]),status)
+            assert(!(await card.locator('.worked-check').isVisible()))
+          }
+        }
         await click(card.locator('.worked-solution > summary'))
         await card.locator('.worked-check').waitFor()
         const actual=await card.evaluate(async el=>{
@@ -135,6 +173,7 @@ try {
       const link=await page.locator('.eb-review > div > a').getAttribute('href')
       const unit=read('units/'+link.split('/').at(-1))
       const target=[...unit.examples,...unit.examExtras??[]].filter(e=>e.focusExams?.includes(ref))
+        .sort((a,b)=>Number(!!b.choicePractice)-Number(!!a.choicePractice))
       const labels=await page.locator('.eb-review .worked-list > details > summary').allTextContents()
       target.forEach((e,i)=>assert(labels[i].includes(e.title),ref+' '+e.title))
       if(ref==='202610/18')assert(target.length>=2)

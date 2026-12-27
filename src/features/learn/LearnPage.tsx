@@ -22,7 +22,7 @@ import { ConceptJourneyPlayer } from './journey/ConceptJourneyPlayer';
 import { currentAnswerRecord, firstUnansweredQuestionStep } from './answerRecord';
 
 const STAGE_DESC: Record<StageKey, string> = {
-  prerequisite: '이 단원에 필요한 중학교 개념을 짧게 확인해요',
+  prerequisite: '이 단원에 필요한 기초 용어와 원리를 예시로 익혀요',
   concept: '핵심 개념을 한 화면씩 읽어요',
   concept_check: '방금 배운 개념을 문제로 확인해요',
   advanced: '자료 해석과 여러 개념의 연결을 더 깊게 봐요',
@@ -159,6 +159,8 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
   const initial = (() => {
     const q = params.get('s');
     const clamp = (step: number) => {
+      // An older diagnostic could have up to six steps. Resume its reading, not its summary.
+      if (stage.key === 'prerequisite' && step >= total && up?.stages[stage.key]?.status !== 'done') return 0;
       const index = Math.min(Math.max(Math.trunc(step) || 0, 0), total);
       return index === total && stage.kind === 'check' && firstUnanswered >= 0 ? firstUnanswered : index;
     };
@@ -282,7 +284,7 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
         <Link to={`/learn/${unit.id}`} className="btn btn-text lesson-exit" title="단원 지도로 나가기">✕ 나가기</Link>
         <div className="lesson-where">
           <span className="lesson-unit">{unit.title}</span>
-          <span className="lesson-stage">{stageIdx + 1}단계 · {stage.label} {evidence && <span className="pilot-score">· {evidence.points} XP</span>}</span>
+          <span className="lesson-stage">{stageIdx + 1}단계 · {stage.label} {stage.key !== 'prerequisite' && evidence && <span className="pilot-score">· {evidence.points} XP</span>}</span>
         </div>
         <div className="lesson-progress" aria-label={`진행 ${pct}%`}>
           <div className="bar"><i style={{ width: `${pct}%` }} /></div>
@@ -299,7 +301,7 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
           {stage.key==="strategy" && idx===0 && step && step.type!=="question" && step.lesson && <KiceRefs unit={unit}/>}
           {step && step.type !== 'question' && step.lesson && <PilotLesson key={step.lesson.id} unit={unit} step={step} />}
           {step && step.type !== 'question' && !step.lesson && (
-            <article className={`step-read${step.type === 'remediation' ? ' step-remed' : ''}`}>
+            <article className={`step-read${step.type === 'remediation' ? ' step-remed' : ''}`} data-stage={stage.key}>
               <div className="step-kicker">
                 <span className="badge">{step.type === 'remediation' ? '보충 설명' : `${stage.label} · ${idx + 1}/${total}`}</span>
                 {step.part && <span className="muted small">{step.part}/{step.parts}</span>}
@@ -409,7 +411,7 @@ function StageSummary({ total, unit, stage, nextStage, manifest }: { total: numb
       {stage.key === "exam_check" && <EbsiLink compact unit={unit.id}/>}
       {stage.key === "exam_check" && <PracticeUpdate unit={unit.id}/>}
       {stage.kind === 'read' ? (
-        <p className="prose">{total}개 화면의 마지막에 도착했어요. {unit.pilot ? '활동과 필기 기록은 단원 지도에서 확인할 수 있어요. ' : ''}{nextLabel ? `다음은 ${nextLabel}이에요.` : ''}</p>
+        <p className="prose">{total}개 화면의 마지막에 도착했어요. {unit.pilot && stage.key !== 'prerequisite' ? '활동과 필기 기록은 단원 지도에서 확인할 수 있어요. ' : ''}{nextLabel ? `다음은 ${nextLabel}이에요.` : ''}</p>
       ) : (
         <>
           <div className="summary-grid">
@@ -435,7 +437,7 @@ function StageSummary({ total, unit, stage, nextStage, manifest }: { total: numb
           )}
         </>
       )}
-      {unit.pilot && stage.kind === 'read' && <div className="notice notice-info">{stage.steps.flatMap((s) => s.type === 'question' ? [] : s.activities ?? []).filter((a) => up?.activities?.[a.id!]?.done).length} / {stage.steps.flatMap((s) => s.type === 'question' ? [] : s.activities ?? []).length} 활동에 응답했어요. 아직 시도하지 않은 활동은 언제든 돌아가 도전할 수 있어요.</div>}
+      {unit.pilot && stage.kind === 'read' && stage.key !== 'prerequisite' && <div className="notice notice-info">{stage.steps.flatMap((s) => s.type === 'question' ? [] : s.activities ?? []).filter((a) => up?.activities?.[a.id!]?.done).length} / {stage.steps.flatMap((s) => s.type === 'question' ? [] : s.activities ?? []).length} 활동에 응답했어요. 아직 시도하지 않은 활동은 언제든 돌아가 도전할 수 있어요.</div>}
       <p className="small muted" style={{ marginTop: 16 }}>
         {nextLabel ? `계속하려면 아래의 ‘다음 단계로’를 누르세요. ` : '아래의 ‘단원 마치기’를 누르면 다음 단원으로 안내해요. '}
         여기서 쉬어도 돼요. 여기까지 저장됐고, 다음에는 시작 화면의 버튼이 이어서 할 곳으로 데려다줘요.

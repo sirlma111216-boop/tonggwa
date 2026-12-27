@@ -54,7 +54,7 @@ test('모든 탐구 화면을 렌더링하며 제출 전 해설·모범 필기�
       assert.ok(!review.includes('w-feedback'));
       for (const stage of unit.stages) {
         for (const step of stage.steps) {
-          if (step.type === 'question') continue;
+          if (stage.key === 'prerequisite' || step.type === 'question') continue;
           const html = wrap(React.createElement(PilotLesson, { unit, step }));
           assert.ok(html.includes('영상 제작 가이드 열기'), step.lesson.id);
           assert.ok(!html.includes('pilot-note-model'), `${step.lesson.id}: model answer exposed`);
@@ -76,69 +76,42 @@ test('모든 탐구 화면을 렌더링하며 제출 전 해설·모범 필기�
         }
       }
     }
-    assert.equal(cards, 29); // unit-1-1 선개념은 두 개의 쉬운 선택형 문항으로 바로 마무리한다.
-    assert.equal(activities, 30);
+    assert.equal(cards, 28);
+    assert.equal(activities, 29);
   } finally {
     await server.close();
   }
 });
 
-test('첫 선개념은 짧은 설명과 5지선다이며 예전 서술 답안으로 잠기거나 완료되지 않는다', async () => {
-  const unit = JSON.parse(await fs.readFile('public/content/units/unit-1-1.json', 'utf8'));
-  const answers = JSON.parse(await fs.readFile('public/content/answers/unit-1-1.json', 'utf8'));
-  const stage = unit.stages.find(s => s.key === 'prerequisite');
-  assert.deepEqual(stage.steps, [{ type: 'question', id: 'T1-02-01-P1' }, { type: 'question', id: 'T1-02-01-P2' }]);
-  const server = await createServer({ server: { middlewareMode: true, watch: null }, cacheDir: 'node_modules/.vite-prerequisite-check', logLevel: 'error' });
-  try {
-    const { QuestionStep } = await server.ssrLoadModule('/src/features/learn/QuestionStep.tsx');
-    const { currentAnswerRecord, firstUnansweredQuestionStep } = await server.ssrLoadModule('/src/features/learn/answerRecord.ts');
-    const old = { value: '원자핵입니다. 전자는 밖에 있어요.', submittedAt: 'old', correct: null, selfMark: 'ok' };
-    const snapshot = JSON.stringify(old);
-    const records = Object.fromEntries(stage.questionIds.map(id => [id, old]));
-    assert.equal(firstUnansweredQuestionStep(unit, stage, records), 0, 'old written answers must not complete the revised stage');
-    for (const [i, id] of stage.questionIds.entries()) {
-      const q = unit.questions[id];
-      const answer = answers[id];
-      assert.equal(q.kind, 'choice');
-      assert.equal(q.choices.length, 5);
-      assert.equal(new Set(q.choices).size, 5);
-      assert.equal(answer.choiceIndex, [1, 3][i]);
-      assert.match(q.prompt, /^\*\*개념 한 입\.\*\*/);
-      assert.equal(q.prompt.split('\n\n').length, 2, 'one brief concept and one simple question share the screen');
-      assert.ok(q.prompt.length < 220);
-      assert.doesNotMatch(q.prompt, /이유를 쓰|서술하|근거를 쓰/);
-      const render = record => renderToStaticMarkup(React.createElement(QuestionStep, {
-        question: q, number: i + 1, total: 2, record, answer,
-        onCheck() { assert.fail('render submitted an answer'); },
-        onSelfMark() { assert.fail('render changed an old answer'); }, bind() {},
-      }));
-      for (const record of [undefined, old, { ...old, value: 5, correct: false }, { ...old, value: 1.5, correct: true }]) {
-        const html = render(record);
-        assert.equal((html.match(/type="radio"/g) || []).length, 5);
-        assert.ok(html.includes('callout note') && html.includes('개념 한 입'));
-        assert.doesNotMatch(html, /<textarea|disabled=""|self-mark-wrap|feedback-head/, 'fresh and incompatible records must allow a new choice without old feedback');
-      }
-      const current = { value: answer.choiceIndex, submittedAt: 'new', correct: true };
-      assert.equal(currentAnswerRecord(q, current), current);
-      assert.equal(currentAnswerRecord(q, old), undefined);
-      const restored = render(current);
-      assert.equal((restored.match(/disabled=""/g) || []).length, 5, 'a valid submitted choice is restored');
-      assert.match(restored, /정답이에요/);
-      assert.doesNotMatch(restored, /self-mark-wrap/);
-      records[id] = current;
-      assert.equal(firstUnansweredQuestionStep(unit, stage, records), i === 0 ? 1 : -1);
+test('모든 선개념은 두 쪽의 읽기 전용 설명이며 예전 문제와 채점 자료를 포함하지 않는다', async () => {
+  const read = async path => JSON.parse(await fs.readFile('public/content/'+path+'.json','utf8'));
+  const manifest = await read('manifest');
+  assert.equal(manifest.stageOrder[0].kind,'read');
+  for (const id of Object.keys(manifest.revisions)) {
+    const unit = await read('units/'+id);
+    const answers = await read('answers/'+id);
+    const stage = unit.stages.find(s=>s.key==='prerequisite');
+    assert.equal(stage.kind,'read');
+    assert.deepEqual(stage.questionIds,[]);
+    assert.equal(stage.steps.length,2);
+    assert.equal(unit.examples.some(e=>e.stage==='prerequisite'),false);
+    for (const step of stage.steps) {
+      assert.equal(step.type,'concept');
+      assert(step.title && step.md.length>=140,id);
+      assert.doesNotMatch(step.title+step.md,/정답|해설 보기|고르시오|[①②③④⑤?]/,id);
+      assert(!step.activities && !step.lesson,id);
     }
-    assert.equal(JSON.stringify(old), snapshot, 'compatibility checks preserve previous written responses');
-  } finally {
-    await server.close();
+    for (const qid of [...Object.keys(unit.questions),...Object.keys(answers)]) {
+      assert.doesNotMatch(qid,/-P[0-9]+$/);
+    }
   }
 });
 
-test('첫 단원 평가는 9개 모두 5지선다이며 개념·심화의 옛 서술 기록을 새 응답으로 세지 않는다', async () => {
+test('첫 단원 평가는 7개 모두 5지선다이며 개념·심화의 옛 서술 기록을 새 응답으로 세지 않는다', async () => {
   const unit = JSON.parse(await fs.readFile('public/content/units/unit-1-1.json', 'utf8'));
   const answers = JSON.parse(await fs.readFile('public/content/answers/unit-1-1.json', 'utf8'));
-  const expected = { P1: 1, P2: 3, C1: 2, C2: 4, C3: 0, A1: 1, A2: 3, S1: 0, S2: 2 };
-  assert.equal(Object.keys(unit.questions).length, 9);
+  const expected = { C1: 2, C2: 4, C3: 0, A1: 1, A2: 3, S1: 0, S2: 2 };
+  assert.equal(Object.keys(unit.questions).length, 7);
   for (const [suffix, index] of Object.entries(expected)) {
     const id = `T1-02-01-${suffix}`;
     const q = unit.questions[id];

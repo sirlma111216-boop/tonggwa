@@ -46,3 +46,13 @@
   .worked .prose table { display:block; }
   .worked .prose :is(th, td) { padding:.35em .5em; }
 }
+
+.worked-choices { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+.worked-choices legend { padding: 0; color: var(--teal); font-weight: 700; }
+.worked-choices label { display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 48px; background: white; border: 1px solid #c6dfda; border-radius: 10px; margin-top: 8px; cursor: pointer; }
+.worked-choices label:has(:checked) { border-color: var(--teal); background: #e0f4ee; }
+.worked-choices input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--teal); margin: 0; }
+.worked-options { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 12px; }
+.worked-options span { padding: 4px 8px; border-radius: 7px; font-weight: 600; }
+.worked-options [data-match=true] { background: var(--teal); color: white; }
+.worked-choices p { margin: 8px 0 0; font-size: .95rem; }

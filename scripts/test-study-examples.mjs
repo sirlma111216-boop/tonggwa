@@ -124,3 +124,24 @@ test('첫 풀이에서 다시 살펴본 27문항에 해당 문항용 예제가 �
   ]
   for(const ref of missed) assert(reviewFor(ref).length,ref)
 })
+
+test('독립 풀이에서 보완한 기출은 그림으로 복습하고 오답은 직접 보기 조합을 연습한다',()=>{
+  const missed='201903/20 201909/17 201911/19 202006/17 202011/8 202103/18 202203/20 202206/9 202303/9 202306/14 202406/15 202409/20 202503/2 202509/9 202603/22 202606/12 202606/13 202606/24 202610/18'.split(' ')
+  const gaps='201803/19 201809/2 201809/4 201903/11 201906/11 201906/15 201909/15 201911/4 202006/12 202011/1 202011/9 202106/1 202106/19 202111/7 202203/11 202209/10 202209/2 202403/16 202406/1 202409/11 202506/19 202506/21 202509/15 202509/5 202510/4 202603/16 202603/6'.split(' ')
+  for(const ref of [...missed,...gaps]){
+    const cards=reviewFor(ref).filter(e=>e.image && e.check && e.solution)
+    assert(cards.length,ref)
+    if(missed.includes(ref)) assert(cards.some(e=>e.choicePractice),ref)
+  }
+  for(const u of units.values()) for(const e of u.examples){
+    if(!e.choicePractice) continue
+    const {statements,options}=e.choicePractice
+    assert.equal(new Set(statements).size,3,e.title)
+    assert.equal(new Set(options).size,5,e.title)
+    const labels=['ㄱ','ㄴ','ㄷ']
+    const valid=labels.filter(l=>e.solution.includes(l+' ○'))
+    assert(valid.length && labels.every(l=>valid.includes(l)!==e.solution.includes(l+' ×')),e.title)
+    const index=options.indexOf(valid.join(''))
+    assert(index>=0 && e.solution.includes('이 예제에서는 **'+'①②③④⑤'[index]+'**'),e.title)
+  }
+})

@@ -19,6 +19,14 @@ import reading from '../content/bridges/practice-reading.mjs'
 import life from '../content/bridges/practice-life.mjs'
 import matter from '../content/bridges/practice-matter.mjs'
 import sky from '../content/bridges/practice-sky.mjs'
+import reviewMatter from '../content/bridges/revisit-matter.mjs'
+import reviewSpace from '../content/bridges/revisit-space.mjs'
+import reviewMotion from '../content/bridges/revisit-motion.mjs'
+import reviewLight from '../content/bridges/revisit-light.mjs'
+import reviewClimate from '../content/bridges/revisit-climate.mjs'
+import reviewEarth from '../content/bridges/revisit-earth.mjs'
+import reviewLife from '../content/bridges/revisit-life.mjs'
+import reviewExam from '../content/bridges/revisit-exam.mjs'
 
 const rounds = JSON.parse(readFileSync(new URL('../content/ebsi/rounds.json',import.meta.url)))
 const papers = rounds.flatMap(r=>r.questions.map((q,i)=>({key:r.code+'/'+(i+1), unit:q[4], title:q[5]})))
@@ -101,7 +109,8 @@ const examplePapers = {
 }
 
 const examples = {...first, ...systems, ...change, ...applied}
-const extensions = [soloFirst,soloSystems,soloChange,soloApplied,soloMiddle,practice]
+const extensions = [soloFirst,soloSystems,soloChange,soloApplied,soloMiddle,practice,
+  reviewMatter,reviewSpace,reviewMotion,reviewLight,reviewClimate,reviewEarth,reviewLife,reviewExam]
 const phase = {concept_check: 'concept', advanced_check: 'advanced', exam_check: 'advanced'}
 
 // Keep the original reading indices (and their saved activities) stable.

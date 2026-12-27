@@ -112,7 +112,7 @@ for (const unitId of ['unit-1-1', 'unit-1-2']) {
     }
   }
   for (const stage of unit.stages) for (const [index, step] of stage.steps.entries()) {
-    if (step.type === 'question') continue;
+    if (stage.key === 'prerequisite' || step.type === 'question') continue;
     cards++;
     const label = `${unitId}/${stage.key}/${index}`;
     check(step.activities?.length > 0 && step.activities.every((activity) => !activity.auto && authored.activities.some((source) => source.id === activity.id && same(source.props, activity.props))), `${label}: generated activity must match authored source`);

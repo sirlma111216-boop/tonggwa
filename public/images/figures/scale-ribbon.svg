@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 188" role="img" aria-labelledby="title">
+  <title id="title">길이가 35 cm인 리본을 미터 단위로 읽으면 0.35 m이다.</title>
+  <defs>
+    <pattern id="cm" width="12" height="48" x="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0v12" stroke="#52778b" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="188" rx="12" fill="#f4f9fc"/>
+  <g fill="#203d55" font-family="Malgun Gothic,sans-serif" font-size="20" text-anchor="middle">
+    <text x="250" y="30" font-weight="bold">35 cm = 0.35 m</text>
+    <path d="M40 42H460V73H40Z" fill="#087569"/>
+    <path d="M40 78V98H520V76" fill="none" stroke="#203d55" stroke-width="2"/>
+    <rect x="40" y="96" width="480" height="12" fill="url(#cm)"/>
+    <path d="M40 96v22m60-22v22m60-22v22m60-22v22m60-22v22m60-22v22m60-22v22m60-22v22m60-22v22" stroke="#203d55" stroke-width="2"/>
+    <path d="M460 41v78" stroke="#bc481e" stroke-width="3" stroke-dasharray="5 3"/>
+    <text y="142"><tspan x="40">0</tspan><tspan x="100">5</tspan><tspan x="160">10</tspan><tspan x="220">15</tspan><tspan x="280">20</tspan><tspan x="340">25</tspan><tspan x="400">30</tspan><tspan x="460" fill="#ae3e18" font-weight="bold">35</tspan><tspan x="520">40</tspan></text>
+    <text x="280" y="173" font-size="18">작은 눈금 한 칸의 길이 = 1 cm</text>
+  </g>
+</svg>

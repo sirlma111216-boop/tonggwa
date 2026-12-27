@@ -118,7 +118,7 @@ export function Notebook(){
           <FoundationList unit={unit}/>
         </>}
         {sets.filter(s=>s.unit===id).map(s=><details key={s.id}><summary>{s.title}</summary><PracticeDiagram id={s.id}/>{s.tip}</details>)}
-        {unit?.id===id&&unit.stages.filter(s=>s.key==='concept'||s.key==='advanced').map(s=><section key={s.key}><h3>{s.label}</h3>
+        {unit?.id===id&&unit.stages.filter(s=>s.key==='prerequisite'||s.key==='concept'||s.key==='advanced').map(s=><section key={s.key}><h3>{s.label}</h3>
           {s.steps.map((a,i)=>a.type==='question'?null:<details key={i}><summary>{a.title}</summary><Markdown md={a.md}/></details>)}
         </section>)}
       </div>

@@ -81,6 +81,7 @@ export function attachActivities(unit, interactivesDir) {
   const used = new Set();
   let authoredCount = 0;
   for (const st of unit.stages) {
+    if (st.key === 'prerequisite') continue;
     st.steps.forEach((step, idx) => {
       if (step.type === 'question') return;
       if (authored.pilot) {

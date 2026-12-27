@@ -43,7 +43,7 @@ export function HelpPanel({ unit }: { unit: Unit }) {
           <div className="card">
             <h3>막혔을 때</h3>
             <p className="small muted" style={{ margin: 0 }}>
-              선개념 단계의 ‘막혔다면 여기부터 읽어요’ 문단과 해설의 ‘돌아갈 개념’ 안내를 따라 해당 설명으로 돌아가세요. 정답을 본 문제를 다시 맞힌 것은 새로운 이해의 증거로 세지 않아요.
+              낯선 말이 나오면 내 필기에서 ‘개념 다시 보기’를 열어 보세요. 선개념에서 용어의 뜻과 예시를 읽고, 헷갈렸던 부분을 내 말로 덧붙일 수 있어요.
             </p>
           </div>
         </div>

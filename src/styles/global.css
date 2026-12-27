@@ -294,6 +294,19 @@ label.field { display: block; font-weight: 600; margin-bottom: 6px; }
 .step-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .step-title { font-size: 26px; margin: 0 0 18px; line-height: 1.35; }
 .step-read .prose { max-width: none; }
+.step-read[data-stage="prerequisite"] { container-type: inline-size; }
+.step-read[data-stage="prerequisite"] .fig img { max-height: 390px; margin-inline: auto; }
+.step-read[data-stage="prerequisite"] .figcap { font-size: 16px; line-height: 1.7; color: var(--text); }
+@container (min-width: 640px) {
+  .step-read[data-stage="prerequisite"] .fig {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    margin-block: 1.25em;
+  }
+  .step-read[data-stage="prerequisite"] .figcap { margin: 0; }
+}
 .step-remed { background: var(--accent-soft); margin: -36px -44px -40px; padding: 36px 44px 40px; border-radius: 16px; }
 .step-q .prose { font-size: 19px; }
 .choices-lg label { padding: 14px 16px; font-size: 18px; }

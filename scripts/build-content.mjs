@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildFoundations } from './build-foundations.mjs';
+import { preparePrerequisite } from './build-prerequisites.mjs';
 import { buildVariants } from './build-variants.mjs';
 import { attachExamples } from './study-examples.mjs';
 import { renew } from './renew-assessments.mjs';
@@ -27,7 +28,7 @@ const NEW_FIGURES = loadFigurePlacements(ROOT);
 const figureStats = { replaced: 0, attached: 0 };
 
 const STAGES = [
-  { key: 'prerequisite', label: '선개념', heading: '1. 선개념', kind: 'check' },
+  { key: 'prerequisite', label: '선개념', heading: '1. 선개념', kind: 'read' },
   { key: 'concept', label: '개념', heading: '2. 개념', kind: 'read' },
   { key: 'concept_check', label: '개념평가', heading: '3. 개념평가', kind: 'check' },
   { key: 'advanced', label: '심화개념', heading: '4. 심화개념', kind: 'read' },
@@ -319,7 +320,9 @@ function parseChapter(cfg, index, prereqIndex) {
       if (!s) throw new Error(`${cfg.file} ${code}: 단계 누락 ${st.heading}`);
       const parsed = parseStage(s.body);
       Object.assign(questions, parsed.questions);
-      stages.push({ key: st.key, label: st.label, kind: st.kind, steps: toSteps(parsed.items, st, title), questionIds: Object.keys(parsed.questions) });
+      // The source still groups prerequisite illustrations under the old check headings.
+      const sourceStage = st.key === 'prerequisite' ? { ...st, kind: 'check' } : st;
+      stages.push({ key: st.key, label: st.label, kind: st.kind, steps: toSteps(parsed.items, sourceStage, title), questionIds: Object.keys(parsed.questions) });
     }
     const ansSec = sub.sections.find((x) => x.heading === '정답과 해설');
     if (!ansSec) throw new Error(`${cfg.file} ${code}: 정답과 해설 누락`);
@@ -472,16 +475,19 @@ async function main() {
   }
   let totalQ = 0;
   const allIds = new Set();
+  const retired = new Set();
   const manifestChapters = [];
   const foundations = buildFoundations(OUT);
   const revisions = {};
   for (const ch of chapters) {
     const units = [];
     for (const u of ch.units) {
-      const st = enrichUnit(u, INTERACTIVES);
-      attachConceptJourney(u, path.join(INTERACTIVES, '..', 'lessons'));
       attachQuestionMedia(u, path.join(INTERACTIVES, '..', 'lessons'), path.join(ROOT, 'public'));
       figureStats.attached += attachFigures(u, u._answers, NEW_FIGURES);
+      // Match the source index and illustrations before replacing the old diagnostic.
+      for (const id of preparePrerequisite(u, NEW_FIGURES)) retired.add(id);
+      const st = enrichUnit(u, INTERACTIVES);
+      attachConceptJourney(u, path.join(INTERACTIVES, '..', 'lessons'));
       revisions[u.id] = await renew(u, OUT);
       if (foundations[u.id]) u.foundations = foundations[u.id];
       attachExamples(u, OUT);
@@ -503,8 +509,9 @@ async function main() {
     }
     manifestChapters.push({ id: ch.id, title: ch.title, semester: ch.semester, extra: ch.extra, intro: ch.intro, units });
   }
-  if (totalQ !== index.question_count) throw new Error(`문항 수 ${totalQ} ≠ 색인 ${index.question_count}`);
+  if (totalQ + retired.size !== index.question_count) throw new Error(`문항 수 ${totalQ} ≠ 색인 ${index.question_count}`);
   const idxSet = new Set(index.question_ids);
+  for (const id of retired) if (!idxSet.delete(id)) throw new Error('색인에 없는 선개념 문항 ' + id);
   for (const id of allIds) if (!idxSet.has(id)) throw new Error(`색인에 없는 문항 ${id}`);
 
   fs.writeFileSync(path.join(OUT, 'exams', 'kice.json'), JSON.stringify({ intro: kice.intro, items: kice.items }));

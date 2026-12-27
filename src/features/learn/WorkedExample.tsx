@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { StudyExample, Unit } from '../../content/types'
 import { Markdown } from './Markdown'
 import { lookupQuestion, questionPath } from '../exams/ebsi'
@@ -5,6 +6,28 @@ import {practiceUrl, variants} from '../exams/practiceTopics'
 import './WorkedExample.css'
 
 type Props = {example:StudyExample; embedded?:boolean; hideExam?:boolean}
+
+// The selected statements determine only the option number, never whether it is correct.
+function ChoicePractice({statements,options}:NonNullable<StudyExample['choicePractice']>) {
+  const [marks,setMarks]=useState<boolean[]>([])
+  const letters=['ㄱ','ㄴ','ㄷ']
+  const picked=letters.filter((_,i)=>marks[i]).join('')
+  const index=options.indexOf(picked)
+  const numbers='①②③④⑤'
+  return <fieldset className="worked-choices">
+    <legend>옳다고 생각한 문장을 모두 표시하세요.</legend>
+    {statements.map((text,i)=><label key={i}>
+      <input type="checkbox" checked={!!marks[i]} onChange={()=>
+        setMarks(prev=>letters.map((_,j)=>i===j?!prev[j]:prev[j]))}/>
+      <span>{letters[i]}. {text}</span>
+    </label>)}
+    <div className="worked-options">{options.map((o,i)=>
+      <span key={o} data-match={index===i}>{numbers[i]} {[...o].join(', ')}</span>)}</div>
+    <p role="status">{!picked?'표시한 조합이 어느 번호인지 확인할 수 있어요.':
+      index<0?'이 조합은 선택지에 없어요. 문장을 다시 살펴보세요.':
+        [...picked].join(', ')+' 조합은 '+numbers[index]+'이에요. 맞는지는 풀이에서 확인하세요.'}</p>
+  </fieldset>
+}
 
 export function WorkedExample({example, embedded, hideExam}:Props) {
   const {stage, title, concept, problem, image, solution, check, relatedExam} = example
@@ -27,6 +50,7 @@ export function WorkedExample({example, embedded, hideExam}:Props) {
         </a>
         <figcaption>{image.caption}</figcaption>
       </figure>}
+      {example.choicePractice && <ChoicePractice key={title} {...example.choicePractice}/>}
     </div>
     <details className="worked-solution">
       <summary>풀이 과정 확인하기</summary>
@@ -60,16 +84,16 @@ export function ExampleList({unit, questionId, exam, exactOnly, practiceTopic}:{
   })
   if (!examples?.length) return null
   const priority = (e:StudyExample) => {
-    if (practiceTopic && e.practiceTopic===practiceTopic) return 4
+    if (practiceTopic && e.practiceTopic===practiceTopic) return 5
     if (!exam || !ref) return 0
-    if (e.focusExams?.includes(ref)) return 3
+    if (e.focusExams?.includes(ref)) return e.choicePractice ? 4 : 3
     if (e.relatedExam===ref) return 2
     return e.examTopics?.includes(exam.title) ? 1 : 0
   }
   if (exam) examples.sort((a,b)=>priority(b)-priority(a))
   return <div className="worked-list">
     {examples.map(ex=><details key={ex.title}>
-      <summary><span>{priority(ex)===4?'그림 예제':priority(ex)?'이 주제':questionId?'비슷한 예제':ex.stage==='concept'?'개념':'심화'}</span>{ex.title}</summary>
+      <summary><span>{priority(ex)===5?'그림 예제':priority(ex)?'이 주제':questionId?'비슷한 예제':ex.choicePractice?'보기 연습':ex.stage==='concept'?'개념':'심화'}</span>{ex.title}</summary>
       <WorkedExample example={ex} embedded hideExam={!!exam}/>
     </details>)}
   </div>

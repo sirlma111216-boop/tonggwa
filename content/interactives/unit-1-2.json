@@ -75,53 +75,6 @@
   },
   "activities": [
     {
-      "id": "u12-prerequisite-2",
-      "match": {
-        "stage": "prerequisite",
-        "step": 2
-      },
-      "widget": "evidenceSort",
-      "title": "전체와 부분부터 나누기",
-      "props": {
-        "prompt": "표현이 가리키는 대상을 구별하세요.",
-        "bins": [
-          {
-            "id": "star",
-            "label": "별"
-          },
-          {
-            "id": "planet",
-            "label": "행성"
-          },
-          {
-            "id": "part",
-            "label": "행성의 일부"
-          }
-        ],
-        "items": [
-          {
-            "id": "a",
-            "text": "중심의 핵융합과 관련된 에너지를 내는 태양",
-            "bin": "star",
-            "feedback": "태양은 가까이 있는 별이에요."
-          },
-          {
-            "id": "b",
-            "text": "태양 주위를 도는 지구",
-            "bin": "planet",
-            "feedback": "지구는 태양계의 행성이에요."
-          },
-          {
-            "id": "c",
-            "text": "지구의 얇고 단단한 겉부분인 지각",
-            "bin": "part",
-            "feedback": "지각은 지구 전체를 대표하는 동일한 범위가 아니에요."
-          }
-        ],
-        "explanation": "대상의 범위를 구별해야 뒤에서 원소 구성비도 정확히 비교할 수 있어요."
-      }
-    },
-    {
       "id": "u12-concept-0",
       "match": {
         "stage": "concept",
@@ -981,45 +934,6 @@
     }
   ],
   "lessons": [
-    {
-      "id": "u12-lesson-prerequisite-2",
-      "match": {
-        "stage": "prerequisite",
-        "step": 2
-      },
-      "mode": "compare",
-      "prompt": "태양·지구·지각, 같은 크기의 목록으로 외우지 않아요.",
-      "goal": "별·행성과 전체·부분의 범위를 구별한다.",
-      "terms": [
-        "별",
-        "행성",
-        "지각"
-      ],
-      "notebookId": "u12-n3",
-      "video": {
-        "title": "겹쳐 있는 세 가지 범위",
-        "duration": "45~90초",
-        "brief": "고1 통합과학 학생이 별·행성과 전체·부분의 범위를 구별한다. 한국어 내레이션과 짧은 자막으로 설명하세요. 장면마다 한 가지 관계만 움직이고 마지막 질문은 5초 멈춘 뒤 활동에서 확인하게 하세요.",
-        "scenes": [
-          "태양계에서 태양과 지구를 각각 별·행성으로 표시한다.",
-          "지구 단면을 확대하고 얇은 지각 부분만 따로 표시한다.",
-          "지각 자료와 지구 전체 자료의 조사 범위를 색과 테두리로 구분한다."
-        ],
-        "checkQuestion": "지각의 구성비를 지구 전체의 구성비로 바로 읽어도 될까요?",
-        "avoid": [
-          "설명 문단 전체를 자막으로 옮기지 않기",
-          "색에 이름·기호를 함께 넣기"
-        ],
-        "sources": [
-          {
-            "label": "NASA · 태양계의 형성",
-            "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
-            "kind": "article",
-            "note": "영문 공개 자료. Formation에서 성운과 원반에서 행성이 만들어지는 흐름을 살펴봐요."
-          }
-        ]
-      }
-    },
     {
       "id": "u12-lesson-concept-0",
       "match": {
