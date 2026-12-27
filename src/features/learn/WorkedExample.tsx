@@ -1,12 +1,14 @@
 import type { StudyExample, Unit } from '../../content/types'
 import { Markdown } from './Markdown'
 import { lookupQuestion, questionPath } from '../exams/ebsi'
+import {practiceUrl, variants} from '../exams/practiceTopics'
 import './WorkedExample.css'
 
 type Props = {example:StudyExample; embedded?:boolean; hideExam?:boolean}
 
 export function WorkedExample({example, embedded, hideExam}:Props) {
   const {stage, title, concept, problem, image, solution, check, relatedExam} = example
+  const practice = !hideExam && example.practiceTopic ? variants.find(s=>s.id===example.practiceTopic) : undefined
   const [code, no] = relatedExam?.split('/') ?? []
   const ref = code && lookupQuestion(code, Number(no))
   const more = hideExam ? [] : example.focusExams?.slice(1) ?? []
@@ -30,6 +32,7 @@ export function WorkedExample({example, embedded, hideExam}:Props) {
       <summary>풀이 과정 확인하기</summary>
       <Markdown md={solution} plain/>
       <p className="worked-check"><strong>필기할 때 꼭 짚을 점</strong>{check}</p>
+      {practice && <p><a href={practiceUrl(practice)} className="btn" target="_blank" rel="noreferrer">이 방법으로 변형 3문항 풀기 ↗</a></p>}
       {ref && !hideExam && <a href={questionPath(ref)} className="worked-exam" target="_blank" rel="noreferrer">
         비슷한 학력평가 풀기 ↗<span>{code.slice(0,4)}년 {Number(code.slice(4))}월 {no}번 · {ref.title}</span>
       </a>}
@@ -47,7 +50,7 @@ export function WorkedExample({example, embedded, hideExam}:Props) {
   </article>
 }
 
-export function ExampleList({unit, questionId, exam, exactOnly}:{unit:Unit; exactOnly?:boolean; questionId?:string; exam?:{title:string;code:string;number:number}}) {
+export function ExampleList({unit, questionId, exam, exactOnly, practiceTopic}:{unit:Unit; practiceTopic?:string; exactOnly?:boolean; questionId?:string; exam?:{title:string;code:string;number:number}}) {
   const ref = exam && exam.code+'/'+exam.number
   const pool = [...(unit.examples ?? [])]
   if (ref) pool.push(...(unit.examExtras?.filter(e=>e.focusExams?.includes(ref)) ?? []))
@@ -57,6 +60,7 @@ export function ExampleList({unit, questionId, exam, exactOnly}:{unit:Unit; exac
   })
   if (!examples?.length) return null
   const priority = (e:StudyExample) => {
+    if (practiceTopic && e.practiceTopic===practiceTopic) return 4
     if (!exam || !ref) return 0
     if (e.focusExams?.includes(ref)) return 3
     if (e.relatedExam===ref) return 2
@@ -65,7 +69,7 @@ export function ExampleList({unit, questionId, exam, exactOnly}:{unit:Unit; exac
   if (exam) examples.sort((a,b)=>priority(b)-priority(a))
   return <div className="worked-list">
     {examples.map(ex=><details key={ex.title}>
-      <summary><span>{priority(ex)?'이 주제':questionId?'비슷한 예제':ex.stage==='concept'?'개념':'심화'}</span>{ex.title}</summary>
+      <summary><span>{priority(ex)===4?'그림 예제':priority(ex)?'이 주제':questionId?'비슷한 예제':ex.stage==='concept'?'개념':'심화'}</span>{ex.title}</summary>
       <WorkedExample example={ex} embedded hideExam={!!exam}/>
     </details>)}
   </div>

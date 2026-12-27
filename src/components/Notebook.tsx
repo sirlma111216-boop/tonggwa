@@ -114,7 +114,7 @@ export function Notebook(){
       <summary>개념 다시 보기 · 빠뜨린 조건 찾기</summary>
       <div style={{maxHeight:'36dvh',overflow:'auto'}} className="step-read">
         {unit?.id===id && <>
-          <ExampleList unit={unit} exam={suggested===id ? exam : undefined}/>
+          <ExampleList unit={unit} exam={suggested===id ? exam : undefined} practiceTopic={suggested===id ? practice?.id : undefined}/>
           <FoundationList unit={unit}/>
         </>}
         {sets.filter(s=>s.unit===id).map(s=><details key={s.id}><summary>{s.title}</summary><PracticeDiagram id={s.id}/>{s.tip}</details>)}

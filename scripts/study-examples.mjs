@@ -15,9 +15,30 @@ import space from '../content/bridges/topic-space.mjs'
 import carbon from '../content/bridges/topic-carbon.mjs'
 import earth from '../content/bridges/topic-earth.mjs'
 import physics from '../content/bridges/topic-physics.mjs'
+import reading from '../content/bridges/practice-reading.mjs'
+import life from '../content/bridges/practice-life.mjs'
+import matter from '../content/bridges/practice-matter.mjs'
+import sky from '../content/bridges/practice-sky.mjs'
 
 const rounds = JSON.parse(readFileSync(new URL('../content/ebsi/rounds.json',import.meta.url)))
 const papers = rounds.flatMap(r=>r.questions.map((q,i)=>({key:r.code+'/'+(i+1), unit:q[4], title:q[5]})))
+// One new example for each reviewed set. The catalog resolves its original
+// exam as well as the unit where the learner can find it in the notebook.
+const catalog = JSON.parse(readFileSync(new URL('../content/variants/catalog.json',import.meta.url)))
+const foundations = JSON.parse(readFileSync(new URL('../content/bridges/foundation-index.json',import.meta.url)))
+const practice = {}
+const seenTopics = new Set()
+for(const bank of [reading,life,matter,sky]) {
+  for(const [topic,card] of Object.entries(bank)) {
+    const ref = catalog[topic]
+    const unit = Object.keys(foundations).find(id=>foundations[id].includes(ref)) ?? papers.find(p=>p.key===ref)?.unit
+    if (!unit || seenTopics.has(topic) || !card.figure) throw Error('변형 예제 확인 '+topic)
+    seenTopics.add(topic)
+    practice[unit] ??= []
+    practice[unit].push({...card,practiceTopic:topic,papers:[ref]})
+  }
+}
+
 const supplements = {...space, ...carbon, ...earth, ...physics}
 
 // Extra ways the same concept is named across different years of the exam.
@@ -80,7 +101,7 @@ const examplePapers = {
 }
 
 const examples = {...first, ...systems, ...change, ...applied}
-const extensions = [soloFirst,soloSystems,soloChange,soloApplied,soloMiddle]
+const extensions = [soloFirst,soloSystems,soloChange,soloApplied,soloMiddle,practice]
 const phase = {concept_check: 'concept', advanced_check: 'advanced', exam_check: 'advanced'}
 
 // Keep the original reading indices (and their saved activities) stable.

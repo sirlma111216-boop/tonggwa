@@ -10,7 +10,7 @@ import {levels, topics, remaining, practiceUrl as url, type Topic, type VariantS
 import {VariantShelf} from './VariantShelf'
 import {questionPath} from './ebsi'
 import {Markdown} from '../learn/Markdown'
-import {ExampleList} from '../learn/WorkedExample'
+import {ExampleList,WorkedExample} from '../learn/WorkedExample'
 import {loadUnit,loadVariants,loadVariantAnswers,type VariantQuestion,type VariantSolution} from '../../content/loader'
 import type {Unit} from '../../content/types'
 
@@ -76,6 +76,31 @@ function VariantLoader({s,i}:{s:VariantSeries;i:number}){
   return <Exercise key={items[i].id} s={s} i={i} q={items[i]}/>
 }
 
+function VariantHelp({series}:{series:VariantSeries}){
+  const [open,setOpen]=useState(false)
+  const [unit,setUnit]=useState<Unit>()
+  const [failed,setFailed]=useState(false)
+
+  useEffect(()=>{
+    if(!open||unit)return
+    let active=true
+    loadUnit(series.unit).then(value=>{if(active)setUnit(value)}).catch(()=>{if(active)setFailed(true)})
+    return ()=>{active=false}
+  },[open,series,unit])
+
+  const example=unit?.examples?.find(ex=>ex.practiceTopic===series.id)
+  return <details className="variant-help" onToggle={e=>{
+    setOpen(e.currentTarget.open)
+    setFailed(false)
+  }}>
+    <summary>막히면 비슷한 그림 예제 보기</summary>
+    {open && (example?<div>
+      <h3>{example.title}</h3>
+      <WorkedExample example={example} embedded hideExam/>
+    </div>:failed||unit?<p>예제를 열지 못했어요. 닫았다가 다시 열어 보세요.</p>:<p>예제를 불러오는 중이에요…</p>)}
+  </details>
+}
+
 function Exercise({s,i,q}:{s:Topic;i:number;q:VariantQuestion}){
   const [choice,choose]=useState<number|null>(null)
   const [marks,mark]=useState<string[]>([])
@@ -128,6 +153,7 @@ function Exercise({s,i,q}:{s:Topic;i:number;q:VariantQuestion}){
         </div>}
       </div>:<PracticeDiagram id={s.id}/>}
       <div>
+      {'source' in s&&!solution&&<VariantHelp series={s}/>}
       {source&&combination&&!solution&&<div className="variant-marks" role="group" aria-label="옳다고 본 보기 표시">
         <div>옳다고 본 보기를 표시해 보세요.</div>
         <div className="row">{['ㄱ','ㄴ','ㄷ'].map(letter=><button className="btn" key={letter} aria-pressed={marks.includes(letter)}
@@ -148,7 +174,7 @@ function Exercise({s,i,q}:{s:Topic;i:number;q:VariantQuestion}){
           {source?<Markdown md={solution.why} plain/>:<p>{solution.why}</p>}
         </div>
         {'tip' in s&&<details><summary>핵심 개념</summary><p>{s.tip}</p></details>}
-        {source&&review&&<ExampleList unit={review} exam={source} exactOnly/>}
+        {source&&review&&<ExampleList unit={review} exam={source} exactOnly practiceTopic={s.id}/>}
         {source&&<p><Link to={questionPath(source)}>원래 학력평가 문제 풀기 · {source.code.slice(0,4)}년 {Number(source.code.slice(4))}월 {source.number}번 →</Link></p>}
         {reference&&<p><Link to={'/exams/ebsi/2026'+String(reference[1]).padStart(2,'0')+'/'+reference[2]}>관련 기출 풀기 · 2026년 {reference[1]}월 {reference[2]}번 →</Link></p>}
         <div className="row" style={{marginTop:16}}>

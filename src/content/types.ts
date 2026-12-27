@@ -149,6 +149,7 @@ export interface Question {
 }
 
 export interface StudyExample {
+  practiceTopic?: string;
   focusExams?: string[];
   examTopics?: string[];
   stage: 'concept' | 'advanced';

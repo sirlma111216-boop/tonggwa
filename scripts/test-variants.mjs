@@ -17,6 +17,7 @@ const groups = read('content/bridges/foundation-index')
 
 test('재풀이한 기출마다 기본·응용·종합 세 문제와 연결된 단원 예제가 있다',()=>{
   const report=readFileSync(new URL('../docs/학력평가-풀이점검.md',import.meta.url),'utf8')
+  const diagrams=new Set()
   const refs=[...report.matchAll(/^\| \[(\d{6}\/\d+)\]/gm)].map(m=>m[1])
   assert.equal(refs.length,27)
   for(const ref of refs)assert(Object.values(catalog).includes(ref),ref)
@@ -27,7 +28,20 @@ test('재풀이한 기출마다 기본·응용·종합 세 문제와 연결된 �
     const unitId=Object.entries(groups).find(([,refs])=>refs.includes(ref))?.[0]??paper[4]
     const unit=read('public/content/units/unit-'+unitId)
     assert([...unit.examples,...unit.examExtras??[]].some(e=>e.focusExams?.includes(ref)),slug)
+    const cards=unit.examples.filter(e=>e.practiceTopic===slug)
+    assert.equal(cards.length,1,slug)
+    const [card]=cards
+    assert.equal(card.stage,'advanced',slug)
+    assert.equal(card.relatedExam,ref)
+    assert.deepEqual(card.focusExams,[ref])
+    assert(!diagrams.has(card.image.src),slug)
+    diagrams.add(card.image.src)
+    const contents=readFileSync(new URL('../public'+card.image.src,import.meta.url),'utf8')
     const items=bank(slug)
+    for(const q of items){
+      assert.notEqual(card.problem,q.prompt)
+      if(q.image)assert.notEqual(contents,readFileSync(new URL('../public'+q.image.src,import.meta.url),'utf8'))
+    }
     assert.equal(items.length,3,slug)
     assert(items.some(q=>q.image),slug)
   }
