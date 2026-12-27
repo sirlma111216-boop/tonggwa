@@ -6,6 +6,11 @@ import systems from '../content/bridges/systems.mjs'
 import change from '../content/bridges/change.mjs'
 import applied from '../content/bridges/applied.mjs'
 
+import soloMiddle from '../content/bridges/solo-middle.mjs'
+import soloFirst from '../content/bridges/solo-first.mjs'
+import soloSystems from '../content/bridges/solo-systems.mjs'
+import soloChange from '../content/bridges/solo-change.mjs'
+import soloApplied from '../content/bridges/solo-applied.mjs'
 import space from '../content/bridges/topic-space.mjs'
 import carbon from '../content/bridges/topic-carbon.mjs'
 import earth from '../content/bridges/topic-earth.mjs'
@@ -75,6 +80,7 @@ const examplePapers = {
 }
 
 const examples = {...first, ...systems, ...change, ...applied}
+const extensions = [soloFirst,soloSystems,soloChange,soloApplied,soloMiddle]
 const phase = {concept_check: 'concept', advanced_check: 'advanced', exam_check: 'advanced'}
 
 // Keep the original reading indices (and their saved activities) stable.
@@ -93,35 +99,48 @@ export function attachExamples(unit, out) {
   const titles = new Set()
   const refs = new Set()
   const topics = supplements[code] ?? []
-  unit.examples = [...lessons, ...topics].map(({targets, figure, exam, pattern, ...example}) => {
+  const additions = extensions.flatMap(group=>group[code] ?? [])
+  // If a paper needs two units, show both explanations in its review panel.
+  // The cross-unit copy is never appended to the student's reading sequence.
+  const refsHere = new Set(papers.filter(p=>p.unit===code).map(p=>p.key))
+  for(const card of unit.foundations ?? []) for(const ref of card.refs) refsHere.add(ref)
+  const related = extensions.flatMap(group=>Object.entries(group).flatMap(([id,items])=>
+    id===code ? [] : items.filter(e=>e.papers?.some(key=>refsHere.has(key))).map(e=>({...e,owner:id}))))
+  const compile = ({targets, figure, exam, pattern, papers:focusExams, owner, ...example}) => {
+    for(const ref of focusExams ?? []) if(!papers.some(p=>p.key===ref)) throw Error('예제 출처 확인 '+ref)
     if (titles.has(example.title)) throw Error('예제 중복 ' + example.title)
     titles.add(example.title)
     const stage = targets[0].startsWith('C') ? 'concept' : 'advanced'
-    const questionIds = exam ? [] : targets.map(slot => {
+    // Paper-only supplements use C1/A1 to place the card in a reading stage.
+    // Only explicitly targeted advanced assessment slots get extra feedback.
+    const paperOnly = focusExams?.length && !targets.some(slot=>slot.startsWith('S'))
+    const questionIds = owner || exam || paperOnly ? [] : targets.map(slot => {
       const target = bySlot.get(slot)
       if (!target || stage !== target.phase) throw Error([unit.id,stage,slot,'평가 연결 오류'].join(' '))
       linked.add(target.id)
       return target.id
     })
     const candidates = [...targets.map(slot=>examplePapers[code]?.[slot]), ...questionIds.map(id => unit.questions[id].relatedExam)]
-    const relatedExam = exam ?? candidates.find(ref => ref && !refs.has(ref))
+    const relatedExam = focusExams?.[0] ?? exam ?? candidates.find(ref => ref && !refs.has(ref))
     const source = papers.find(p=>p.key===relatedExam)
     const focus = pattern ?? topicsByPaper[relatedExam]
-    const examTopics = [...new Set(papers.filter(p=>p.unit===code && (p.title===source?.title || focus?.test(p.title))).map(p=>p.title))]
+    const examTopics = focusExams?.length ? [] : [...new Set(papers.filter(p=>p.unit===code && (p.title===source?.title || focus?.test(p.title))).map(p=>p.title))]
     if (relatedExam) {
-      if (!source || refs.has(relatedExam)) throw Error('기출 연결 오류 '+relatedExam)
+      if (!source || (!focusExams && refs.has(relatedExam))) throw Error('기출 연결 오류 '+relatedExam)
       refs.add(relatedExam)
     }
     if (exam && !examTopics?.length) throw Error('기출 주제 누락 '+exam)
     let image
     if (figure) {
       const slug = createHash('sha256').update(figure.body).digest('hex').slice(0,12)
-      const name = unit.id+'-'+slug+'.svg'
+      const name = 'unit-'+(owner??code)+'-'+slug+'.svg'
       mkdirSync(path.join(out,'examples'), {recursive:true})
       writeFileSync(path.join(out,'examples',name),figure.body)
       image = {src:'/content/examples/'+name, caption:figure.caption}
     }
-    return {...example, stage, questionIds, image, relatedExam, examTopics: examTopics.length ? examTopics : undefined}
-  })
+    return {...example, focusExams, stage, questionIds, image, relatedExam, examTopics: examTopics.length ? examTopics : undefined}
+  }
+  unit.examples = [...lessons, ...topics, ...additions].map(compile)
+  if (related.length) unit.examExtras = related.map(compile)
   for (const {id} of bySlot.values()) if (!linked.has(id)) throw Error('풀이 예제 연결 누락 ' + id)
 }

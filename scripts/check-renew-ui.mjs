@@ -39,7 +39,8 @@ try{
  await page.reload()
  await page.locator('.feedback.no').waitFor()
  await page.evaluate(k=>localStorage.removeItem(k),key)
- await page.reload()
+ // Leave the migration exercise before switching routes in the test loop.
+ await page.goto('/')
  await page.addStyleTag({content:'*{scroll-behavior:auto!important;transition:none!important;animation:none!important}'})
  let count=0
  const units=Object.keys(manifest.revisions)

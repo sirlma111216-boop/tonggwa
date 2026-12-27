@@ -3,7 +3,7 @@ import {useLocation} from 'react-router-dom'
 import {loadUnit,loadManifest,orderedUnits} from '../content/loader'
 import type {Unit} from '../content/types'
 import {progress,useProgress} from '../services/progress/store'
-import {ExampleList} from '../features/learn/WorkedExample'
+import {ExampleList,FoundationList} from '../features/learn/WorkedExample'
 import {Markdown} from '../features/learn/Markdown'
 import {sets} from '../features/exams/practiceBank'
 import {lookupQuestion} from '../features/exams/ebsi'
@@ -92,10 +92,13 @@ export function Notebook(){
   useEffect(()=>{
     if(!id)return
     loadManifest().then(m=>list(orderedUnits(m)))
-    loadUnit(id).then(load)
+    let active=true
+    loadUnit(id).then(v=>{if(active)load(v)})
+    return ()=>{active=false}
   },[id])
   if(!state)return null
-  const examUnit=parts[1]==='exams'&&parts[2]==='ebsi'?lookupQuestion(parts[3],Number(parts[4]))?.unit:undefined
+  const exam=parts[1]==='exams'&&parts[2]==='ebsi'?lookupQuestion(parts[3],Number(parts[4])):undefined
+  const examUnit=exam?.studyUnit
   const suggested=['learn','workbook'].includes(parts[1])?parts[2]:
     examUnit&&/^\d+-\d+$/.test(examUnit)?'unit-'+examUnit:sets.find(s=>s.id===parts[3])?.unit
   if(!id)return <button className="btn btn-primary jot" onClick={()=>{const target=suggested||last.current?.unit||state.lastPosition?.unitId||'unit-0-1';turn(last.current?.unit===target?last.current.page:1);select(target)}}>✎ 내 필기</button>
@@ -107,7 +110,10 @@ export function Notebook(){
     <details key={id}>
       <summary>개념 다시 보기 · 빠뜨린 조건 찾기</summary>
       <div style={{maxHeight:'36dvh',overflow:'auto'}} className="step-read">
-        {unit?.id===id && <ExampleList unit={unit}/>}
+        {unit?.id===id && <>
+          <ExampleList unit={unit} exam={suggested===id ? exam : undefined}/>
+          <FoundationList unit={unit}/>
+        </>}
         {sets.filter(s=>s.unit===id).map(s=><details key={s.id}><summary>{s.title}</summary><PracticeDiagram id={s.id}/>{s.tip}</details>)}
         {unit?.id===id&&unit.stages.filter(s=>s.key==='concept'||s.key==='advanced').map(s=><section key={s.key}><h3>{s.label}</h3>
           {s.steps.map((a,i)=>a.type==='question'?null:<details key={i}><summary>{a.title}</summary><Markdown md={a.md}/></details>)}

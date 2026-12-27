@@ -23,7 +23,7 @@ test('모든 단원의 개념·심화 학습과 평가 문항에 예제를 연�
       for(const qid of ex.questionIds) assert(unit.questions[qid],qid)
       for(const text of [ex.concept,ex.problem,ex.solution,ex.check]){
         assert(text.trim().length>10,ex.title)
-        assert.doesNotMatch(text,/undefined|NaN|\[object Object\]|�/)
+        assert.doesNotMatch(text,/undefined|NaN|\\n|\[object Object\]|�/)
       }
       assert.notEqual(ex.solution,ex.problem)
       if(ex.image){
@@ -59,7 +59,7 @@ test('학력평가 문항별로 단원 예제 또는 선개념 복습을 제공�
     }
   }
   for(const [id,u] of units){
-    for(const e of u.examples.filter(e=>!e.questionIds.length)){
+    for(const e of u.examples.filter(e=>!e.questionIds.length && !e.focusExams)){
       const q=papers.get(e.relatedExam)
       assert.equal(q[4],id,e.title)
       assert(e.examTopics.includes(q[5]),e.title)
@@ -76,4 +76,51 @@ test('학습 자료용 도표가 평가용 그림과 분리되어 있다',()=>{
     assert(!JSON.stringify(u.questions).includes(path))
     assert.match(readFileSync(new URL('../public'+path,import.meta.url),'utf8'),/<svg/)
   }
+})
+
+const index=read('content/bridges/foundation-index')
+const home=new Map(Object.entries(index).flatMap(([id,refs])=>refs.map(ref=>[ref,id])))
+const reviewFor=ref=>{
+  assert(papers.has(ref),ref)
+  const id=home.get(ref) ?? papers.get(ref)[4]
+  assert(units.has(id),id+' '+ref)
+  const {examples,examExtras=[]}=units.get(id)
+  return [...examples,...examExtras].filter(e=>e.focusExams?.includes(ref))
+}
+
+test('중학·확장 복습을 단원 학습에서 한 번씩 읽을 수 있고 같은 기출로 돌아간다',()=>{
+  const linked=new Set()
+  for(const [id,u] of units) for(const {title,text,refs} of u.foundations??[]){
+    assert(title && refs.length,id)
+    for(const ref of refs){
+      const [code,n]=ref.split('/')
+      assert(!linked.has(ref),ref)
+      linked.add(ref)
+      assert.equal(home.get(ref),id,ref)
+      assert.equal(read('public/content/foundations/'+code)[n],text,ref)
+    }
+  }
+  assert.deepEqual(linked,new Set([...papers].filter(([,q])=>!units.has(q[4])).map(([ref])=>ref)))
+})
+
+test('문항별 힌트는 다른 단원에 실린 예제도 원래 그림과 풀이로 연결한다',()=>{
+  for(const u of units.values()) for(const e of u.examples){
+    for(const ref of e.focusExams??[]){
+      const copy=reviewFor(ref).find(x=>x.title===e.title)
+      assert(copy,ref+' '+e.title)
+      assert.equal(copy.solution,e.solution)
+      assert.deepEqual(copy.image,e.image)
+    }
+  }
+  assert(reviewFor('202610/18').length>=2)
+})
+
+test('첫 풀이에서 다시 살펴본 27문항에 해당 문항용 예제가 있다',()=>{
+  const missed=[
+    '201806/13','201906/14','201906/18','201909/7','202011/8','202103/18','202106/18',
+    '202109/18','202111/15','202111/16','202306/6','202306/14','202403/8','202406/11',
+    '202406/19','202409/20','202410/5','202410/16','202503/19','202506/15','202506/23',
+    '202603/14','202606/13','202606/23','202606/24','202610/6','202610/23',
+  ]
+  for(const ref of missed) assert(reviewFor(ref).length,ref)
 })

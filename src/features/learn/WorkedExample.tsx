@@ -9,6 +9,7 @@ export function WorkedExample({example, embedded, hideExam}:Props) {
   const {stage, title, concept, problem, image, solution, check, relatedExam} = example
   const [code, no] = relatedExam?.split('/') ?? []
   const ref = code && lookupQuestion(code, Number(no))
+  const more = hideExam ? [] : example.focusExams?.slice(1) ?? []
   return <article className="worked">
     {!embedded && <>
       <div className="worked-level">{stage==='concept'?'개념 적용':'심화 예제'}</div>
@@ -32,16 +33,33 @@ export function WorkedExample({example, embedded, hideExam}:Props) {
       {ref && !hideExam && <a href={questionPath(ref)} className="worked-exam" target="_blank" rel="noreferrer">
         비슷한 학력평가 풀기 ↗<span>{code.slice(0,4)}년 {Number(code.slice(4))}월 {no}번 · {ref.title}</span>
       </a>}
+      {more.length>0 && <details className="worked-more">
+        <summary>같은 개념으로 더 풀기 · {more.length}문항</summary>
+        {more.map(key=>{
+          const [yearMonth,n]=key.split('/')
+          const q=lookupQuestion(yearMonth,Number(n))
+          return q && <a className="worked-exam" key={key} href={questionPath(q)} target="_blank" rel="noreferrer">
+            {yearMonth.slice(0,4)}년 {Number(yearMonth.slice(4))}월 {n}번 ↗<span>{q.title}</span>
+          </a>
+        })}
+      </details>}
     </details>
   </article>
 }
 
-export function ExampleList({unit, questionId, exam}:{unit:Unit; questionId?:string; exam?:{title:string;code:string;number:number}}) {
-  const examples = unit.examples?.filter(e=>!questionId || e.questionIds.includes(questionId))
+export function ExampleList({unit, questionId, exam, exactOnly}:{unit:Unit; exactOnly?:boolean; questionId?:string; exam?:{title:string;code:string;number:number}}) {
+  const ref = exam && exam.code+'/'+exam.number
+  const pool = [...(unit.examples ?? [])]
+  if (ref) pool.push(...(unit.examExtras?.filter(e=>e.focusExams?.includes(ref)) ?? []))
+  const examples = pool.filter(e=>{
+    if (exactOnly && ref) return e.focusExams?.includes(ref)
+    return !questionId || e.questionIds.includes(questionId)
+  })
   if (!examples?.length) return null
   const priority = (e:StudyExample) => {
-    if (!exam) return 0
-    if (e.relatedExam===exam.code+'/'+exam.number) return 2
+    if (!exam || !ref) return 0
+    if (e.focusExams?.includes(ref)) return 3
+    if (e.relatedExam===ref) return 2
     return e.examTopics?.includes(exam.title) ? 1 : 0
   }
   if (exam) examples.sort((a,b)=>priority(b)-priority(a))
@@ -51,4 +69,29 @@ export function ExampleList({unit, questionId, exam}:{unit:Unit; questionId?:str
       <WorkedExample example={ex} embedded hideExam={!!exam}/>
     </details>)}
   </div>
+}
+
+export function FoundationList({unit}:{unit:Unit}) {
+  if (!unit.foundations?.length) return null
+  return <details className="foundation-index">
+    <summary>기출 전에 짚어 볼 중학·확장 개념 · {unit.foundations.length}개</summary>
+    <div className="worked-list">
+      {unit.foundations.map(card=>{
+        const refs=card.refs.map(key=>{
+          const [code,no]=key.split('/')
+          return lookupQuestion(code,Number(no))
+        })
+        const first=refs[0]!
+        return <details key={first.id}>
+          <summary><span>{first.code.slice(0,4)}년 {Number(first.code.slice(4))}월</span>{card.title}</summary>
+          <div className="worked">
+            {card.text}
+            <div className="row">{refs.map(q=>q && <a className="worked-exam" key={q.id} href={questionPath(q)} target="_blank" rel="noreferrer">
+              {q.code.slice(0,4)}년 {Number(q.code.slice(4))}월 {q.number}번 풀기 ↗
+            </a>)}</div>
+          </div>
+        </details>
+      })}
+    </div>
+  </details>
 }

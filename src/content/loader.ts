@@ -31,8 +31,6 @@ export const loadGoe = () => getJson<GoeIndex>('/content/exams/goe.json');
 // 정답 번호는 학생이 답을 낸 뒤에만 요청한다.
 export const loadGoeAnswers = () => getJson<Record<string, { choiceIndex: number }>>('/content/exams/goe-answers.json');
 
-export const loadFoundations = (round: string) => getJson<Record<number,string>>('/content/foundations/'+round+'.json');
-
 export function findUnitInManifest(m: Manifest, unitId: string) {
   for (const s of m.semesters) for (const c of s.chapters) for (const u of c.units) if (u.id === unitId) return { semester: s, chapter: c, unit: u };
   return null;

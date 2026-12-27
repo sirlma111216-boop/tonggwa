@@ -1,4 +1,4 @@
-import { ExampleList, WorkedExample } from './WorkedExample';
+import { ExampleList, FoundationList, WorkedExample } from './WorkedExample';
 import {ExamExample} from './ExamExample'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -92,6 +92,7 @@ function UnitMap({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
         <summary>개념과 심화 예제 모아 보기 · {unit.examples.length}개</summary>
         <ExampleList unit={unit}/>
       </details>}
+      <FoundationList unit={unit}/>
       <ConceptReview unit={unit.id} />
       <EbsiLink compact unit={unit.id}/>
       <PracticeUpdate unit={unit.id}/>
@@ -322,6 +323,7 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
             />
           )}
           {q && record && <ExampleList key={q.id} unit={unit} questionId={q.id}/>}
+          {idx === total && (stage.key==='concept' || stage.key==='advanced') && <FoundationList unit={unit}/>}
           {idx === total && <StageSummary total={total} unit={unit} stage={stage} nextStage={nextStage} manifest={manifest} />}
         </div>
         {side && (

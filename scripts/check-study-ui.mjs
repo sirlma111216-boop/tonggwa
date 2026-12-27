@@ -43,7 +43,7 @@ try {
   let seen=0
   const ids=Object.keys(read('manifest').revisions)
   for(const [i,id] of ids.entries()){
-    if(live && !['unit-1-1','unit-1-5','unit-2-1','unit-2-3','unit-5-3'].includes(id)) continue
+    if(live && !['unit-1-1','unit-1-5','unit-2-1','unit-2-3','unit-3-4','unit-4-1','unit-5-3'].includes(id)) continue
     const unit=read('units/'+id)
     await page.setViewportSize(i%2?{width:800,height:1280}:{width:1280,height:800})
     await visit('/learn/'+id)
@@ -51,6 +51,16 @@ try {
     await click(index.locator(':scope > summary'))
     await index.locator('.worked-list').waitFor()
     assert.equal(await index.locator('.worked').count(),unit.examples.length,id)
+    if(unit.foundations?.length){
+      const drawer=page.locator('.foundation-index')
+      await click(drawer.locator(':scope > summary'))
+      const cards=drawer.locator('.worked-list > details')
+      assert.equal(await cards.count(),unit.foundations.length,id)
+      await click(cards.first().locator('summary'))
+      await cards.first().locator('.worked').waitFor()
+      const links=await cards.first().locator('a').evaluateAll(els=>els.map(el=>el.getAttribute('href')))
+      assert.deepEqual(links,unit.foundations[0].refs.map(k=>'/exams/ebsi/'+k))
+    }
     for(const stage of unit.stages.filter(s=>['concept','advanced'].includes(s.key))){
       const path='/learn/'+id+'/'+stage.key+'?s='
       const journey=stage.key==='concept' && unit.conceptJourney
@@ -75,8 +85,13 @@ try {
         })
         const tables=[ex.concept,ex.problem,ex.solution].join('\n').match(/^\|\s*:?-{3}/gm)?.length??0
         assert.deepEqual(actual,[Number(!!ex.image),tables,ex.relatedExam?'/exams/ebsi/'+ex.relatedExam:null,true,true],ex.title+' '+actual)
+        if(ex.focusExams?.length>1){
+          await click(card.locator('.worked-more > summary'))
+          const links=await card.locator('.worked-exam').evaluateAll(els=>els.map(el=>el.getAttribute('href')))
+          assert.deepEqual(links,ex.focusExams.map(ref=>'/exams/ebsi/'+ref))
+        }
         seen++
-        if(ex.relatedExam==='202409/13'||ex.relatedExam==='202409/9'||ex.relatedExam==='202406/5'){
+        if(['202409/13','202409/9','202406/5','202610/23','201906/14','202603/14'].includes(ex.relatedExam)){
           await page.screenshot({path:'tmp/bridges/'+ex.relatedExam.replace('/','-')+'.png',fullPage:true})
         }
         if(!journey && j+1<examples.length) await click(page.locator('.lesson-actions .btn-primary'))
@@ -93,18 +108,36 @@ try {
   assert((await related.innerText()).includes(unit.examples.find(e=>e.questionIds.includes(stage.questionIds[0])).title))
   await page.locator('.jot').click()
   await page.locator('aside.notepad > details > summary').click()
-  await click(page.locator('aside.notepad .worked-list > details > summary').first())
+  await click(page.locator('aside.notepad .step-read > .worked-list > details > summary').first())
   await page.locator('aside.notepad .worked-task').first().waitFor()
-  for(const ref of ['201803/1','202410/1','202610/1','202409/9','202409/13']){
+  for(const ref of ['201803/1','202410/1','202610/1','202409/9','202409/13','202603/14','202610/18','202610/23','201906/14']){
     const [code,num]=ref.split('/')
     await page.goto('/exams/ebsi/'+ref)
     await page.locator('.eb-review > summary').click()
-    if(['201803','202410'].includes(code)){
+    const home=ids.find(id=>read('units/'+id).foundations?.some(card=>card.refs.includes(ref)))
+    if(home){
       await page.getByText(read('foundations/'+code)[num],{exact:true}).first().waitFor()
-    }else{
+      await page.locator('.jot').click()
+      await page.locator('aside.notepad select option[value="'+home+'"]').waitFor({state:'attached'})
+      assert.equal(await page.locator('aside.notepad select').inputValue(),home)
+      if(ref==='202603/14'){
+        await page.locator('aside.notepad > details > summary').click()
+        const first=page.locator('aside.notepad .step-read > .worked-list > details > summary').first()
+        await first.waitFor()
+        assert((await first.innerText()).includes('스위치를 닫으면'))
+      }
+      await page.locator('aside.notepad').getByRole('button',{name:'닫기',exact:true}).click()
+    }
+    if(!home || ref==='202603/14'){
       const summary=page.locator('.eb-review .worked-list > details > summary').first()
       await summary.waitFor()
-      if(code==='202409')assert((await summary.innerText()).includes('이 주제'))
+      assert((await summary.innerText()).includes('이 주제'))
+      const link=await page.locator('.eb-review > div > a').getAttribute('href')
+      const unit=read('units/'+link.split('/').at(-1))
+      const target=[...unit.examples,...unit.examExtras??[]].filter(e=>e.focusExams?.includes(ref))
+      const labels=await page.locator('.eb-review .worked-list > details > summary').allTextContents()
+      target.forEach((e,i)=>assert(labels[i].includes(e.title),ref+' '+e.title))
+      if(ref==='202610/18')assert(target.length>=2)
       await click(summary)
       await page.locator('.eb-review .worked-task').first().waitFor()
     }

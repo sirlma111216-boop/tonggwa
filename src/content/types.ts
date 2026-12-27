@@ -149,6 +149,7 @@ export interface Question {
 }
 
 export interface StudyExample {
+  focusExams?: string[];
   examTopics?: string[];
   stage: 'concept' | 'advanced';
   questionIds: string[];
@@ -163,6 +164,8 @@ export interface StudyExample {
 
 export interface Unit {
   examples?: StudyExample[];
+  examExtras?: StudyExample[];
+  foundations?: {title: string; text: string; refs: string[]}[];
   conceptJourney?: ConceptJourney;
   pilot?: boolean;
   theme?: { eyebrow: string; mission: string; accent: string };

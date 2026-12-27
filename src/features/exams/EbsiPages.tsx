@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { loadManifest, orderedUnits, loadUnit, loadFoundations } from '../../content/loader'
+import { loadManifest, orderedUnits, loadUnit } from '../../content/loader'
 import type {Unit} from '../../content/types'
 import { ExampleList } from '../learn/WorkedExample'
 import { progress, useProgress } from '../../services/progress/store'
@@ -191,15 +191,20 @@ function ReviewConcepts({q}:{q:OfficialQuestion}){
   useEffect(()=>{
     if (!open || support) return
     let active=true
-    const content = localUnit ? loadUnit('unit-'+q.unit) : loadFoundations(q.code).then(notes=>notes[q.number])
+    const content = loadUnit('unit-'+q.studyUnit)
     content.then(v=>{ if(active) setSupport(v) }).catch(()=>{
       if(active) setSupport('복습 자료를 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.')
     })
     return ()=>{active=false}
-  },[q, open, localUnit, support])
+  },[q, open, support])
+  const key=q.code+'/'+q.number
   return <details className="eb-review" onToggle={e=>setOpen(e.currentTarget.open)}>
     <summary>{localUnit?'이 단원 개념과 예제 보기':'선개념 복습과 예시'}</summary>
-    {open && <div>{typeof support==='string'?support:support?<><ExampleList unit={support} exam={q}/><a href={'/learn/'+support.id} target="_blank" rel="noreferrer">단원 처음부터 복습하기 ↗</a></>: '자료를 불러오는 중이에요.'}</div>}
+    {open && <div>{typeof support==='string'?support:support?<>
+      {!localUnit && <p>{support.foundations?.find(card=>card.refs.includes(key))?.text}</p>}
+      <ExampleList unit={support} exam={q} exactOnly={!localUnit}/>
+      <a href={'/learn/'+support.id} target="_blank" rel="noreferrer">{support.title} 복습하기 ↗</a>
+    </>: '자료를 불러오는 중이에요.'}</div>}
   </details>
 }
 
