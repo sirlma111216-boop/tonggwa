@@ -39,7 +39,7 @@ assert.equal(ids.size,manifest.stats.questions)
 console.log(units.length,'units',ids.size,'course questions')
 for(const s of sets){
   assert(units.some(u=>u.id===s.unit))
-  assert(figures.includes('\n'+s.id+':['),s.id)
+  assert(figures.includes('\n'+s.id+':[') || (s.id==='lines' && figures.includes('lines:spectra()')),s.id)
   for(const q of s.items)check(q,q.answer,q.why)
 }
 const catalog=JSON.parse(readFileSync('content/variants/catalog.json'))

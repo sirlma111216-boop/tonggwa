@@ -31,12 +31,12 @@
     {
       "src": "/images/authored/spectra/emission-v1.png",
       "alt": "에너지를 받은 원소 X 기체에서 나온 빛을 분광기로 측정하는 실험 장면",
-      "caption": "(가) 에너지를 받은 X 기체가 낸 빛\n방출선의 파장: 440 nm, 590 nm"
+      "caption": "(가) 에너지를 받은 X 기체가 낸 빛\nX의 고유한 두 파장 440 nm, 590 nm"
     },
     {
       "src": "/images/authored/spectra/absorption-v1.png",
       "alt": "백열 전구에서 나온 빛이 원소 X 기체층을 지난 뒤 분광기로 들어가는 실험 장면",
-      "caption": "(나) 백열 전구의 빛이 상대적으로 차가운 X 기체를 통과한 빛\n흡수선의 위치를 조사한다."
+      "caption": "(나) 백열 전구의 빛이 상대적으로 차가운 X 기체를 통과한 빛"
     }
   ]
 }

@@ -8,13 +8,53 @@ const c=(x:number,y:number,r:number,color:string,label?:string)=><><circle cx={x
 const box=(x:number,y:number,w:number,label:string,color=pale,h=32)=><><rect x={x-w/2} y={y-h/2} width={w} height={h} rx="6" fill={color} stroke={ink}/>{t(x,y,label)}</>
 const path=(d:string,color=ink,fill='none')=><path d={d} stroke={color} strokeWidth="2" fill={fill}/>
 const arrow=(x:number,y:number,a:number,color=teal)=><>{l(x,y,a,y,color)}{path(`M${a-7*Math.sign(a-x)} ${y-5} L${a} ${y} l${-7*Math.sign(a-x)} 5`,color)}</>
+function spectra(index?:number):[string,ReactNode] {
+  const predict=index===2
+  const rows=predict?[[1,4],[2,5],[3,6]]:[[1,4],[2,5],[3,6],[1,3,4,6]]
+  const pos=(n:number)=>60+n*50
+  const alt=rows.map((row,i)=>['X','Y','Z','별빛'][i]+' '+row.join(', ')).join('. ')
+  return [alt+(predict?'. 백색광 → 저온 X → 저온 Y → 관측':'. 별빛은 흡수선'),<>
+    {repeat(6,i=>t(pos(i+1),14,index===3?(i===0?'400':i===5?'650': '·'):i+1))}
+    {t(39,14,index===3?'nm':'위치',teal,13)}
+    {rows.map((row,i)=><g key={i} transform={`translate(0 ${26+i*36})`}>
+      {t(39,14,['X','Y','Z','별빛'][i])}
+      <rect x="85" width="300" height="28" fill={i===3?'#c0e8f4':ink}/>
+      {row.map(n=><rect key={n} x={pos(n)-2.5} width="5" height="28" fill={i===3?ink:gold}/>)}
+    </g>)}
+    {index===1&&l(235,22,235,170,red,'4 3')}
+    {predict&&<>{box(54,157,84,'백색광',gold)}{arrow(96,157,124)}{box(165,157,82,'저온 X')}{arrow(206,157,234)}{box(275,157,82,'저온 Y')}{arrow(316,157,343)}{t(366,157,'관측')}</>}
+    {t(200,190,index===5?'기체를 더 통과하기 전':index===1?'점선 왼쪽만 관찰':'짧은 파장 → 긴 파장',teal,14)}
+  </>]
+}
+
+// The diagram above each change is the measured starting state. Never draw the inferred outcome.
+const changes:Record<string,Record<number,string[]>>={
+  light:{1:['처음 위치','150 m 더 멀리'],2:['왕복 4 μs','위성은 편도 · 시간 1.5배'],3:['왕복 시간 차','최소 2 ns']},
+  units:{1:['무게 1.2 N','가장 넓은 면을 아래로'],3:['가장 넓은 면','가장 좁은 면']},
+  scale:{1:['처음 수면','돌을 넣은 뒤 34.5 mL'],2:['기준량 30.0 mL','표시량 30.4 mL'],3:['처음 표시값','물을 더 넣은 뒤 34.0 mL']},
+  signal:{0:['0초부터','2초 간격'],1:['전체 신호','0초부터 2초 간격'],2:['A 시작 0초','B 시작 1초'],3:['3 V 미만은 0','3 V 이상은 1'],5:['경계값 2 V, 4 V','1초 간격']},
+  cosmos:{0:['처음 입자','중성자 모두 사용'],1:['처음 입자','헬륨 원자핵 1개 형성'],2:['원자핵 형성','중성 원자 형성'],3:['약 3000 K','현재']},
+  star:{3:['수소량 비 1 : 20','소비 속력 비 1 : 2000']},
+  earth:{3:['바다에 기체 용해','광합성 생물 번성']},
+  period:{1:['비슷한 크기의 A와 D','각각 물과 반응'],2:['반응 후 두 용액','BTB 첨가'],3:['B와 E','각각 전자 1개 얻음'],5:['같은 원자 수','충분한 물']},
+  ions:{1:['중성 원자 X','안정한 이온'],2:['용융 상태','전압 공급'],3:['X 이온 수 일정','Y 이온을 O²⁻로 교체']},
+  bonds:{2:['(가) 한 분자','(나) 한 분자'],3:['설탕 수용액','(라) 수용액']},
+  crust:{1:['지각 2 kg','A와 B 비교'],2:['지각 1 kg','C 전량을 산화'],3:['지구 전체 철 35%','지각의 철과 비교']},
+  rock:{1:['그림 속 4개만','양 끝 산소 포함'],2:['단사슬 두 줄','복사슬 형성'],3:['처음 단사슬','공유 산소 3개로 변경']},
+  protein:{2:['두 사슬 연결','결합 두 곳 절단'],3:['왼쪽부터 읽기','B 바로 뒤만 절단']},
+  dna:{1:['처음 두 가닥','두 가닥 분리'],2:['그림은 일부','전체 150쌍 · G 28%'],3:['왼쪽 가닥 40개','A 12개 · T 8개'],5:['처음 구조','두 쌍 더해 수소 결합 15개']},
+  switch:{1:['변경 후 왼쪽 R 또는 Q','오른쪽 P 또는 S'],2:['왼쪽 Q 선택','오른쪽 S 선택']},
+  dope:{1:['Y의 인 100개','이웃 규소와 결합'],2:['첨가 원자 수 2배','온도와 이동도 일정'],3:['X의 양공','오른쪽으로 한 칸'],5:['X에서 12 mA','Y에서 3 mA']},
+  diode:{1:['처음 회로','각 조작은 독립'],2:['(가)의 직류 전원','주기 0.02 s 교류'],5:['처음 회로','같은 방향 LED로 교체']},
+}
+
 const diagrams:Record<string,[string,ReactNode]>={
 light:['광원에서 반사판까지 간 빛이 돌아오는 데 4 μs',<>
 {box(65,107,82,'광원')}{box(351,107,70,'반사판',gold,94)}{arrow(106,92,316)}{arrow(316,122,106,blue)}{t(207,54,'왕복 4 μs')}{t(207,160,'거리 d')}</>],
 units:['질량 120 g, 가로 5 cm, 세로 4 cm, 높이 3 cm인 직육면체',<>
 {path('M96 87h140v84H96Z',ink,pale)}{path('M96 87l67 -46h140l-67 46Z',ink,'#b5dfec')}{path('M236 87l67 -46v84l-67 46Z',ink,'#90c5db')}
 {t(166,128,'120 g')}{t(166,187,'5 cm')}{t(339,85,'3 cm')}{t(303,158,'4 cm')}</>],
-scale:['물의 오목한 표면 최저점이 32와 33 mL의 중간',<>
+scale:['1 mL 간격 눈금에서 수면의 최저점은 32와 33 사이의 중간 지점',<>
 {path('M125 19V188H275V19')}{path('M126 89Q200 119 274 89V187H126Z',blue,'#cce9ff')}
 {repeat(7,i=><>{l(125,44+i*24,152,44+i*24)}{t(96,44+i*24,35-i)}</>)}
 {l(153,104,310,104,teal,'4 3')}{t(334,104,'눈높이',teal)}{t(201,44,'mL')}</>],
@@ -22,11 +62,7 @@ signal:['시간 0, 1, 2, 3, 4초에 전압 1, 5, 3, 2, 1 V',<>
 {repeat(6,i=><>{l(54,168-i*26,348,168-i*26,'#d3dfe6')}{t(35,168-i*26,i)}</>)}
 {path('M54 23V168H350')}{path('M54 142L124 38L194 90L264 116L334 142',teal)}
 {repeat(5,i=><>{c(54+70*i,[142,38,90,116,142][i],4,gold)}{t(54+70*i,185,i)}</>)}{t(38,15,'V')}{t(370,168,'초')}</>],
-lines:['X의 선은 1,4번, Y는 2,5번, Z는 3,6번 위치. 별의 어두운 선은 1,3,4,6번 위치',<>
-{[[1,4],[2,5],[3,6],[1,3,4,6]].map((row,i)=><g key={i} transform={`translate(0 ${i*42})`}>
-{t(38,26,['X','Y','Z','별빛'][i])}<rect x="75" y="11" width="310" height="30" fill={i===3?'#c0e8f4':ink}/>
-{row.map(n=><rect key={n} x={61+n*47} y="11" width="5" height="30" fill={i===3?ink:gold}/>)}</g>)}
-{t(206,189,'짧은 파장  →  긴 파장')}</>],
+lines:spectra(),
 cosmos:['양성자 14개와 중성자 2개',<>
 {repeat(16,i=>c(60+i%8*40,64+Math.floor(i/8)*46,15,i<14?'#ffc8b6':'#bad9fb',i<14?'+':'0'))}
 {t(200,162,'+  양성자         0  중성자')}</>],
@@ -68,7 +104,7 @@ switch:['왼쪽 양극, 오른쪽 음극. 직렬로 P 또는 Q와 R 또는 S를 
 {path('M190 93H30V35H370V93H206')}{box(109,35,100,'P 또는 Q')}{box(286,35,100,'R 또는 S')}
 {c(314,93,17,gold,'×')}{l(190,74,190,112)}{l(206,83,206,103)}{t(171,83,'+')}{t(226,83,'−')}
 {repeat(4,i=><>{box(56+i*96,142,83,['P + R','P + S','Q + R','Q + S'][i])}{t(56+i*96,177,i<2?'꺼짐':'켜짐',i<2?ink:teal)}</>)}</>],
-dope:['X 중심은 B로 전자 한 자리 비어 있음. Y 중심은 P로 전자 하나가 남음',<>
+dope:['X에는 붕소, Y에는 인이 있고 각각 네 규소와 이웃함',<>
 {repeat(2,i=><g transform={`translate(${100+i*200} 90)`}>
 {c(0,0,17,gold,i?'P':'B')}{repeat(4,j=><g transform={`rotate(${90*j})`}>
 {c(60,0,17,pale)}<g transform={`translate(60 0) rotate(${-90*j})`}>{t(0,0,'Si')}</g>
@@ -80,9 +116,18 @@ diode:['두 회로에서 p는 왼쪽 n은 오른쪽. 가는 왼쪽이 양극, �
 {c(74,112,15,'white','×')}{repeat(2,j=>{const h=i===j?20:10;return <>{l(j?8:-8,154-h,j?8:-8,154+h)}{t(j?25:-25,134,i===j?'+':'−')}</>})}</g>)}</>],
 }
 
-export function PracticeDiagram({id}:{id:string}) {
-  const [alt,body]=diagrams[id]
-  return <svg viewBox="0 0 400 204" role="img" aria-label={alt} style={{display:'block',width:'100%',maxWidth:490,margin:'12px auto',background:'#f6f9fc',borderRadius:14}}>
-    {body}
+export function PracticeDiagram({id,index}:{id:string;index?:number}) {
+  const [alt,body]=id==='lines'?spectra(index):diagrams[id]
+  const change=index===undefined?undefined:changes[id]?.[index]
+  const conditions=change?.join(' · ')
+  const hideCarriers=id==='dope'&&index!==undefined
+  const level=id==='scale'?(index===1?56:index===3?68:null):null
+  return <svg viewBox={change?'0 0 400 246':'0 0 400 204'} role="img" aria-label={[alt,conditions].filter(Boolean).join('. ')} style={{display:'block',width:'100%',maxWidth:490,margin:'12px auto',background:'#f6f9fc',borderRadius:14}}>
+    {hideCarriers?repeat(2,i=><g transform={'translate('+(100+i*200)+' 90)'}>
+      {repeat(4,j=><g transform={'rotate('+90*j+')'}>{l(0,0,60,0)}{c(60,0,17,pale)}<g transform={'translate(60 0) rotate('+(-90*j)+')'}>{t(0,0,'Si')}</g></g>)}
+      {c(0,0,17,gold,i?'P':'B')}{t(0,95,i?'Y · 인':'X · 붕소')}
+    </g>):body}
+    {level&&<g transform={'translate(0 '+level+')'}>{path('M126 -15Q200 15 274 -15',red)}{l(200,0,310,0,red,'4 3')}{t(334,0,'나중',red)}</g>}
+    {change&&<>{box(97,222,186,change[0])}{box(303,222,186,change[1],gold)}</>}
   </svg>
 }

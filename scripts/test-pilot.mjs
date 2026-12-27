@@ -127,12 +127,13 @@ test('첫 단원 평가는 7개 모두 5지선다이며 개념·심화의 옛 �
   }
   // 개념평가 C1~C3은 시험지 형식('그림은 …이다')으로 바꾸면서 자료표를 그림 설명으로 옮겼다.
   // 표가 사라진 만큼, 풀이에 필요한 조건이 그림 설명(캡션·패널)에 글자로 남아 있어야 한다.
+  assert.doesNotMatch(JSON.stringify(unit.questions['T1-02-01-C3'].media), /방출선|흡수선/);
   const mediaText = (suffix) => (unit.questions[`T1-02-01-${suffix}`].media ?? [])
     .map(m => [m.caption, ...(m.panels ?? []).map(p => `${p.label} ${p.description}`)].join(' ')).join(' ');
   for (const [suffix, required] of Object.entries({
     C1: [/470 nm/, /620 nm/, /어두운 선/, /연속/],
     C2: [/A 원자핵과 전자가 결합하여 중성 원자 형성/, /B 양성자·중성자 형성/, /C 초기 헬륨 원자핵 형성/],
-    C3: [/440 nm/, /590 nm/, /방출선/, /흡수선/, /X 기체/],
+    C3: [/440 nm/, /590 nm/, /에너지를 받은/, /백열 전구/, /차가운 X 기체/],
   })) {
     assert.match(unit.questions[`T1-02-01-${suffix}`].prompt, /^그림/, `${suffix}: figure-led exam wording`);
     for (const pattern of required) assert.match(mediaText(suffix), pattern, `${suffix}: the figure description must carry the condition ${pattern}`);

@@ -44,6 +44,23 @@ try {
       await page.getByText(q.prompt,{exact:true}).waitFor()
       assert(await page.locator('svg[role=img]').count())
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      const graphic=page.locator('.practice-layout > svg')
+      const overflow=await graphic.evaluate(el=>[...el.querySelectorAll('text')].filter(t=>{
+        const b=t.getBoundingClientRect(),r=el.getBoundingClientRect()
+        return b.left<r.left-1||b.right>r.right+1||b.bottom>r.bottom+1
+      }).map(t=>t.textContent))
+      assert.deepEqual(overflow,[],q.id)
+      if(s.id==='lines'){
+        const labels=await graphic.textContent()
+        assert.equal(labels.includes('별빛'),i!==2)
+        if(i===2){
+          assert(labels.includes('저온 X저온 Y'))
+          const positions=await graphic.locator('rect[width="5"]').evaluateAll(nodes=>nodes.map(n=>(Number(n.getAttribute('x'))+2.5-60)/50))
+          assert.deepEqual(positions,[1,4,2,5,3,6])
+          assert.equal(positions.slice(0,4).sort().join(', '),q.choices[q.answer])
+          if(process.env.CHECK_SHOTS)await graphic.screenshot({path:'tmp/spectrum-test.png'})
+        }
+      }
       const submit=async j=>{
         await page.locator('.choices label').nth(j).click()
         await page.getByText('채점하기',{exact:true}).click()

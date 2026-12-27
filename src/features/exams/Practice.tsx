@@ -151,7 +151,7 @@ function Exercise({s,i,q}:{s:Topic;i:number;q:VariantQuestion}){
           <strong>〈보기〉</strong>
           <Markdown md={statements} plain/>
         </div>}
-      </div>:<PracticeDiagram id={s.id}/>}
+      </div>:<PracticeDiagram id={s.id} index={i}/>}
       <div>
       {'source' in s&&!solution&&<VariantHelp series={s}/>}
       {source&&combination&&!solution&&<div className="variant-marks" role="group" aria-label="옳다고 본 보기 표시">
