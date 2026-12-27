@@ -3,6 +3,7 @@ import {useLocation} from 'react-router-dom'
 import {loadUnit,loadManifest,orderedUnits} from '../content/loader'
 import type {Unit} from '../content/types'
 import {progress,useProgress} from '../services/progress/store'
+import {ExampleList} from '../features/learn/WorkedExample'
 import {Markdown} from '../features/learn/Markdown'
 import {sets} from '../features/exams/practiceBank'
 import {lookupQuestion} from '../features/exams/ebsi'
@@ -106,6 +107,7 @@ export function Notebook(){
     <details key={id}>
       <summary>개념 다시 보기 · 빠뜨린 조건 찾기</summary>
       <div style={{maxHeight:'36dvh',overflow:'auto'}} className="step-read">
+        {unit?.id===id && <ExampleList unit={unit}/>}
         {sets.filter(s=>s.unit===id).map(s=><details key={s.id}><summary>{s.title}</summary><PracticeDiagram id={s.id}/>{s.tip}</details>)}
         {unit?.id===id&&unit.stages.filter(s=>s.key==='concept'||s.key==='advanced').map(s=><section key={s.key}><h3>{s.label}</h3>
           {s.steps.map((a,i)=>a.type==='question'?null:<details key={i}><summary>{a.title}</summary><Markdown md={a.md}/></details>)}

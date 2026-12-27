@@ -148,7 +148,21 @@ export interface Question {
   media?: QuestionMedia[];
 }
 
+export interface StudyExample {
+  examTopics?: string[];
+  stage: 'concept' | 'advanced';
+  questionIds: string[];
+  title: string;
+  concept: string;
+  problem: string;
+  solution: string;
+  check: string;
+  image?: { src: string; caption: string };
+  relatedExam?: string;
+}
+
 export interface Unit {
+  examples?: StudyExample[];
   conceptJourney?: ConceptJourney;
   pilot?: boolean;
   theme?: { eyebrow: string; mission: string; accent: string };

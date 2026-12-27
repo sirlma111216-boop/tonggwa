@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import type { ConceptJourney, Unit } from '../../../content/types';
 import { progress, useProgress } from '../../../services/progress/store';
 import { StructuredNotebook, VideoCorner } from '../PilotLesson';
+import { WorkedExample } from '../WorkedExample';
 import { LightLab } from './LightLabs';
 import { CosmicLab } from './CosmicLabs';
 import './ConceptJourney.css';
@@ -83,8 +84,9 @@ export function ConceptJourneyPlayer({ unit, journey }: { unit: Unit; journey: C
       <div className="cj-orbit" aria-hidden="true">✦</div>
       <p className="cj-eyebrow">빛에서 시작해, 우주의 시간까지</p>
       <h1>{solved === journey.scenes.length ? '이제 근거를 연결할 수 있어요' : '남은 탐구를 이어서 해 볼까요?'}</h1>
-      {solved === journey.scenes.length ? <p>선의 위치로 원소를 찾고, 원자핵과 중성 원자의 탄생을 구별했어요.<br />다음은 그림의 도움 없이 새 문제에서 설명해 볼 차례예요.</p> : <p>아직 확인하지 않은 탐구가 {journey.scenes.length - solved}개 있어요. 아래에서 이어서 살펴보세요.</p>}
+      {solved === journey.scenes.length ? <p>선의 위치로 원소를 찾고, 원자핵과 중성 원자의 탄생을 구별했어요.<br />마지막 예제로 새 자료를 읽어 보고 개념평가에 도전하세요.</p> : <p>아직 확인하지 않은 탐구가 {journey.scenes.length - solved}개 있어요. 아래에서 이어서 살펴보세요.</p>}
       <div className="cj-results"><div><strong>{solved}/{journey.scenes.length}</strong><span>해결한 탐구</span></div><div><strong>{first}</strong><span>첫 판단 정답</span></div><div><strong>{repaired}</strong><span>다시 생각해 해결</span></div></div>
+      {unit.examples?.filter(e=>e.stage==='concept').map(e=><WorkedExample key={e.title} example={e}/>)}
       <div className="cj-recap">{journey.scenes.map((s, i) => <button key={s.id} onClick={() => { setSummary(false); setIndex(i); }}><span>{up?.activities?.[s.id]?.correct ? '✓' : '○'}</span>{s.title}<small>다시 보기 ↗</small></button>)}</div>
       <p className="cj-small">XP는 참여 기록이에요. 개념을 혼자 설명하는 힘은 다음 평가에서 확인해요.</p>
       {solved === journey.scenes.length ? <Link className="cj-primary" to={`/learn/${unit.id}/concept_check`}>개념평가로 이어가기 →</Link> : <button className="cj-primary" onClick={() => { setSummary(false); setIndex(journey.scenes.findIndex(s => !up?.activities?.[s.id]?.correct)); }}>남은 탐구 이어가기 →</button>}

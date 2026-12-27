@@ -368,7 +368,7 @@
   },
   {
     "id": "FIG-0-3-06",
-    "caption": "과녁의 중심을 기준값으로 본 비유 그림이에요. A는 값들이 서로 가깝지만 기준에서 한쪽으로 치우친 경우(예: 50.0 g 물체를 매번 52.0 g으로 표시하는 저울), B는 서로 가깝고 기준에도 가까운 경우, C는 값이 흩어진 경우예요.",
+    "caption": "과녁의 중심을 기준값으로 본 비유 그림이에요. A는 값들이 서로 가깝지만 기준에서 한쪽으로 치우친 경우, B는 서로 가깝고 기준에도 가까운 경우, C는 값이 흩어진 경우예요.",
     "replaces": null,
     "placements": [
       {
@@ -1266,15 +1266,22 @@
     "replaces": null,
     "placements": [
       {
+        "kind": "explanation",
+        "unit": "unit-1-6",
+        "qid": "T1-02-06-C3"
+      }
+    ]
+  },
+  {
+    "id": "CHART-1-6-09",
+    "caption": "채워진 원은 전자, 빈 원은 양공이에요. 전자가 왼쪽으로 이동할 때 빈자리는 오른쪽으로 옮겨 가요.",
+    "replaces": null,
+    "placements": [
+      {
         "kind": "card",
         "unit": "unit-1-6",
         "stage": "concept",
         "title": "양공의 위치를 전자 이동으로 한 단계씩 기록하기"
-      },
-      {
-        "kind": "explanation",
-        "unit": "unit-1-6",
-        "qid": "T1-02-06-C3"
       }
     ]
   },
@@ -3321,7 +3328,7 @@
   },
   {
     "id": "FIG-4-2-05",
-    "caption": "A 생산자가 만든 유기물의 에너지는 B 생산자의 호흡에 쓰여 열로 전달되고, C 먹히지 않고 남거나 죽어서 분해자로 가고, D 토끼가 먹은 양으로 나뉘어요. D 가운데 E는 흡수되지 않고 배설되고, F만 토끼 몸에 새로 저장돼요. 화살표 굵기는 대략적이에요.",
+    "caption": "A 생산자가 만든 유기물의 에너지는 B 생산자의 호흡에 쓰여 열로 전달되고, C 먹히지 않고 남거나 죽어서 분해자로 가고, D 토끼가 먹은 양으로 나뉘어요. D 가운데 E는 소화·흡수되지 않고 몸 밖으로 나가요. 흡수된 에너지 중 호흡 등에 쓰고 남은 몫 F가 토끼 몸에 새로 저장돼요. 화살표 굵기는 대략적이에요.",
     "replaces": null,
     "placements": [
       {
@@ -4666,12 +4673,6 @@
     "replaces": null,
     "placements": [
       {
-        "kind": "card",
-        "unit": "unit-0-3",
-        "stage": "advanced",
-        "title": "기준값과 반복값을 함께 본다"
-      },
-      {
         "kind": "question",
         "unit": "unit-0-3",
         "qid": "T1-01-03-A1"
@@ -4682,6 +4683,19 @@
         "qid": "T1-01-03-S1",
         "image": "question/CHART-0-3-02-S1-question.svg",
         "caption": "기준 물체(100.0 g)를 저울 M과 N으로 세 번씩 잰 값을 점으로 찍었어요. 빨간 점선이 기준값이고, 같은 값이 여러 번 나오면 점을 위로 쌓았어요."
+      }
+    ]
+  },
+  {
+    "id": "CHART-0-3-09",
+    "caption": "기준값이 80.0 g일 때 같은 측정값은 위로 쌓았어요. 점 하나는 측정 한 번이에요.",
+    "replaces": null,
+    "placements": [
+      {
+        "kind": "card",
+        "unit": "unit-0-3",
+        "stage": "advanced",
+        "title": "기준값과 반복값을 함께 본다"
       }
     ]
   },
@@ -5054,16 +5068,23 @@
     "replaces": null,
     "placements": [
       {
+        "kind": "question",
+        "unit": "unit-2-3",
+        "qid": "T1-03-03-A1"
+      }
+    ]
+  },
+  {
+    "id": "CHART-2-3-09",
+    "caption": "0.2초마다 찍은 공의 위치예요. 두 축은 같은 축척이고 아래쪽이 낙하 방향이에요.",
+    "replaces": null,
+    "placements": [
+      {
         "kind": "card",
         "unit": "unit-2-3",
         "stage": "advanced",
         "title": "중력: 낙하와 공전을 같은 원리로 읽기",
         "part": 1
-      },
-      {
-        "kind": "question",
-        "unit": "unit-2-3",
-        "qid": "T1-03-03-A1"
       }
     ]
   },

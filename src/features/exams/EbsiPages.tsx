@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { loadManifest, orderedUnits } from '../../content/loader'
+import { loadManifest, orderedUnits, loadUnit, loadFoundations } from '../../content/loader'
+import type {Unit} from '../../content/types'
+import { ExampleList } from '../learn/WorkedExample'
 import { progress, useProgress } from '../../services/progress/store'
 import type { ProgressState } from '../../services/progress/types'
 import { rounds, questions, questionPath, indexPath, ebsiSource, type Round, type OfficialQuestion } from './ebsi'
@@ -161,6 +163,7 @@ function Player({round,q}:{round:Round;q:OfficialQuestion}){
       </Suspense>
       <section className="card eb-sheet-side">
         <Mark key={q.id} q={q} round={round} onExplain={()=>explain(!explaining)} explaining={explaining} />
+        <ReviewConcepts key={q.id+'-review'} q={q}/>
         <div className="eb-row">
           {i>0&&<Link className="btn" to={path(pool[i-1])}>← 이전</Link>}
           <Link className="btn btn-primary" to={next?path(next):back}>{!next?'목록으로':next.code===round.code?'다음 문제 →':'다음 회차 →'}</Link>
@@ -179,6 +182,25 @@ function Player({round,q}:{round:Round;q:OfficialQuestion}){
     </div>
     {explaining && scores[q.id]&&<Solution key={q.id} round={round} q={q}/>}
   </div>
+}
+
+function ReviewConcepts({q}:{q:OfficialQuestion}){
+  const [open, setOpen] = useState(false)
+  const [support, setSupport] = useState<Unit|string>()
+  const localUnit = /^\d+-\d+$/.test(q.unit)
+  useEffect(()=>{
+    if (!open || support) return
+    let active=true
+    const content = localUnit ? loadUnit('unit-'+q.unit) : loadFoundations(q.code).then(notes=>notes[q.number])
+    content.then(v=>{ if(active) setSupport(v) }).catch(()=>{
+      if(active) setSupport('복습 자료를 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.')
+    })
+    return ()=>{active=false}
+  },[q, open, localUnit, support])
+  return <details className="eb-review" onToggle={e=>setOpen(e.currentTarget.open)}>
+    <summary>{localUnit?'이 단원 개념과 예제 보기':'선개념 복습과 예시'}</summary>
+    {open && <div>{typeof support==='string'?support:support?<><ExampleList unit={support} exam={q}/><a href={'/learn/'+support.id} target="_blank" rel="noreferrer">단원 처음부터 복습하기 ↗</a></>: '자료를 불러오는 중이에요.'}</div>}
+  </details>
 }
 
 function Mark({q,round,onExplain,explaining}:{q:OfficialQuestion;round:Round;onExplain:()=>void;explaining:boolean}){

@@ -1,3 +1,4 @@
+import { ExampleList, WorkedExample } from './WorkedExample';
 import {ExamExample} from './ExamExample'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -87,6 +88,10 @@ function UnitMap({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
       </div>
       {unit.goal && <p className="learn-goal"><strong>도달 목표</strong> · {unit.goal}</p>}
       <RevisionNotice manifest={manifest} unitId={unit.id} />
+      {!!unit.examples?.length && <details className="example-index">
+        <summary>개념과 심화 예제 모아 보기 · {unit.examples.length}개</summary>
+        <ExampleList unit={unit}/>
+      </details>}
       <ConceptReview unit={unit.id} />
       <EbsiLink compact unit={unit.id}/>
       <PracticeUpdate unit={unit.id}/>
@@ -112,7 +117,7 @@ function UnitMap({ unit, manifest }: { unit: Unit; manifest: Manifest }) {
                   <span className="path-desc">{unit.pilot && s.key === 'concept' ? '그림과 활동으로 핵심 개념을 연결해요' : STAGE_DESC[s.key]}</span>
                 </span>
                 <span className="path-meta">
-                  {s.kind === 'check' ? `${qn}문항${st === 'done' && choiceN ? ` · 선택형 ${correct}/${choiceN} 정답` : ''}` : `${s.key === 'concept' && unit.conceptJourney ? unit.conceptJourney.scenes.length : s.steps.length}화면`}
+                  {s.kind === 'check' ? `${qn}문항${st === 'done' && choiceN ? ` · 선택형 ${correct}/${choiceN} 정답` : ''}` : `${s.key === 'concept' && unit.conceptJourney ? unit.conceptJourney.scenes.length : s.steps.length + (unit.examples?.filter(e=>e.stage===s.key).length ?? 0)}화면`}
                   <br />
                   <span className={`badge ${st === 'done' ? 'badge-done' : st === 'in_progress' ? 'badge-progress' : ''}`}>
                     {st === 'done' ? '완료' : st === 'in_progress' ? '진행 중' : '미학습'}
@@ -140,7 +145,8 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
   const [anim, setAnim] = useState(0);
   const qApi = useRef<{ canCheck: boolean; check: () => void } | null>(null);
 
-  const total = stage.steps.length; // 마지막에 요약 화면이 하나 더 붙는다
+  const examples = unit.examples?.filter(e=>e.stage===stage.key) ?? [];
+  const total = stage.steps.length + examples.length; // 마지막에 요약 화면이 하나 더 붙는다
   const firstUnanswered = firstUnansweredQuestionStep(unit, stage, up?.answers);
   const stageKeys = useMemo(() => unit.stages.map((s) => s.key), [unit]);
   const stageIdx = stageKeys.indexOf(stage.key);
@@ -166,7 +172,8 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
     window.scrollTo({ top: 0 });
   }, [idx, unit.id, unit.semester, stage.key, setParams]);
 
-  const step = idx < total ? stage.steps[idx] : null;
+  const step = stage.steps[idx] ?? null;
+  const example = examples[idx - stage.steps.length];
   const q = step?.type === 'question' ? unit.questions[step.id] : null;
   const record = q ? currentAnswerRecord(q, up?.answers[q.id]) : undefined;
   const pendingActivity = !!(unit.pilot && step && step.type !== 'question' && step.activities?.some((a) => !up?.activities?.[a.id!]?.done));
@@ -238,7 +245,7 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
     const h = (e: KeyboardEvent) => {
       if (e.key !== 'Enter' || e.isComposing) return;
       const t = e.target as HTMLElement;
-      if (t?.closest('input, select, [contenteditable="true"], .pilot-lesson, .activity')) return;
+      if (t?.closest('input, select, summary, [contenteditable="true"], .pilot-lesson, .activity')) return;
       if (t?.tagName === 'TEXTAREA' && !(e.ctrlKey || e.metaKey)) return;
       if (t?.tagName === 'BUTTON' || t?.tagName === 'A') return;
       const p = primaryRef.current;
@@ -300,6 +307,7 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
               ))}
             </article>
           )}
+          {example && <WorkedExample example={example}/>}
           {step && step.type === 'question' && q && (
             <QuestionStep
               key={q.id}
@@ -313,7 +321,8 @@ function StagePlayer({ unit, stage, manifest }: { unit: Unit; stage: Stage; mani
               bind={bind}
             />
           )}
-          {idx === total && <StageSummary unit={unit} stage={stage} nextStage={nextStage} manifest={manifest} />}
+          {q && record && <ExampleList key={q.id} unit={unit} questionId={q.id}/>}
+          {idx === total && <StageSummary total={total} unit={unit} stage={stage} nextStage={nextStage} manifest={manifest} />}
         </div>
         {side && (
           <div className="lesson-help">
@@ -377,7 +386,7 @@ function GoeRefs({ unit }: { unit: Unit }) {
 }
 
 /* ---------------- 단계 요약 ---------------- */
-function StageSummary({ unit, stage, nextStage, manifest }: { unit: Unit; stage: Stage; nextStage: StageKey | null; manifest: Manifest }) {
+function StageSummary({ total, unit, stage, nextStage, manifest }: { total: number; unit: Unit; stage: Stage; nextStage: StageKey | null; manifest: Manifest }) {
   const state = useProgress();
   const up = state?.units[unit.id];
   const ids = stage.questionIds;
@@ -396,7 +405,7 @@ function StageSummary({ unit, stage, nextStage, manifest }: { unit: Unit; stage:
       {stage.key === "exam_check" && <EbsiLink compact unit={unit.id}/>}
       {stage.key === "exam_check" && <PracticeUpdate unit={unit.id}/>}
       {stage.kind === 'read' ? (
-        <p className="prose">{stage.steps.length}개 화면의 마지막에 도착했어요. {unit.pilot ? '활동과 필기 기록은 단원 지도에서 확인할 수 있어요. ' : ''}{nextLabel ? `다음은 ${nextLabel}이에요.` : ''}</p>
+        <p className="prose">{total}개 화면의 마지막에 도착했어요. {unit.pilot ? '활동과 필기 기록은 단원 지도에서 확인할 수 있어요. ' : ''}{nextLabel ? `다음은 ${nextLabel}이에요.` : ''}</p>
       ) : (
         <>
           <div className="summary-grid">

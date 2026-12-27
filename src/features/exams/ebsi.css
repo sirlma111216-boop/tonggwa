@@ -64,3 +64,9 @@
  .eb-intro {padding:16px}
  .ebsi .card {padding:14px}
 }
+.eb-review { border-block:1px solid var(--border); line-height:1.75; margin-block:12px; }
+.eb-review > div { max-height:44dvh; overflow:auto; padding: 0 3px 12px; word-break:keep-all; overflow-wrap:anywhere; }
+.eb-review .worked-list > details > summary { padding:10px; font-size:15px; }
+.eb-review .worked-list .worked,.eb-review .worked-task { padding:8px; }
+.eb-review .worked .prose table { display:block; }
+.eb-review .worked .prose :is(th,td) { padding:.35em .45em; }

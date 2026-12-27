@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildFoundations } from './build-foundations.mjs';
+import { attachExamples } from './study-examples.mjs';
 import { renew } from './renew-assessments.mjs';
 import { enrichUnit } from './enrich.mjs';
 import { attachConceptJourney } from './concept-journey.mjs';
@@ -470,6 +472,7 @@ async function main() {
   let totalQ = 0;
   const allIds = new Set();
   const manifestChapters = [];
+  buildFoundations(OUT);
   const revisions = {};
   for (const ch of chapters) {
     const units = [];
@@ -479,6 +482,7 @@ async function main() {
       attachQuestionMedia(u, path.join(INTERACTIVES, '..', 'lessons'), path.join(ROOT, 'public'));
       figureStats.attached += attachFigures(u, u._answers, NEW_FIGURES);
       revisions[u.id] = await renew(u, OUT);
+      attachExamples(u, OUT);
       activityStats.authored += st.authoredCount;
       for (const sg of u.stages) for (const sp of sg.steps) if (sp.type !== 'question' && !sp.activities) activityStats.textOnly++;
       const { _answers, ...pub } = u;
